@@ -48,12 +48,12 @@ const modelNames = [
 /**
  * Creates a fluent chainable Mongoose Query mock.
  */
-const createFluentQuery = (resolvedValue = null) => {
+export const createFluentQuery = (resolvedValue = null) => {
     let currentVal = resolvedValue;
     const query = {
         _setResolvedValue(val) { currentVal = val; return query; },
         session: jest.fn().mockReturnThis(),
-        lean: jest.fn().mockImplementation(() => Promise.resolve(currentVal)),
+        lean: jest.fn().mockReturnThis(),
         populate: jest.fn().mockReturnThis(),
         select: jest.fn().mockReturnThis(),
         sort: jest.fn().mockReturnThis(),
@@ -85,7 +85,8 @@ export const createDynamicModel = (overrides = {}) => {
             return { ...docs, _id: docs?._id || 'mock_id_1', toObject: () => ({ ...docs }) };
         }),
         aggregate: jest.fn().mockResolvedValue([]),
-        countDocuments: jest.fn().mockResolvedValue(0),
+        countDocuments: jest.fn(() => createFluentQuery(0)),
+        schema: { paths: {}, path: jest.fn() },
         updateOne: jest.fn().mockResolvedValue({ acknowledged: true, modifiedCount: 1 }),
         updateMany: jest.fn().mockResolvedValue({ acknowledged: true, modifiedCount: 1 }),
         deleteOne: jest.fn().mockResolvedValue({ acknowledged: true, deletedCount: 1 }),
@@ -131,6 +132,8 @@ export const createMockMongoose = (overrides = {}) => {
         Types: { ObjectId: mockObjectId },
         Schema: Object.assign(
             jest.fn(() => ({
+                paths: {},
+                path: jest.fn(),
                 virtual: jest.fn().mockReturnThis(),
                 set: jest.fn().mockReturnThis(),
                 index: jest.fn().mockReturnThis(),
@@ -141,7 +144,7 @@ export const createMockMongoose = (overrides = {}) => {
             })),
             { Types: { ObjectId: mockObjectId } }
         ),
-        model: jest.fn(),
+        model: jest.fn((name, schema) => createDynamicModel({ schema: schema || { paths: {}, path: jest.fn() } })),
         models: {},
         connection: { db: { stats: jest.fn().mockResolvedValue({}) } }
     };

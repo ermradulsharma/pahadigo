@@ -19,7 +19,7 @@ class PackageController extends Controller {
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.PACKAGE.FETCHED, {
                 packages: result
             });
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

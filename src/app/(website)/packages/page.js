@@ -48,7 +48,7 @@ async function getPackages({
             };
         }
         return { services: [], pagination: null };
-    } catch (error) {
+    } catch {
         return { services: [], pagination: null };
     }
 }
@@ -57,7 +57,7 @@ async function getServices() {
     try {
         const result = await api.service.categories.getAll();
         return result.data || [];
-    } catch (error) {
+    } catch {
         return [];
     }
 }

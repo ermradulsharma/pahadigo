@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import connectDB from '@/core/Config/db.js';
 import { getPolicyBy } from '@/core/Helpers/queryHelpers.js';
-import { sanitizeHTML } from '@/core/Helpers/security.js';
+
 import {
     Leaf,
     TreePine,
@@ -9,13 +8,8 @@ import {
     Flame,
     VolumeX,
     Calendar,
-    Phone,
     Mail,
-    MapPin,
-    ChevronRight,
-    AlertCircle,
-    CheckCircle2,
-    ShieldCheck
+    ChevronRight
 } from 'lucide-react';
 
 export const metadata = {

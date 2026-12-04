@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { ShieldCheck, AlertTriangle, X } from 'lucide-react';
+import {  AlertTriangle, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import VendorTabs from '@/components/admin/VendorTabs.js';

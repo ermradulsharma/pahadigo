@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import { DEFAULTS } from '@/core/Constants/index.js';
 import { TRANSPORT } from '@/core/Constants/Package/transport.js'
 import { PointLocation } from '../BasePackageSchema.js'

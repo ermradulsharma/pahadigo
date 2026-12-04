@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import chalk from 'chalk';
 import { getLogger } from '../Lib/logger.js';
 
 const envSchema = z.object({

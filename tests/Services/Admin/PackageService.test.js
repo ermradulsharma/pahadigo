@@ -25,7 +25,8 @@ jest.unstable_mockModule('@/core/Models/Package.js', () => ({
                 'hotels': { options: { type: [] } },
                 'activities': { options: { type: [] } },
                 'vendor': { options: { type: 'ObjectId' } }
-            }
+            },
+            path: jest.fn(() => ({ $isMongooseDocumentArray: false }))
         }
     }
 }));

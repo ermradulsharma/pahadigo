@@ -1,8 +1,6 @@
 import { randomBytes, randomInt } from 'node:crypto';
 import mongoose from 'mongoose';
 import Booking from '@/core/Models/Booking.js';
-import Package from '@/core/Models/Package.js';
-import User from '@/core/Models/User.js';
 import Dispute from '@/core/Models/Dispute.js';
 import Coupon from '@/core/Models/Coupon.js';
 
@@ -14,8 +12,7 @@ import CacheService from '@/core/Services/CacheService.js';
 import AppError from '@/core/Errors/AppError.js';
 import { getAppConfig } from '@/core/Lib/appConfig.js';
 import { RESPONSE_MESSAGES, BOOKING_STATUS, PAYMENT_STATUS, REFUND_STATUS } from '@/core/Constants/index.js';
-import BusinessService from '@/core/Services/Vendor/BusinessService.js';
-import { getPackageItemById, getUserById, getBusinessById, getBookingBy, getBookingById, getCancellationPolicyBy } from '@/core/Helpers/queryHelpers.js';
+import {  getUserById, getBusinessById, getBookingBy, getBookingById, getCancellationPolicyBy } from '@/core/Helpers/queryHelpers.js';
 import { bookingPayload, calculateCancellationRefund } from '@/core/Helpers/bookingHelper.js';
 
 const generateNumericOTP = () => randomInt(100000, 1000000).toString();
@@ -375,7 +372,7 @@ class BookingService {
             await CacheService.del(`admin:bookings:${bookingId}`);
             await CacheService.del('admin:dashboard:stats');
             await CacheService.del('admin:dashboard:revenue');
-        } catch (cacheErr) {
+        } catch {
             // Non-blocking cache flush
         }
 
@@ -442,7 +439,7 @@ class BookingService {
             try {
                 const config = await getAppConfig();
                 refundGatewayResponse = await RazorpayService.createRefund(bookingToCancel.payment.paymentId, refundAmount, config?.razorpay);
-            } catch (gatewayErr) {
+            } catch {
                 // Gateway refund failed, fallback to marking refund pending
             }
         }
@@ -496,7 +493,7 @@ class BookingService {
                 await CacheService.del(`admin:bookings:${bookingId}`);
                 await CacheService.del('admin:dashboard:stats');
                 await CacheService.del('admin:dashboard:revenue');
-            } catch (cacheErr) {
+            } catch {
                 // Non-blocking cache flush
             }
 

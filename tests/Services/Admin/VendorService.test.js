@@ -1,6 +1,7 @@
 import { jest } from '@jest/globals';
 import {
     createDynamicModel,
+    createFluentQuery,
     createMockModels,
     createMockMongoose,
     createMockCacheService
@@ -125,9 +126,9 @@ describe('Admin VendorService', () => {
 
     describe('createVendor', () => {
         it('should create a new user and vendor if user not found', async () => {
-            User.findOne.mockReturnValue({ session: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(null) }) });
+            User.findOne.mockReturnValue(createFluentQuery(null));
             User.create.mockResolvedValue([{ _id: 'u1', name: 'Test' }]);
-            Vendor.findOne.mockReturnValue({ session: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(null) }) });
+            Vendor.findOne.mockReturnValue(createFluentQuery(null));
             Vendor.create.mockResolvedValue([{ _id: 'v1', businessName: 'Biz' }]);
 
             const data = { email: 'test@test.com', phone: '123' };
@@ -139,8 +140,8 @@ describe('Admin VendorService', () => {
         });
 
         it('should throw if vendor already exists', async () => {
-            User.findOne.mockReturnValue({ session: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: 'u1', role: 'vendor' }) }) });
-            Vendor.findOne.mockReturnValue({ session: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: 'v1' }) }) });
+            User.findOne.mockReturnValue(createFluentQuery({ _id: 'u1', role: 'vendor' }));
+            Vendor.findOne.mockReturnValue(createFluentQuery({ _id: 'v1' }));
 
             await expect(VendorService.createVendor({})).rejects.toThrow(RESPONSE_MESSAGES.VENDOR.ALREADY_EXISTS);
         });
@@ -148,9 +149,9 @@ describe('Admin VendorService', () => {
 
     describe('updateVendor', () => {
         it('should throw if neither vendor nor user found', async () => {
-            Vendor.findById.mockReturnValue({ session: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(null) }) });
-            User.findById.mockReturnValue({ session: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(null) }) });
-            Vendor.findOne.mockReturnValue({ session: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(null) }) });
+            Vendor.findById.mockReturnValue(createFluentQuery(null));
+            User.findById.mockReturnValue(createFluentQuery(null));
+            Vendor.findOne.mockReturnValue(createFluentQuery(null));
 
             await expect(VendorService.updateVendor('v1', {})).rejects.toThrow(RESPONSE_MESSAGES.VENDOR.NOT_FOUND);
         });
@@ -159,9 +160,9 @@ describe('Admin VendorService', () => {
     describe('updateVendorStatus', () => {
         it('should update vendor and user status', async () => {
             const mockVendor = { _id: 'v1', user: 'u1', save: jest.fn() };
-            Vendor.findById.mockReturnValue({ session: jest.fn().mockResolvedValue(mockVendor) });
-            User.findByIdAndUpdate.mockReturnValue({ session: jest.fn().mockResolvedValue({}) });
-            User.findById.mockReturnValue({ populate: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ name: 'User' }) }) });
+            Vendor.findById.mockReturnValue(createFluentQuery(mockVendor));
+            User.findByIdAndUpdate.mockReturnValue(createFluentQuery({}));
+            User.findById.mockReturnValue(createFluentQuery({ name: 'User' }));
 
             const result = await VendorService.updateVendorStatus('v1', 'active');
             expect(mockVendor.isApproved).toBe(true);
@@ -175,7 +176,7 @@ describe('Admin VendorService', () => {
     describe('deleteVendor', () => {
         it('should mark user as deleted and vendor as not approved', async () => {
             const mockVendor = { _id: 'v1', user: 'u1' };
-            Vendor.findById.mockReturnValue({ session: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(mockVendor) }) });
+            Vendor.findById.mockReturnValue(createFluentQuery(mockVendor));
 
             await VendorService.deleteVendor('v1', 'admin1');
 
@@ -187,7 +188,7 @@ describe('Admin VendorService', () => {
     describe('verifyCategoryDocument', () => {
         it('should verify document and notify', async () => {
             const mockDoc = { _id: 'd1', vendor: 'v1', save: jest.fn() };
-            VendorDocument.findById.mockReturnValue({ session: jest.fn().mockResolvedValue(mockDoc) });
+            VendorDocument.findById.mockReturnValue(createFluentQuery(mockDoc));
 
             const result = await VendorService.verifyCategoryDocument({ documentId: 'd1', status: 'approved' });
             expect(mockDoc.status).toBe('approved');
@@ -206,9 +207,7 @@ describe('Admin VendorService', () => {
                 save: jest.fn()
             };
 
-            const mockQuery = Promise.resolve(mockVendor);
-            mockQuery.session = jest.fn().mockResolvedValue(mockVendor);
-            Vendor.findById.mockReturnValue(mockQuery);
+            Vendor.findById.mockReturnValue(createFluentQuery(mockVendor));
 
             OCRService.processDocument.mockResolvedValue({ idType: 'PAN', identifiedId: 'ABCDE1234F', name: 'Test', dob: '01/01/1990', text: 'raw' });
 
@@ -230,7 +229,7 @@ describe('Admin VendorService', () => {
                 markModified: jest.fn(),
                 save: jest.fn()
             };
-            Vendor.findById.mockReturnValue({ session: jest.fn().mockResolvedValue(mockVendor) });
+            Vendor.findById.mockReturnValue(createFluentQuery(mockVendor));
 
             await VendorService.verifyManualDocument({ vendorId: 'v1', documentField: 'adhaar', status: 'approved' });
 

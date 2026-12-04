@@ -66,7 +66,7 @@ function BannersManager({ initialBanners }) {
         setNewBanner({ title: '', imageUrl: '', linkUrl: '', position: 0 });
         router.refresh();
       }
-    } catch (e) {
+    } catch {
       toast("Error creating banner.", "error");
     } finally {
       setIsSaving(false);
@@ -204,7 +204,7 @@ function CouponsManager({ initialCoupons }) {
         setNewCoupon({ code: '', discountType: 'percentage', discountValue: 0, maxUses: 0, expiryDate: '' });
         router.refresh();
       }
-    } catch (e) {
+    } catch {
       toast("Error creating coupon.", "error");
     } finally {
       setIsSaving(false);

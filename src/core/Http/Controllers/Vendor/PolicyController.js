@@ -1,7 +1,7 @@
 import Controller from '@/core/Controllers/Controller.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 import CancellationPolicy from '@/core/Models/CancellationPolicy';
-import { getLogger } from '@/core/Lib/logger.js';
+
 
 class PolicyController extends Controller {
 

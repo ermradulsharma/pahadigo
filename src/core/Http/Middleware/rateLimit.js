@@ -63,7 +63,7 @@ export const rateLimit = ({ limit = 5, windowMs = 60000, message = 'Too many req
         if (REDIS.upstash_url && REDIS.upstash_token) {
             try {
                 const limiter = getUpstashRateLimiter(limit, windowMs, REDIS.upstash_url, REDIS.upstash_token);
-                const { success, pending, limit: _limit, remaining, reset } = await limiter.limit(cacheKey);
+                const { success, limit: _limit, remaining, reset } = await limiter.limit(cacheKey);
 
                 if (!success) {
                     return errorResponse(HTTP_STATUS.TO_MANY_REQUESTS, message, DEFAULTS.ARRAY, {

@@ -230,25 +230,6 @@ class ProfileService {
         };
     }
 
-    // buildBusinessDocumentList(documents = {}) {
-    //     const list = [];
-    //     for (const [key, value] of Object.entries(documents)) {
-    //         const label = formatDocLabel(key);
-    //         const entries = Array.isArray(value) ? value : [value];
-    //         for (const doc of entries) {
-    //             if (doc?.url) {
-    //                 list.push({
-    //                     document_name: label,
-    //                     status: normalizeDocStatus(doc.status),
-    //                     url: doc.url,
-    //                     reject_reason: doc.reason || null
-    //                 });
-    //             }
-    //         }
-    //     }
-    //     return list;
-    // }
-
     buildCategoryDocEntry(name, isMandatory, uploaded, now) {
         const isExpired = Boolean(uploaded?.expiry_date && new Date(uploaded.expiry_date) < now);
         const status = uploaded ? (isExpired ? 'expired' : normalizeDocStatus(uploaded.status)) : 'not_uploaded';
@@ -330,7 +311,6 @@ class ProfileService {
         }));
 
         const { packages, package_summary } = this.buildPackageStats(pkg);
-        // const business_document_list = this.buildBusinessDocumentList(business.documents);
         const { category_document, hasAllMandatoryVerified } = this.buildCategoryDocuments(
             business.category || [],
             categoryRequirements,

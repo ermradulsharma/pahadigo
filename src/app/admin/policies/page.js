@@ -11,7 +11,7 @@ export default async function PoliciesPage() {
     
     try {
         rawPolicies = await PolicyService.getPolicies();
-    } catch (e) {
+    } catch {
         // Handle gracefully
     }
     

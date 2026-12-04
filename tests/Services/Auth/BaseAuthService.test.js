@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/core/Models/User.js', () => ({
     default: {
@@ -16,12 +17,7 @@ jest.unstable_mockModule('@/core/Models/Vendor.js', () => ({
 
 jest.unstable_mockModule('@/core/Models/VendorClosure.js', () => ({
     default: {
-        find: jest.fn().mockReturnValue({
-            select: jest.fn().mockReturnThis(),
-            populate: jest.fn().mockReturnThis(),
-            sort: jest.fn().mockReturnThis(),
-            lean: jest.fn().mockResolvedValue([])
-        })
+        find: jest.fn().mockReturnValue(createFluentQuery([]))
     }
 }));
 
@@ -83,8 +79,8 @@ describe('BaseAuthService', () => {
     describe('verifyToken', () => {
         it('should verify token and return user', async () => {
             verifyToken.mockResolvedValue({ id: 'u1' });
-            User.findById.mockReturnValue({ select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: 'u1', role: 'traveller' }) }) });
-            Vendor.findOne.mockReturnValue({ select: jest.fn().mockReturnThis(), populate: jest.fn().mockReturnThis(), lean: jest.fn().mockResolvedValue(null) });
+            User.findById.mockReturnValue(createFluentQuery({ _id: 'u1', role: 'traveller' }));
+            Vendor.findOne.mockReturnValue(createFluentQuery(null));
             
             const result = await BaseAuthService.verifyToken('u1');
             expect(result.id).toBe('u1');
@@ -92,8 +88,8 @@ describe('BaseAuthService', () => {
 
         it('should return vendor data if user is vendor', async () => {
             verifyToken.mockResolvedValue({ id: 'u1' });
-            User.findById.mockReturnValue({ select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: 'u1', role: 'vendor' }) }) });
-            Vendor.findOne.mockReturnValue({ select: jest.fn().mockReturnThis(), populate: jest.fn().mockReturnThis(), lean: jest.fn().mockResolvedValue({ _id: 'v1', businessName: 'Biz' }) });
+            User.findById.mockReturnValue(createFluentQuery({ _id: 'u1', role: 'vendor' }));
+            Vendor.findOne.mockReturnValue(createFluentQuery({ _id: 'v1', businessName: 'Biz' }));
             
             const result = await BaseAuthService.verifyToken('u1');
             expect(result.businessProfile.businessName).toBe('Biz');
@@ -101,7 +97,7 @@ describe('BaseAuthService', () => {
 
         it('should throw if user not found', async () => {
             verifyToken.mockResolvedValue({ id: 'u1' });
-            User.findById.mockReturnValue({ select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(null) }) });
+            User.findById.mockReturnValue(createFluentQuery(null));
             await expect(BaseAuthService.verifyToken('u1')).rejects.toThrow(RESPONSE_MESSAGES.USER.NOT_FOUND);
         });
     });
@@ -156,21 +152,21 @@ describe('BaseAuthService', () => {
 
     describe('updateUserProfile', () => {
         it('should throw if user not found', async () => {
-            User.findById.mockResolvedValue(null);
+            User.findById.mockReturnValue(createFluentQuery(null));
             await expect(BaseAuthService.updateUserProfile('u1', {})).rejects.toThrow(RESPONSE_MESSAGES.ERROR.NOT_FOUND);
         });
 
         it('should strip forbidden fields', async () => {
-            User.findById.mockResolvedValue({ _id: 'u1' });
-            User.findByIdAndUpdate.mockResolvedValue({ _id: 'u1' });
+            User.findById.mockReturnValue(createFluentQuery({ _id: 'u1' }));
+            User.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: 'u1' }));
             
             await BaseAuthService.updateUserProfile('u1', { name: 'Test', role: 'admin', status: 'active' });
             expect(User.findByIdAndUpdate).toHaveBeenCalledWith('u1', { name: 'Test' }, expect.any(Object));
         });
 
         it('should handle address and mapToGeoJSON', async () => {
-            User.findById.mockResolvedValue({ _id: 'u1' });
-            User.findByIdAndUpdate.mockResolvedValue({ _id: 'u1' });
+            User.findById.mockReturnValue(createFluentQuery({ _id: 'u1' }));
+            User.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: 'u1' }));
             
             await BaseAuthService.updateUserProfile('u1', { address: { city: 'Test' } });
             expect(mapToGeoJSON).toHaveBeenCalled();
@@ -180,13 +176,13 @@ describe('BaseAuthService', () => {
 
     describe('deactivateUserAccount', () => {
         it('should deactivate account', async () => {
-            User.findByIdAndUpdate.mockResolvedValue({ _id: 'u1' });
+            User.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: 'u1' }));
             await BaseAuthService.deactivateUserAccount('u1', 'reason');
             expect(User.findByIdAndUpdate).toHaveBeenCalledWith('u1', expect.objectContaining({ status: 'deleted', deletedReason: 'reason' }), expect.any(Object));
         });
 
         it('should throw if user not found', async () => {
-            User.findByIdAndUpdate.mockResolvedValue(null);
+            User.findByIdAndUpdate.mockReturnValue(createFluentQuery(null));
             await expect(BaseAuthService.deactivateUserAccount('u1')).rejects.toThrow(RESPONSE_MESSAGES.ERROR.NOT_FOUND);
         });
     });

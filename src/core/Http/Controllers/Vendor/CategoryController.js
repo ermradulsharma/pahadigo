@@ -6,7 +6,7 @@ import { NOTIFICATION } from '@/core/Constants/notification';
 import User from '@/core/Models/User';
 import { userAuthResponse } from '@/core/Helpers/userProfileHelper';
 import { getLogger } from '@/core/Lib/logger.js';
-import { DocumentService } from '@/core/Services/Vendor';
+
 
 /**
  * CategoryController (Vendor Role) - Specialized management of
@@ -20,7 +20,7 @@ class CategoryController extends Controller {
             const userId = this.ensureAuth(req);
             const categories = await CategoryService.getAssignedCategories(userId);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.CATEGORIES_FETCHED, categories);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -30,7 +30,7 @@ class CategoryController extends Controller {
         try {
             const userId = this.ensureAuth(req);
             const body = req.payload;
-            const category = await CategoryService.assignBusinessCategory(userId, body);
+            await CategoryService.assignBusinessCategory(userId, body);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CATEGORY.ADDED);
         } catch (error) {
             return this.handleError(error, req, 'CategoryController:assignCategory');
@@ -65,7 +65,7 @@ class CategoryController extends Controller {
         try {
             const userId = this.ensureAuth(req);
             const body = params.slug;
-            const category = await CategoryService.removeBusinessCategory(userId, body);
+            await CategoryService.removeBusinessCategory(userId, body);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CATEGORY.REMOVED);
         } catch (error) {
             return this.handleError(error, req, 'CategoryController:removeCategory');

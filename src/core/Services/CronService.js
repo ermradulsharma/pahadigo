@@ -3,9 +3,8 @@ import Dispute from '@/core/Models/Dispute.js';
 import SearchLog from '@/core/Models/SearchLog.js';
 import AuditLog from '@/core/Models/AuditLog.js';
 import NotificationService from '@/core/Services/General/NotificationService.js';
-import { BOOKING_STATUS, PAYMENT_STATUS, STATUS } from '@/core/Constants/index.js';
+import { BOOKING_STATUS, PAYMENT_STATUS } from '@/core/Constants/index.js';
 import { getLogger } from '@/core/Lib/logger.js';
-import CacheService from '@/core/Services/CacheService.js';
 import InventoryService from '@/core/Services/Traveller/InventoryService.js';
 import { getBookingsBy, getDisputesBy } from '@/core/Helpers/queryHelpers.js';
 
@@ -151,7 +150,7 @@ class CronService {
                 const { getAppConfig } = await import('@/core/Lib/appConfig.js');
                 const config = await getAppConfig();
                 if (config?.audit_log_retention_days) retentionDays = config.audit_log_retention_days;
-            } catch (cfgErr) {
+            } catch {
                 // Fallback to default retention
             }
 

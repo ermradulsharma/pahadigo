@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/models/Policy.js', () => ({
     default: {
@@ -23,7 +24,7 @@ describe('Industry Standard: PolicyService Business Logic', () => {
     });
 
     it('[Policies] should fetch all policies or filtered by target', async () => {
-        Policy.find.mockResolvedValue([{ type: 'privacy' }]);
+        Policy.find.mockReturnValue(createFluentQuery([{ type: 'privacy' }]));
         const result = await PolicyService.getPolicies('traveller');
         expect(Policy.find).toHaveBeenCalledWith({ target: 'traveller' });
         expect(result).toHaveLength(1);

@@ -2,10 +2,9 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '@/core/Api/index.js';
-import VendorTabs from '@/components/admin/VendorTabs.js';
-import { DetailItem, StatusBadge, Badge, SidebarCard, UnifiedStatusMenu, ProgressItem, DocumentSection, MainPanelCard, VendorHeader, Modal } from '@/components/admin/VendorUIFragments.js';
+import { DetailItem, StatusBadge, SidebarCard, UnifiedStatusMenu, MainPanelCard, VendorHeader, Modal } from '@/components/admin/VendorUIFragments.js';
 import { useToast } from '@/components/ui/ToastContext.js';
-import { AlertTriangle, ShieldCheck, UserCheck, Zap, Award, Search, Check as CheckIcon, MapPin, Link2, User, Activity, Fingerprint, Globe, Code, Share2 } from 'lucide-react';
+import { AlertTriangle, UserCheck, Zap, MapPin, Link2, User, Activity, Fingerprint, Globe, Code, Share2 } from 'lucide-react';
 
 const getInitialPersonalFormData = (vendor) => {
   const ec = vendor?.emergencyContacts?.[0] || {};

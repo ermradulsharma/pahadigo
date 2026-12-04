@@ -1,10 +1,9 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/core/Models/User.js', () => ({
     default: {
-        findOne: jest.fn(() => ({
-            select: jest.fn().mockReturnThis()
-        })),
+        findOne: jest.fn(),
         findById: jest.fn()
     }
 }));
@@ -33,9 +32,7 @@ describe('Industry Standard: Admin AuthService Logic', () => {
                 comparePassword: jest.fn().mockResolvedValue(true),
                 toObject: () => ({ email: 'admin@test.com' })
             };
-            User.findOne.mockReturnValue({
-                select: jest.fn().mockResolvedValue(user)
-            });
+            User.findOne.mockReturnValue(createFluentQuery(user));
             BaseAuthService.generateAndSaveTokens.mockResolvedValue({
                 accessToken: 'access-token',
                 refreshToken: 'refresh-token'
@@ -49,9 +46,7 @@ describe('Industry Standard: Admin AuthService Logic', () => {
 
         it('[Failure] should block non-admin from password login', async () => {
             const user = { role: 'traveller' };
-            User.findOne.mockReturnValue({
-                select: jest.fn().mockResolvedValue(user)
-            });
+            User.findOne.mockReturnValue(createFluentQuery(user));
 
             await expect(AuthService.authenticateWithPassword({ email: 'user@test.com', password: 'password' }))
                 .rejects.toThrow();
@@ -61,7 +56,7 @@ describe('Industry Standard: Admin AuthService Logic', () => {
     describe('[resetPassword]', () => {
         it('[Success] should update password', async () => {
             const user = { save: jest.fn() };
-            User.findById.mockResolvedValue(user);
+            User.findById.mockReturnValue(createFluentQuery(user));
 
             const result = await AuthService.resetPassword('a1', 'new-pass');
 

@@ -3,7 +3,10 @@ import { jest } from '@jest/globals';
 const createQueryMock = (val) => ({
     select: jest.fn().mockReturnThis(),
     populate: jest.fn().mockReturnThis(),
-    lean: jest.fn().mockResolvedValue(val)
+    session: jest.fn().mockReturnThis(),
+    lean: jest.fn().mockReturnThis(),
+    exec: jest.fn().mockResolvedValue(val),
+    then: (resolve, reject) => Promise.resolve(val).then(resolve, reject)
 });
 
 jest.unstable_mockModule('@/core/Models/Package.js', () => ({
@@ -11,7 +14,11 @@ jest.unstable_mockModule('@/core/Models/Package.js', () => ({
         findById: jest.fn(() => createQueryMock({ vendor: { _id: 'v1' } })),
         findOne: jest.fn(() => createQueryMock({ _id: 'item1', catalogId: 'p123', category: 'trekking', isActive: true })),
         find: jest.fn(() => createQueryMock([])),
-        aggregate: jest.fn()
+        aggregate: jest.fn(),
+        schema: {
+            paths: {},
+            path: jest.fn()
+        }
     }
 }));
 

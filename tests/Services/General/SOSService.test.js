@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/models/User.js', () => ({
     default: {
@@ -22,7 +23,7 @@ describe('Industry Standard: SOSService Business Logic', () => {
 
     it('[Persistence] should update emergency contacts in user profile', async () => {
         const validContacts = [{ name: 'Dad', phone: '123' }];
-        User.findByIdAndUpdate.mockResolvedValue({ _id: 'u123', emergencyContacts: validContacts });
+        User.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: 'u123', emergencyContacts: validContacts }));
 
         const result = await SOSService.updateEmergencyContacts('u123', validContacts);
 

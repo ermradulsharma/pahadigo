@@ -16,7 +16,7 @@ class InquiryController extends Controller {
 
             const inquiry = await PolicyService.submitInquiry(body);
             return this.success(HTTP_STATUS.CREATED, RESPONSE_MESSAGES.INQUIRY.SUBMITTED, inquiry);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -28,7 +28,7 @@ class InquiryController extends Controller {
             if (!body.email) return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.VALIDATION.REQUIRED_FIELDS);
             const result = await NotificationService.sendNewsletterWelcomeEmail(body.email);
             return this.success(HTTP_STATUS.CREATED, 'Successfully subscribed to the newsletter!', result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

@@ -199,18 +199,6 @@ export class PackageNotificationService {
             priority: NOTIFICATION_PRIORITIES.MEDIUM
         });
     }
-
-    // sendPackageStatusUpdatedEmail(email, details) {
-    //     return this._notify(email, details, {
-    //         contextName: 'PackageStatusUpdated',
-    //         template: NOTIFICATION.TEMPLATE.PACKAGE.STATUS,
-    //         subject: NOTIFICATION.SUBJECT.BUSINESS.PACKAGE_STATUS_UPDATED,
-    //         title: NOTIFICATION.PUSH.BUSINESS.TITLE.PACKAGE_STATUS_UPDATED,
-    //         message: NOTIFICATION.PUSH.BUSINESS.BODY.PACKAGE_STATUS_UPDATED,
-    //         type: NOTIFICATION.PUSH.BUSINESS.TYPE.PACKAGE_STATUS_UPDATED,
-    //         priority: NOTIFICATION_PRIORITIES.MEDIUM
-    //     });
-    // }
 }
 
 export default new PackageNotificationService();

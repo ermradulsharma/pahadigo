@@ -29,7 +29,7 @@ export default function PackageShareButton({ title }) {
                 await navigator.clipboard.writeText(url);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2200);
-            } catch (err) {
+            } catch {
                 // Ignore clipboard failure
             }
         }

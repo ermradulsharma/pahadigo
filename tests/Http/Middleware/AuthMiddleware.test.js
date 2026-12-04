@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/core/Helpers/jwt.js', () => ({
     verifyToken: jest.fn(),
@@ -23,11 +24,7 @@ describe('Core Middleware: Auth', () => {
     it('[Success] should allow authorized requests with valid token and active user', async () => {
         const req = { headers: { get: (name) => name === 'authorization' ? 'Bearer valid-token' : null } };
         verifyToken.mockResolvedValue({ id: 'u1' });
-        User.findById.mockReturnValue({
-            select: jest.fn().mockReturnValue({
-                lean: jest.fn().mockResolvedValue({ _id: 'u1', status: 'active' })
-            })
-        });
+        User.findById.mockReturnValue(createFluentQuery({ _id: 'u1', status: 'active' }));
 
         const result = await authMiddleware(req);
 
@@ -45,11 +42,7 @@ describe('Core Middleware: Auth', () => {
     it('[Failure] should deny if user is blocked', async () => {
         const req = { headers: { get: (name) => name === 'authorization' ? 'Bearer valid-token' : null } };
         verifyToken.mockResolvedValue({ id: 'u1' });
-        User.findById.mockReturnValue({
-            select: jest.fn().mockReturnValue({
-                lean: jest.fn().mockResolvedValue({ _id: 'u1', status: 'blocked' })
-            })
-        });
+        User.findById.mockReturnValue(createFluentQuery({ _id: 'u1', status: 'blocked' }));
 
         const result = await authMiddleware(req);
         expect(result.authorized).toBe(false);

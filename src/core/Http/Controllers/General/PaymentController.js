@@ -80,7 +80,7 @@ class PaymentController extends Controller {
       }
 
       return this.success(HTTP_STATUS.OK, 'Webhook processed', { received: true });
-    } catch (error) {
+    } catch {
       return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, 'Webhook processing failed');
     }
   }

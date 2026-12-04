@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback, use } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { DetailItem, StatusBadge, SidebarCard, MainPanelCard, VendorHeader, Modal, UnifiedStatusMenu } from '@/components/admin/VendorUIFragments.js';
-import { AlertTriangle, Zap, MapPin, Link2, User, Activity, Fingerprint, Globe, UserCheck, Share2, Code, CalendarDays, Heart, Plus } from 'lucide-react';
+import { AlertTriangle, Zap, MapPin, User, Activity, Fingerprint, Globe, UserCheck, Share2, Code, CalendarDays, Heart, Plus } from 'lucide-react';
 import Loading from '@/components/admin/Loading.js';
 import api from '@/core/Api/index.js';
 import { useToast } from '@/components/ui/ToastContext.js';
@@ -130,7 +130,7 @@ export default function TravellerViewPage({ params }) {
                 } else if (mounted) {
                     setError(data.error || 'Failed to fetch traveller data');
                 }
-            } catch (err) {
+            } catch {
                 if (mounted) setError('An error occurred while fetching traveller data');
             } finally {
                 if (mounted) setLoading(false);
@@ -155,17 +155,6 @@ export default function TravellerViewPage({ params }) {
             toast(e?.message || "Error communicating with server.", 'error');
         } finally {
             setSaving(false);
-        }
-    };
-
-    const fetchPackagesForBooking = async () => {
-        try {
-            const data = await api.admin.packages.getAll();
-            if (data.success && data.data?.packages) {
-                setBookingPackages(data.data.packages);
-            }
-        } catch (err) {
-            // failed to fetch packages
         }
     };
 
@@ -247,7 +236,7 @@ export default function TravellerViewPage({ params }) {
             } else {
                 toast(data.error || "Failed to create booking.", 'error');
             }
-        } catch (err) {
+        } catch {
             toast("Error creating booking.", 'error');
         } finally {
             setCreatingBooking(false);
@@ -273,7 +262,7 @@ export default function TravellerViewPage({ params }) {
             } else {
                 toast("Failed to update profile: " + (data.error || "Unknown error"), 'error');
             }
-        } catch (e) {
+        } catch {
             toast("Error updating profile", 'error');
         } finally {
             setSaving(false);

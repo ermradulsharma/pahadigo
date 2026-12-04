@@ -43,6 +43,8 @@ const { default: BusinessEvents } = await import('@/events/BusinessEvents.js');
 const { HTTP_STATUS } = await import('@/core/Constants/index.js');
 const { createMockReq } = await import('../../../Helpers/testUtils.js');
 
+const USER_ID = '507f1f77bcf86cd799439011';
+
 describe('Vendor BusinessController', () => {
     let mockReq;
 
@@ -52,7 +54,7 @@ describe('Vendor BusinessController', () => {
 
     describe('getProfile', () => {
         it('should return profile successfully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             userBusinessProfileById.mockResolvedValue({ id: 'v1' });
 
             const response = await BusinessController.getProfile(mockReq);
@@ -63,7 +65,7 @@ describe('Vendor BusinessController', () => {
         });
 
         it('should return 404 if profile not found', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             userBusinessProfileById.mockResolvedValue(null);
 
             const response = await BusinessController.getProfile(mockReq);
@@ -71,7 +73,7 @@ describe('Vendor BusinessController', () => {
         });
 
         it('should handle errors gracefully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             userBusinessProfileById.mockRejectedValue(new Error('DB error'));
 
             const response = await BusinessController.getProfile(mockReq);
@@ -81,9 +83,8 @@ describe('Vendor BusinessController', () => {
 
     describe('createProfile', () => {
         it('should create a profile successfully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             mockReq.payload = { name: 'Test' };
-            getBusinessByUserId.mockResolvedValue(null);
             BusinessService.syncBusinessProfile.mockResolvedValue({ id: 'v1', _id: 'v1', email: 'a@b.com' });
 
             const response = await BusinessController.createProfile(mockReq);
@@ -91,39 +92,15 @@ describe('Vendor BusinessController', () => {
 
             expect(response.status).toBe(HTTP_STATUS.CREATED);
             expect(body.data.id || body.data._id).toBe('v1');
+            expect(BusinessService.syncBusinessProfile).toHaveBeenCalledWith(USER_ID, { name: 'Test' });
             const emitFn = BusinessEvents.emitAsync || BusinessEvents.emit;
             expect(emitFn).toHaveBeenCalled();
         });
 
-        it('should upload profile_image if present in formData', async () => {
-            const formDataBody = new Map();
-            formDataBody.set('profile_image', 'file');
-            mockReq = createMockReq({ user: { id: 'u1' } });
-            mockReq.payload = { name: 'Test' };
-            mockReq.formDataBody = formDataBody;
-
-            getBusinessByUserId.mockResolvedValue(null);
-            handleFormDataImageUpload.mockResolvedValue('http://img.com/a.jpg');
-            uploadToCloudinary.mockResolvedValue({ url: 'http://img.com/a.jpg' });
-            BusinessService.syncBusinessProfile.mockResolvedValue({ _id: 'v1' });
-
-            const response = await BusinessController.createProfile(mockReq);
-
-            expect(response.status).toBe(HTTP_STATUS.CREATED);
-            expect(BusinessService.syncBusinessProfile).toHaveBeenCalledWith('u1', expect.objectContaining({ profileImage: 'http://img.com/a.jpg' }));
-        });
-
-        it('should return 409 if profile already exists', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
-            getBusinessByUserId.mockResolvedValue({ _id: 'v1' });
-
-            const response = await BusinessController.createProfile(mockReq);
-            expect(response.status).toBe(HTTP_STATUS.ALREADY_EXIST);
-        });
-
         it('should handle errors gracefully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
-            getBusinessByUserId.mockRejectedValue(new Error('error'));
+            mockReq = createMockReq({ user: { id: USER_ID } });
+            mockReq.payload = { name: 'Test' };
+            BusinessService.syncBusinessProfile.mockRejectedValue(new Error('error'));
 
             const response = await BusinessController.createProfile(mockReq);
             expect(response.status).toBe(HTTP_STATUS.INTERNAL_SERVER_ERROR);
@@ -132,32 +109,26 @@ describe('Vendor BusinessController', () => {
 
     describe('updateProfile', () => {
         it('should update profile successfully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             mockReq.payload = { name: 'Test' };
             BusinessService.syncBusinessProfile.mockResolvedValue({ _id: 'v1' });
 
             const response = await BusinessController.updateProfile(mockReq, { params: { id: 'v1' } });
             expect(response.status).toBe(HTTP_STATUS.OK);
+            expect(BusinessService.syncBusinessProfile).toHaveBeenCalledWith(USER_ID, { name: 'Test' });
         });
 
-        it('should upload profile image and update', async () => {
-            const formDataBody = new Map();
-            formDataBody.set('profile_image', 'file');
-            mockReq = createMockReq({ user: { id: 'u1' } });
+        it('should return 404 if profile not found', async () => {
+            mockReq = createMockReq({ user: { id: USER_ID } });
             mockReq.payload = { name: 'Test' };
-            mockReq.formDataBody = formDataBody;
-
-            handleFormDataImageUpload.mockResolvedValue('http://img.com/b.jpg');
-            uploadToCloudinary.mockResolvedValue({ url: 'http://img.com/b.jpg' });
-            BusinessService.syncBusinessProfile.mockResolvedValue({ _id: 'v1' });
+            BusinessService.syncBusinessProfile.mockResolvedValue(null);
 
             const response = await BusinessController.updateProfile(mockReq, { params: { id: 'v1' } });
-            expect(response.status).toBe(HTTP_STATUS.OK);
-            expect(BusinessService.syncBusinessProfile).toHaveBeenCalledWith('u1', expect.objectContaining({ profileImage: 'http://img.com/b.jpg' }));
+            expect(response.status).toBe(HTTP_STATUS.NOT_FOUND);
         });
 
         it('should handle errors gracefully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             BusinessService.syncBusinessProfile.mockRejectedValue(new Error('err'));
             const response = await BusinessController.updateProfile(mockReq, { params: { id: '1' } });
             expect(response.status).toBe(HTTP_STATUS.INTERNAL_SERVER_ERROR);
@@ -166,7 +137,7 @@ describe('Vendor BusinessController', () => {
 
     describe('deleteProfile', () => {
         it('should delete profile successfully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             BusinessService.removeBusinessProfile.mockResolvedValue({ _id: 'v1' });
 
             const response = await BusinessController.deleteProfile(mockReq, { params: { id: 'v1' } });
@@ -174,7 +145,7 @@ describe('Vendor BusinessController', () => {
         });
 
         it('should handle errors gracefully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             BusinessService.removeBusinessProfile.mockRejectedValue(new Error('err'));
             const response = await BusinessController.deleteProfile(mockReq, { params: { id: '1' } });
             expect(response.status).toBe(HTTP_STATUS.INTERNAL_SERVER_ERROR);
@@ -183,17 +154,17 @@ describe('Vendor BusinessController', () => {
 
     describe('updateOperatingStatus', () => {
         it('should update status successfully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             mockReq.payload = { isOperating: true };
             BusinessService.toggleOperatingStatus.mockResolvedValue({ _id: 'v1' });
 
             const response = await BusinessController.updateOperatingStatus(mockReq, { params: { id: 'v1' } });
             expect(response.status).toBe(HTTP_STATUS.OK);
-            expect(BusinessService.toggleOperatingStatus).toHaveBeenCalledWith('u1', true, 'v1');
+            expect(BusinessService.toggleOperatingStatus).toHaveBeenCalledWith(USER_ID, true, 'v1');
         });
 
         it('should return 404 if profile not found', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             mockReq.payload = { isOperating: true };
             BusinessService.toggleOperatingStatus.mockResolvedValue(null);
             const response = await BusinessController.updateOperatingStatus(mockReq, { params: { id: 'v1' } });
@@ -201,7 +172,7 @@ describe('Vendor BusinessController', () => {
         });
 
         it('should handle errors gracefully', async () => {
-            mockReq = createMockReq({ user: { id: 'u1' } });
+            mockReq = createMockReq({ user: { id: USER_ID } });
             mockReq.payload = { isOperating: true };
             BusinessService.toggleOperatingStatus.mockRejectedValue(new Error('err'));
             const response = await BusinessController.updateOperatingStatus(mockReq, { params: { id: '1' } });

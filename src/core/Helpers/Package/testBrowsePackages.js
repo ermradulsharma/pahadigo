@@ -35,7 +35,6 @@ import { VERIFICATION_STATUS } from '@/core/Constants/index.js';
 import { normalizeCoordinates, calculateDistanceKm } from '@/core/Services/Shared/PackageCore.js';
 import { packageItemResponse } from './packageResponse.js';
 import { paginateItems, buildEmptyResult, sortItems, schemaKey, itemsReviews, itemsWishlist, itemsProject } from './shared.js';
-import { getAppConfig } from '@/core/Lib/appConfig.js';
 import { escapeRegex } from '@/core/Helpers/security.js';
 
 // =============================================================================
@@ -331,7 +330,6 @@ export async function getTestBrowsePackages(options = {}) {
     // =========================================================================
 
     let result = {};
-    let categorySpecificItems = [];
     for (const cat of categories) {
         const slug = (cat.slug || '').toLowerCase();
         const matchedItems = itemsByCategory[slug] || [];
@@ -381,9 +379,6 @@ export async function getPackageItemById(itemId, userId = null) {
 
     const categories = await getCategoriesBy({ isActive: true });
     if (!categories || categories.length === 0) return null;
-
-    const config = await getAppConfig().catch(() => null);
-    const serviceTax = config?.tax?.service_tax ?? 10;
 
     const hasUserId = Boolean(userId && mongoose.Types.ObjectId.isValid(userId));
     const userObjectId = hasUserId ? new mongoose.Types.ObjectId(userId) : null;

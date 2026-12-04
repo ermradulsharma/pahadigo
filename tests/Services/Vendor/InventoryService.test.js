@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import { createMockModels } from '../../utils/mockHelpers.js';
+import { createFluentQuery, createMockModels } from '../../utils/mockHelpers.js';
 
 const mockInventoryInstance = {
     calendar: [],
@@ -13,7 +13,7 @@ function MockInventory(data) {
 MockInventory.findOne = jest.fn();
 MockInventory.prototype.save = mockInventoryInstance.save;
 
-const mockQuery = { lean: jest.fn() };
+const mockQuery = createFluentQuery(null);
 
 const mockModels = createMockModels({
     Inventory: MockInventory,
@@ -39,7 +39,7 @@ describe('Industry Standard: Vendor InventoryService Logic', () => {
             const itemId = 'i1';
             const serviceType = 'trekking';
             const existingInv = new MockInventory({ vendorId, itemId, calendar: [] });
-            Inventory.findOne.mockResolvedValue(existingInv);
+            Inventory.findOne.mockReturnValue(createFluentQuery(existingInv));
 
             const updates = [{ date: new Date('2024-01-01'), totalUnits: 10 }];
             const result = await InventoryService.update(vendorId, itemId, serviceType, updates);
@@ -57,8 +57,8 @@ describe('Industry Standard: Vendor InventoryService Logic', () => {
             const mockPackage = {
                 trekking: [{ _id: 'i1', availability: { total: 5 } }]
             };
-            mockQuery.lean.mockResolvedValue(mockPackage);
-            Inventory.findOne.mockResolvedValue(null);
+            mockQuery._setResolvedValue(mockPackage);
+            Inventory.findOne.mockReturnValue(createFluentQuery(null));
 
             const result = await InventoryService.initialize(vendorId, itemId, 'trekking', 30);
 

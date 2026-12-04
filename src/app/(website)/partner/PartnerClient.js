@@ -7,7 +7,6 @@ import {
     TrendingUp,
     ShieldCheck,
     Banknote,
-    MapPin,
     CheckCircle2,
     ArrowRight,
     Users,

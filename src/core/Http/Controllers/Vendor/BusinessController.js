@@ -1,8 +1,8 @@
 import BusinessService from '@/core/Services/Vendor/BusinessService.js';
-import { getBusinessById, getBusinessByUserId, getBusinessByIdAndUserId } from '@/core/Helpers/queryHelpers.js';
+
 import { HTTP_STATUS, RESPONSE_MESSAGES, STATUS } from '@/core/Constants/index.js';
 import { handleFormDataImageUpload } from '@/core/Helpers/cloudinary.js';
-import { businessAuthResponse, businessDetailsFormat } from '@/core/Helpers/businessHelper.js';
+
 import { userBusinessProfileById } from '@/core/Helpers/userProfileHelper.js';
 import Controller from '@/core/Controllers/Controller.js';
 import BusinessEvents from '@/events/BusinessEvents.js';
@@ -43,8 +43,6 @@ class BusinessController extends Controller {
         try {
             const userId = this.ensureAuth(req);
             const body = req.payload;
-            // const existingProfile = await getBusinessByUserId(userId);
-            // if (existingProfile) return this.error(HTTP_STATUS.ALREADY_EXIST, RESPONSE_MESSAGES.VENDOR.PROFILE_ALREADY_EXISTS);
             const result = await BusinessService.syncBusinessProfile(userId, body);
             if (result.email) await BusinessEvents.emitAsync(NOTIFICATION.KEY.BUSINESS.PROFILE_CREATED, { identifier: result.email, details: result });
             return this.success(HTTP_STATUS.CREATED, RESPONSE_MESSAGES.VENDOR.PROFILE_INITIATED, result);

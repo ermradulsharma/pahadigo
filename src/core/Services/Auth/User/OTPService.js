@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { DEFAULTS, USER_ROLES } from '@/core/Constants/index.js';
+import { DEFAULTS } from '@/core/Constants/index.js';
 import User from '@/core/Models/User.js';
 import AuthEvents from '@/core/Events/AuthEvents.js';
 import { getAppConfig } from '@/core/Lib/appConfig.js';

@@ -1,13 +1,11 @@
 'use client';
-import { useEffect, useState, use } from 'react';
+import {  useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import api from '@/core/Api/index.js';
 import Image from 'next/image';
 import { useToast } from '@/components/ui/ToastContext.js';
-import VendorTabs from '@/components/admin/VendorTabs.js';
 import { StatusBadge, MainPanelCard, VendorHeader } from '@/components/admin/VendorUIFragments.js';
-import { FileText, ShieldCheck, Eye, Check as CheckIcon, X } from 'lucide-react';
+import {  ShieldCheck, Eye, Check as CheckIcon, X } from 'lucide-react';
 
 export default function DocumentsTab({ vendor, setVendor, id, activeTab, setActiveTab, onRefresh }) {
   const router = useRouter();

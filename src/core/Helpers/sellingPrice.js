@@ -9,7 +9,6 @@ export async function sellingPrice(pricingInput, category, currentPricing = {}) 
 
     // check GST is zero or null
     const inputGST = pricingInput.gst !== undefined ? pricingInput.gst : (currentPricing.gst !== undefined ? currentPricing.gst : 0);
-    // const inputGST = pricingInput.gst || currentPricing.gst || 0;
     const isProvided = inputGST !== undefined && inputGST !== null && String(inputGST).trim() !== '';
     const parsedNumber = isProvided ? parseFloat(inputGST) : null;
     const isParseGST = !isNaN(parsedNumber) ? parsedNumber : null;

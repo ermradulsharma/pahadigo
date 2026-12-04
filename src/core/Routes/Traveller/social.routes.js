@@ -1,4 +1,3 @@
-import SOSController from '@/core/Controllers/General/SOSController.js';
 import ChatController from '@/core/Http/Controllers/General/ChatController.js';
 import Router from '@/core/Routes/Router.js';
 import { wrap } from '@/core/Routes/helpers.js';

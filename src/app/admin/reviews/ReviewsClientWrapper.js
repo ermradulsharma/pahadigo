@@ -21,7 +21,7 @@ export default function ReviewsClientWrapper({ initialReviews }) {
         setReviews(prev => prev.map(r => r._id === review._id ? { ...r, isVisible: !r.isVisible } : r));
         router.refresh();
       }
-    } catch (error) {
+    } catch {
       toast("Failed to update review status", "error");
     }
   };
@@ -34,7 +34,7 @@ export default function ReviewsClientWrapper({ initialReviews }) {
         setReviews(prev => prev.filter(r => r._id !== id));
         router.refresh();
       }
-    } catch (error) {
+    } catch {
       toast("Failed to delete review", "error");
     }
   };

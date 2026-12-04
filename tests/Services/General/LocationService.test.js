@@ -1,10 +1,14 @@
 import { jest } from '@jest/globals';
 
 const createMockQuery = (val) => ({
+    select: jest.fn().mockReturnThis(),
+    populate: jest.fn().mockReturnThis(),
     sort: jest.fn().mockReturnThis(),
     skip: jest.fn().mockReturnThis(),
     limit: jest.fn().mockReturnThis(),
-    lean: jest.fn().mockResolvedValue(val),
+    session: jest.fn().mockReturnThis(),
+    lean: jest.fn().mockReturnThis(),
+    exec: jest.fn().mockResolvedValue(val),
     _resolvedValue: val,
     then: jest.fn(function(resolve) { resolve(this._resolvedValue); })
 });
@@ -35,7 +39,7 @@ describe('Industry Standard: LocationService Business Logic', () => {
 
     it('[Countries] should fetch paginated active countries', async () => {
         const mockCountries = [{ name: 'India' }, { name: 'Nepal' }];
-        Country.countDocuments.mockResolvedValue(100);
+        Country.countDocuments.mockReturnValue(createMockQuery(100));
         Country.find.mockReturnValue(createMockQuery(mockCountries));
 
         const result = await LocationService.getCountries(1, 10);
@@ -46,7 +50,7 @@ describe('Industry Standard: LocationService Business Logic', () => {
     });
 
     it('[Countries] should handle "all" limit parameter for broad retrieval', async () => {
-        Country.countDocuments.mockResolvedValue(10);
+        Country.countDocuments.mockReturnValue(createMockQuery(10));
         Country.find.mockReturnValue(createMockQuery([]));
 
         const result = await LocationService.getCountries(1, 'all');
@@ -56,7 +60,7 @@ describe('Industry Standard: LocationService Business Logic', () => {
 
     it('[States] should fetch paginated active states by country', async () => {
         const mockStates = [{ name: 'Uttarakhand' }];
-        State.countDocuments.mockResolvedValue(5);
+        State.countDocuments.mockReturnValue(createMockQuery(5));
         State.find.mockReturnValue(createMockQuery(mockStates));
 
         const result = await LocationService.getStatesByCountry('country123', 1);

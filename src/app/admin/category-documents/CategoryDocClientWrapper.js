@@ -1,11 +1,11 @@
 'use client';
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import api from '@/core/Api/index.js';
 import DynamicModal from '@/components/admin/DynamicModal.js';
 import CyberTable from '@/components/admin/CyberTable.js';
 import Loading from '@/components/admin/Loading.js';
 import { useToast } from '@/components/ui/ToastContext.js';
-import { Search, Plus, FileText, CheckCircle2, XCircle, RefreshCw, Layers, Edit2, Trash2 } from 'lucide-react';
+import { Search, Plus, FileText, Edit2, Trash2 } from 'lucide-react';
 
 export default function CategoryDocClientWrapper() {
     const toast = useToast();

@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import dynamic from 'next/dynamic';
+import { useState, useEffect } from 'react';
 import api from '@/core/Api/index.js';
 import { DefaultEditor } from 'react-simple-wysiwyg';
 import { Shield, BookOpen, Save, RefreshCw, Users, Server, Briefcase } from 'lucide-react';

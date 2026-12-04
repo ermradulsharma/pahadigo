@@ -1,6 +1,6 @@
 import Vendor from '@/core/Models/Vendor.js';
 import Category from '@/core/Models/Category.js';
-import { getBusinessBy, getBusinessById as qhGetBusinessById, getBusinessByUserId as qhGetBusinessByUserId, getPackageBy, getManyBy } from '@/core/Helpers/queryHelpers.js';
+import {  getBusinessById as qhGetBusinessById, getBusinessByUserId as qhGetBusinessByUserId, getPackageBy, getManyBy } from '@/core/Helpers/queryHelpers.js';
 import { mapToGeoJSON } from '@/core/Helpers/geoUtils.js';
 import User from '@/core/Models/User.js';
 import Review from '@/core/Models/Review.js';

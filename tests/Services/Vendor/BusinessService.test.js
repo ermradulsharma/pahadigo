@@ -101,7 +101,7 @@ describe('BusinessService', () => {
 
             const result = await BusinessService.syncBusinessProfile('u1', profileData);
 
-            expect(queryHelpers.getManyBy).toHaveBeenCalledWith(Category, { slug: { $in: ['hotel'] } });
+            expect(queryHelpers.getManyBy).toHaveBeenCalledWith(Category, { slug: { $in: ['hotel'] }, isActive: true }, '_id name slug');
             expect(geoUtils.mapToGeoJSON).toHaveBeenCalledWith(profileData.address, 'location');
             expect(result).toBeDefined();
         });

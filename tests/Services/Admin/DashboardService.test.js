@@ -14,20 +14,30 @@ const mockPopulate = jest.fn();
 const mockSort = jest.fn();
 const mockLimit = jest.fn();
 const mockSelect = jest.fn();
+const mockSkip = jest.fn();
+const mockSession = jest.fn();
 const mockLean = jest.fn();
+const mockExec = jest.fn();
 
 const chainableMock = () => {
     const mock = {
         populate: mockPopulate,
         sort: mockSort,
+        skip: mockSkip,
         limit: mockLimit,
         select: mockSelect,
-        lean: mockLean
+        session: mockSession,
+        lean: mockLean,
+        exec: mockExec,
+        then: (resolve, reject) => mockExec().then(resolve, reject)
     };
     mockPopulate.mockReturnValue(mock);
     mockSort.mockReturnValue(mock);
+    mockSkip.mockReturnValue(mock);
     mockLimit.mockReturnValue(mock);
     mockSelect.mockReturnValue(mock);
+    mockSession.mockReturnValue(mock);
+    mockLean.mockReturnValue(mock);
     return mock;
 };
 
@@ -75,7 +85,7 @@ describe('DashboardService', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         mockFind.mockReturnValue(chainableMock());
-        mockLean.mockResolvedValue([]);
+        mockExec.mockResolvedValue([]);
         if (mongoose.connection?.db) {
             jest.spyOn(mongoose.connection.db, 'stats').mockImplementation(mockDbStats);
         }
@@ -116,11 +126,11 @@ describe('DashboardService', () => {
                 return Promise.resolve([]);
             });
             mockDbStats.mockResolvedValue({ dataSize: 10, storageSize: 20 });
-            mockLean.mockResolvedValueOnce([{ user: { name: 'Test' }, item: { title: 'Trip' }, startDate: new Date() }]); // Departures
-            mockLean.mockResolvedValueOnce([{ userId: { name: 'Admin' }, action: 'UPDATE', target: 'USER', createdAt: new Date() }]); // Audit logs
-            mockLean.mockResolvedValueOnce([]); // recentBookings
-            mockLean.mockResolvedValueOnce([]); // recentVendors
-            mockLean.mockResolvedValueOnce([]); // disputes
+            mockExec.mockResolvedValueOnce([{ user: { name: 'Test' }, item: { title: 'Trip' }, startDate: new Date() }]); // Departures
+            mockExec.mockResolvedValueOnce([{ userId: { name: 'Admin' }, action: 'UPDATE', target: 'USER', createdAt: new Date() }]); // Audit logs
+            mockExec.mockResolvedValueOnce([]); // recentBookings
+            mockExec.mockResolvedValueOnce([]); // recentVendors
+            mockExec.mockResolvedValueOnce([]); // disputes
 
             const result = await DashboardService.getDashboardStats();
             expect(result.revenue).toBe(5000);
@@ -153,7 +163,7 @@ describe('DashboardService', () => {
                 if (pipeline[0].$match?.role) return Promise.resolve([{ _id: '2023-01-05', travellers: 5, vendors: 2 }]); // users
                 return Promise.resolve([]);
             });
-            mockLean.mockResolvedValue([{ _id: 'v1', businessName: 'Vendor 1' }]); // vendor names
+            mockExec.mockResolvedValue([{ _id: 'v1', businessName: 'Vendor 1' }]); // vendor names
 
             const result = await DashboardService.getAnalyticsData('monthly');
             expect(result.revenueData.length).toBeGreaterThan(0);
@@ -172,7 +182,7 @@ describe('DashboardService', () => {
 
     describe('getCalendarEvents', () => {
         it('should return calendar events', async () => {
-            mockLean.mockResolvedValue([
+            mockExec.mockResolvedValue([
                 { _id: 'b1', bookingDetails: { category: 'Hotel' }, startDate: new Date(), endDate: new Date(), user: { name: 'User' } }
             ]);
             const result = await DashboardService.getCalendarEvents(new Date(), new Date());
@@ -183,7 +193,7 @@ describe('DashboardService', () => {
 
     describe('getSearchAnalytics', () => {
         it('should return search analytics', async () => {
-            mockLean.mockResolvedValue([{ query: 'Delhi', count: 5 }]);
+            mockExec.mockResolvedValue([{ query: 'Delhi', count: 5 }]);
             const result = await DashboardService.getSearchAnalytics();
             expect(result.topSearches[0].query).toBe('Delhi');
         });

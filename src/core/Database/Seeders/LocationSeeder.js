@@ -6,8 +6,6 @@ import { STATUS } from '../../Constants/index.js';
 export const seedLocations = async () => {
     try {
         const allCountries = Country.getAllCountries();
-        let countriesCreated = 0;
-        let statesCreated = 0;
 
         for (const c of allCountries) {
             try {
@@ -29,7 +27,6 @@ export const seedLocations = async () => {
                     countryData,
                     { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
                 );
-                countriesCreated++;
 
                 const countryStates = State.getStatesOfCountry(c.isoCode);
 
@@ -58,7 +55,6 @@ export const seedLocations = async () => {
                     if (stateOps.length > 0) {
                         try {
                             await StateModel.bulkWrite(stateOps, { ordered: false });
-                            statesCreated += stateOps.length;
                         } catch (stateError) {
                             console.error(`Error seeding states for ${c.name}:`, stateError.message);
                         }

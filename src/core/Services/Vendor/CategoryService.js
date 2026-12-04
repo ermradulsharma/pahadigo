@@ -1,12 +1,9 @@
-import Vendor from '@/core/Models/Vendor.js';
-import Category from '@/core/Models/Category.js';
-import CategoryDocument from '@/core/Models/CategoryDocument.js';
 import VendorDocument from '@/core/Models/VendorDocument.js';
-import { uploadToCloudinary } from '@/core/Helpers/cloudinary.js';
+
 import { RESPONSE_MESSAGES, VERIFICATION_STATUS } from '@/core/Constants/index.js';
 import CacheService from '@/core/Services/CacheService.js';
-import { getBusinessByUserId, getVendorDocumentsBy, getCategoriesBy, getCategoryBy, getCategoryDocumentsBy, getBusinessBy, getCategoryBySlug, getVendorDocumentBy } from '@/core/Helpers/queryHelpers.js';
-import { evaluateCategoryDocumentStatus } from '@/core/Helpers/categoryHelper.js';
+import { getBusinessByUserId, getCategoriesBy, getCategoryBy, getCategoryDocumentsBy, getBusinessBy, getVendorDocumentBy } from '@/core/Helpers/queryHelpers.js';
+
 import AppError from '@/core/Errors/AppError.js';
 import { dateFormat } from '@/core/Helpers/dateUtils.js';
 

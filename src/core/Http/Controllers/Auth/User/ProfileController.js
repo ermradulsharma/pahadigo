@@ -2,7 +2,7 @@ import User from '@/core/Models/User.js';
 import { BaseAuthService, UserAuthService, UserProfileService } from '@/core/Services/Auth/index.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES, STATUS } from '@/core/Constants/index.js';
 import { uploadToCloudinary } from '@/core/Helpers/cloudinary.js';
-import { getBusinessById, getBusinessByUserId, getPackageBy, getUserById, updateById, itemsFormate, transformAuthResponse, userAuthResponse, itemBusinessPayload } from '@/core/Helpers/index.js';
+import { getBusinessById, getBusinessByUserId, getPackageBy, getUserById, updateById, itemsFormate, userAuthResponse, itemBusinessPayload } from '@/core/Helpers/index.js';
 import Controller from '@/core/Controllers/Controller.js';
 import UserEvents from '@/core/Events/UserEvents.js';
 
@@ -20,7 +20,7 @@ class ProfileController extends Controller {
             if (!user) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.USER.NOT_FOUND);
             const result = await userAuthResponse(user);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.SUCCESS.FETCHED, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -95,7 +95,7 @@ class ProfileController extends Controller {
             const result = await uploadToCloudinary(file, `profile/${req.user.id}`);
             const responseData = await BaseAuthService.updateUserProfile(req.user.id, { profileImage: result.url });
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.PERSONAL_AVATAR_UPDATED, responseData);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -115,7 +115,7 @@ class ProfileController extends Controller {
                 items
             };
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.FETCHED, responseData);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -134,7 +134,7 @@ class ProfileController extends Controller {
                 items
             };
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.FETCHED, responseData);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -173,7 +173,7 @@ class ProfileController extends Controller {
             if (!emergencyContacts) return this.error(HTTP_STATUS.BAD_REQUEST, 'emergencyContacts must be an array.');
             await SOSService.updateEmergencyContacts(user.id, emergencyContacts);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.SOS.CONTACTS_UPDATED);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -183,7 +183,7 @@ class ProfileController extends Controller {
             const location = req.payload;
             const alert = await SOSService.triggerSOS(req.user.id, location);
             return this.success(HTTP_STATUS.CREATED, RESPONSE_MESSAGES.SOS.ALERT_TRIGGERED, alert);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

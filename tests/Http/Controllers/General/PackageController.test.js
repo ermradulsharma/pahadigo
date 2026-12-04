@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../../utils/mockHelpers.js';
 import { createMockReq } from '../../../Helpers/testUtils.js';
 import { HTTP_STATUS } from '@/core/Constants/index.js';
 
@@ -269,13 +270,8 @@ describe('Industry Standard: PackageController API Controller', () => {
             const mockWishlist = [{ _id: 'wish123', itemId: 'pkg123' }];
 
             jest.spyOn(PackageService, 'searchPackages').mockResolvedValue(mockRawResults);
-            jest.spyOn(Category, 'find').mockReturnValue({
-                lean: jest.fn().mockResolvedValue(mockCategories)
-            });
-            jest.spyOn(Wishlist, 'find').mockReturnValue({
-                select: jest.fn().mockReturnThis(),
-                lean: jest.fn().mockResolvedValue(mockWishlist)
-            });
+            jest.spyOn(Category, 'find').mockReturnValue(createFluentQuery(mockCategories));
+            jest.spyOn(Wishlist, 'find').mockReturnValue(createFluentQuery(mockWishlist));
 
             const response = await PackageController.searchNearby(req);
             const body = await response.json();

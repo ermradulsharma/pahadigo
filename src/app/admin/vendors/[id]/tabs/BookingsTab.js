@@ -1,14 +1,12 @@
 'use client';
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { VendorHeader } from '@/components/admin/VendorUIFragments.js';
 import api from '@/core/Api/index.js';
 import { useToast } from '@/components/ui/ToastContext.js';
 import {
     Calendar,
-    User,
     Clock,
-    CreditCard,
     Search,
     CheckCircle2,
     XCircle,
@@ -17,10 +15,6 @@ import {
     RefreshCw,
     X,
     TrendingUp,
-    MapPin,
-    Tag,
-    Phone,
-    Mail,
     Users
 } from 'lucide-react';
 

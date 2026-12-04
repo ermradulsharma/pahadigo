@@ -12,7 +12,7 @@ class CategoryController extends Controller {
         try {
             const categories = await CategoryService.getAllCategories();
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CATEGORY.FETCHED, categories);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -23,7 +23,7 @@ class CategoryController extends Controller {
             if (!params.id) return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.VALIDATION.ID_REQUIRED);
             const category = await CategoryService.getCategoryById(params.id);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CATEGORY.FETCHED, category);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.CATEGORY.NOT_FOUND);
         }
     }

@@ -4,15 +4,11 @@ import Vendor from '@/core/Models/Vendor.js';
 import Booking from '@/core/Models/Booking.js';
 import Package from '@/core/Models/Package.js';
 import Category from '@/core/Models/Category.js';
-import Dispute from '@/core/Models/Dispute.js';
-import SearchLog from '@/core/Models/SearchLog.js';
-import AuditLog from '@/core/Models/AuditLog.js';
 import os from 'os';
 import { getStartDateByPeriod } from '@/core/Helpers/dateUtils.js';
 import { STATUS, USER_ROLES } from '@/core/Constants/index.js';
 import { SCHEMA_KEYS } from '@/core/Constants/categories.js';
 import CacheService from '@/core/Services/CacheService.js';
-import AppError from '@/core/Helpers/AppError.js';
 import { getBookingsBy, getVendorsBy, getDisputesBy, getAuditLogsBy, getSearchLogsBy } from '@/core/Helpers/queryHelpers.js';
 
 /**
@@ -74,7 +70,7 @@ class DashboardService {
                 if (typeof mongoose.connection.db.stats === 'function') {
                     dbStats = await mongoose.connection.db.stats();
                 }
-            } catch (e) {
+            } catch {
                 // Graceful fallback if stats query fails
             }
         }
@@ -105,7 +101,7 @@ class DashboardService {
         let activeUserCount = 0;
         try {
             activeUserCount = await User.countDocuments({ status: STATUS.ACTIVE });
-        } catch (e) {
+        } catch {
             // Graceful fallback
         }
 
@@ -200,12 +196,11 @@ class DashboardService {
         if (cachedData) return cachedData;
 
         const startTime = Date.now();
-        const [users, totalVendors, pendingVendors, categories, bookings, confirmedBookings, packageStats, dbStats] = await Promise.all([
+        const [users, totalVendors, pendingVendors, categories, confirmedBookings, packageStats, dbStats] = await Promise.all([
             User.countDocuments({ role: USER_ROLES.TRAVELLER }),
             Vendor.countDocuments(),
             Vendor.countDocuments({ isApproved: false }),
             Category.countDocuments(),
-            Booking.countDocuments(),
             Booking.aggregate([
                 { $match: { paymentStatus: { $in: ['paid', 'PAID', 'Paid'] } } },
                 { $group: { _id: null, total: { $sum: { $convert: { input: "$pricing.total", to: "double", onError: 0, onNull: 0 } } } } }

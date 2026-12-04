@@ -1,6 +1,8 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../../utils/mockHelpers.js';
 import ProfileController from '@/core/Http/Controllers/Vendor/ProfileController.js';
 import User from '@/core/Models/User.js';
+import Vendor from '@/core/Models/Vendor.js';
 import { BaseAuthService } from '@/core/Services/Auth/index.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES, STATUS } from '@/core/Constants/index.js';
 import { createMockReq } from '../../../Helpers/testUtils.js';
@@ -28,7 +30,8 @@ describe('Vendor ProfileController', () => {
             };
             mockReq = createMockReq({ user: { id: '507f1f77bcf86cd799439011', role: 'vendor' } });
             
-            jest.spyOn(User, 'findById').mockResolvedValue(mockUser);
+            jest.spyOn(User, 'findById').mockReturnValue(createFluentQuery(mockUser));
+            jest.spyOn(Vendor, 'findOne').mockReturnValue(createFluentQuery(null));
 
             const response = await ProfileController.getProfile(mockReq);
             const body = await response.json();
@@ -53,7 +56,8 @@ describe('Vendor ProfileController', () => {
             // Manual mock for req.payload because createMockReq doesn't set it automatically if we don't use the actual middleware
             mockReq.payload = { status: false };
 
-            jest.spyOn(User, 'findById').mockResolvedValue(mockUser);
+            jest.spyOn(User, 'findById').mockReturnValue(createFluentQuery(mockUser));
+            jest.spyOn(Vendor, 'findOne').mockReturnValue(createFluentQuery(null));
 
             const response = await ProfileController.toggleAccountStatus(mockReq);
             const body = await response.json();

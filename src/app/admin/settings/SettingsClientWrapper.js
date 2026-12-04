@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '@/core/Api/index.js';
-import { Settings as SettingsIcon, Mail, BellRing, Smartphone, Key, CreditCard, Bug, Database, ShieldCheck, Fingerprint, AppWindow, Save, CheckCircle, AlertTriangle, Eye, EyeOff, Cloud, Lock, X, Percent } from 'lucide-react';
+import { Settings as SettingsIcon, Mail, BellRing, Smartphone, Key, CreditCard, Database, ShieldCheck, Fingerprint, AppWindow, Save, CheckCircle, AlertTriangle, Eye, EyeOff, Cloud, Lock, X, Percent } from 'lucide-react';
 
 const Card = ({ title, icon: Icon, children }) => (
     <div className="bg-[#111116] rounded-xl border border-white/10 relative overflow-hidden group hover:border-indigo-500/50 transition-all shadow-[0_0_20px_rgba(0,0,0,0.5)] flex flex-col">
@@ -102,7 +102,7 @@ export default function SettingsClientWrapper({ initialSettings }) {
             } else {
                 showToast('Sequence rejected: ' + (data.error || data.message || "Unknown error"), 'error');
             }
-        } catch (error) {
+        } catch {
             showToast('Network failure during authentication update.', 'error');
         } finally {
             setSyncingSection(null);
@@ -131,7 +131,7 @@ export default function SettingsClientWrapper({ initialSettings }) {
             } else {
                 showToast(`Rejected: ${data.error}`, 'error');
             }
-        } catch (error) {
+        } catch {
             showToast(`Sync failure at ${section}.`, 'error');
         } finally {
             setSyncingSection(null);

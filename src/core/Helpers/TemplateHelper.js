@@ -53,7 +53,7 @@ export const renderTemplate = async (templateName, data = {}) => {
     rendered = rendered.replace(/{{[#\/]?[a-zA-Z0-9_]+}}/g, '');
 
     return rendered;
-  } catch (error) {
+  } catch {
     throw new Error("Failed to render email template.");
   }
 };

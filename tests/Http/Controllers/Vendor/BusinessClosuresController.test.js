@@ -2,7 +2,7 @@ import { jest } from '@jest/globals';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/constants/index.js';
 
 jest.unstable_mockModule('@/services/Vendor/ClosureService.js', () => ({
-    default: { removeClosurePeriod: jest.fn() }
+    default: { deleteClosurePeriod: jest.fn() }
 }));
 
 const { default: BusinessClosuresController } = await import('@/controllers/Vendor/BusinessClosuresController.js');
@@ -24,15 +24,17 @@ describe('Industry Standard: BusinessClosuresController API Controller', () => {
     });
 
     it('[API] should handle DELETE closure correctly and omit data payload', async () => {
-        const req = createMockReq({ user: { id: 'user123' } });
-        const params = { id: 'closure456' };
+        const userId = '507f1f77bcf86cd799439011';
+        const closureId = '507f1f77bcf86cd799439012';
+        const req = createMockReq({ user: { id: userId } });
+        const params = { id: closureId };
 
-        ClosureService.removeClosurePeriod.mockResolvedValue({ some: 'data_not_returned' });
+        ClosureService.deleteClosurePeriod.mockResolvedValue({ some: 'data_not_returned' });
 
-        const res = await BusinessClosuresController.deleteClosure(req, { params });
+        const res = await BusinessClosuresController.deleteClosurePeriods(req, { params });
         const responseData = await res.json();
         
-        expect(ClosureService.removeClosurePeriod).toHaveBeenCalledWith('user123', 'closure456');
+        expect(ClosureService.deleteClosurePeriod).toHaveBeenCalledWith(userId, closureId);
         
         expect(res.status).toBe(HTTP_STATUS.OK);
         expect(responseData).toEqual(expect.objectContaining({

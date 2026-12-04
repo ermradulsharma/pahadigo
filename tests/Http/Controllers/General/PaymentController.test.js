@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../../utils/mockHelpers.js';
 
 const mockVerifyWebhookSignature = jest.fn();
 const mockUpdatePaymentStatus = jest.fn();
@@ -45,7 +46,7 @@ describe('PaymentController (General/Public Role)', () => {
         jest.clearAllMocks();
         mockVerifyWebhookSignature.mockResolvedValue(true);
         mockUpdatePaymentStatus.mockResolvedValue({ _id: 'booking_123' });
-        WebhookEvent.findOne.mockReturnValue({ lean: jest.fn().mockResolvedValue(null) });
+        WebhookEvent.findOne.mockReturnValue(createFluentQuery(null));
         WebhookEvent.create.mockResolvedValue({});
     });
 
@@ -66,7 +67,7 @@ describe('PaymentController (General/Public Role)', () => {
     });
 
     it('returns early if webhook event was already processed (Replay Protection)', async () => {
-        WebhookEvent.findOne.mockReturnValue({ lean: jest.fn().mockResolvedValue({ eventId: 'evt_123' }) });
+        WebhookEvent.findOne.mockReturnValue(createFluentQuery({ eventId: 'evt_123' }));
 
         const response = await PaymentController.webhook(buildWebhookRequest(
             { event: 'order.paid', payload: {} },

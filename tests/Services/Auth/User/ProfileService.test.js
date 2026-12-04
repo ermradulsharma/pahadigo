@@ -53,7 +53,7 @@ describe('Auth User ProfileService', () => {
         expect(mockCacheService.set).not.toHaveBeenCalled();
     });
 
-    it('returns vendor: null when user has no business and caches result', async () => {
+    it('returns empty object when user has no business and caches result', async () => {
         mockQueryHelpers.getUserById.mockResolvedValue({
             isVerified: true,
             isVendorVerified: false,
@@ -65,13 +65,7 @@ describe('Auth User ProfileService', () => {
 
         const result = await UserProfileService.checkProfile(userId);
 
-        expect(result).toEqual({
-            isVerified: true,
-            isVendorVerified: false,
-            termsAccepted: true,
-            status: true,
-            vendor: null
-        });
+        expect(result).toEqual({});
         expect(mockBooking.aggregate).not.toHaveBeenCalled();
         expect(mockCacheService.set).toHaveBeenCalledWith(`user:profile:check:${userId}`, result, 60);
     });
@@ -159,7 +153,7 @@ describe('Auth User ProfileService', () => {
         expect(mockBooking.aggregate).toHaveBeenCalledTimes(1);
         expect(mockReview.aggregate).toHaveBeenCalledTimes(1);
         expect(mockDispute.aggregate).toHaveBeenCalledTimes(1);
-        expect(result.vendor.category_document).toEqual([
+        expect(result.category_document).toEqual([
             {
                 category_name: 'Homestay',
                 category_slug: 'homestay',
@@ -177,19 +171,19 @@ describe('Auth User ProfileService', () => {
                 ]
             }
         ]);
-        expect(result.vendor.booking_stats).toMatchObject({
+        expect(result.booking_stats).toMatchObject({
             total_bookings: 1,
             completed_bookings: 1,
             total_revenue: 1000,
             withdrawn_amount: 882,
             earnings: 1000
         });
-        expect(result.vendor.packages.homestay).toBe(true);
-        expect(result.vendor.packages.hotel).toBe(false);
-        expect(result.vendor.package_summary).toEqual({ total_items: 2, active_items: 1 });
-        expect(result.vendor.rating).toEqual({ average: 4.5, count: 2 });
-        expect(result.vendor.disputes).toEqual({ open: 1, resolved: 1 });
-        expect(result.vendor.onboarding.isReadyToAcceptBookings).toBe(false);
+        expect(result.packages.homestay).toBe(true);
+        expect(result.packages.hotel).toBe(false);
+        expect(result.package_summary).toEqual({ total_items: 2, active_items: 1 });
+        expect(result.rating).toEqual({ average: 4.5, count: 2 });
+        expect(result.disputes).toEqual({ open: 1, resolved: 1 });
+        expect(result.onboarding.isReadyToAcceptBookings).toBe(false);
         expect(mockCacheService.set).toHaveBeenCalledWith(`user:profile:check:${userId}`, result, 60);
     });
 });

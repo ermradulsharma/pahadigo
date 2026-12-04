@@ -15,7 +15,7 @@ class PolicyController extends Controller {
             }
             const policies = await PolicyService.getPolicies(params.target);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.POLICY.FETCHED, policies);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -38,7 +38,7 @@ class PolicyController extends Controller {
 
             if (!policy) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.POLICY.NOT_FOUND);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.POLICY.FETCHED, policy);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

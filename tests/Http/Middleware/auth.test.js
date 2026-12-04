@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 
 jest.unstable_mockModule('@/core/Services/CacheService.js', () => ({
@@ -43,21 +44,21 @@ describe('Auth Middleware', () => {
 
     it('should return ACCOUNT_DELETED if user not found', async () => {
         verifyToken.mockResolvedValue({ id: 'u1' });
-        User.findById.mockReturnValue({ select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(null) }) });
+        User.findById.mockReturnValue(createFluentQuery(null));
         const result = await authMiddleware(createRequest('Bearer token'));
         expect(result).toEqual({ authorized: false, message: RESPONSE_MESSAGES.AUTH.ACCOUNT_DELETED });
     });
 
     it('should return ACCOUNT_BLOCKED if user is blocked', async () => {
         verifyToken.mockResolvedValue({ id: 'u1' });
-        User.findById.mockReturnValue({ select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ status: 'blocked' }) }) });
+        User.findById.mockReturnValue(createFluentQuery({ status: 'blocked' }));
         const result = await authMiddleware(createRequest('Bearer token'));
         expect(result).toEqual({ authorized: false, message: RESPONSE_MESSAGES.AUTH.ACCOUNT_BLOCKED });
     });
 
     it('should return user if authorized', async () => {
         verifyToken.mockResolvedValue({ id: 'u1' });
-        User.findById.mockReturnValue({ select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: { toString: () => 'u1' }, status: 'active' }) }) });
+        User.findById.mockReturnValue(createFluentQuery({ _id: { toString: () => 'u1' }, status: 'active' }));
         const result = await authMiddleware(createRequest('Bearer token'));
         expect(result.authorized).toBe(true);
         expect(result.user.id).toBe('u1');
@@ -65,7 +66,7 @@ describe('Auth Middleware', () => {
 
     it('should return user if authorized with query parameter token (SSE / EventSource)', async () => {
         verifyToken.mockResolvedValue({ id: 'u1' });
-        User.findById.mockReturnValue({ select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: { toString: () => 'u1' }, status: 'active' }) }) });
+        User.findById.mockReturnValue(createFluentQuery({ _id: { toString: () => 'u1' }, status: 'active' }));
         const req = {
             headers: { get: () => null },
             url: 'http://localhost:3000/api/admin/notifications/stream?token=validQueryToken'
@@ -78,7 +79,7 @@ describe('Auth Middleware', () => {
 
     it('should return user if authorized with cookie token', async () => {
         verifyToken.mockResolvedValue({ id: 'u1' });
-        User.findById.mockReturnValue({ select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: { toString: () => 'u1' }, status: 'active' }) }) });
+        User.findById.mockReturnValue(createFluentQuery({ _id: { toString: () => 'u1' }, status: 'active' }));
         const req = {
             headers: { get: (name) => name === 'cookie' ? 'token=validCookieToken; other=1' : null }
         };

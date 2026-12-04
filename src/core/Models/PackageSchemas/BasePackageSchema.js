@@ -1,9 +1,9 @@
 import mongoose from 'mongoose';
 import { DEFAULTS, DISCOUNT_TYPES, PACKAGE } from '../../Constants/index.js';
-import { ACCOMMODATION } from '../../Constants/Package/accommodation.js';
-import { ACTIVITY } from '../../Constants/Package/activity.js';
-import { TRANSPORT } from '../../Constants/Package/transport.js';
-import { PACKAGE as PACKAGE_CONSTANTS } from '../../Constants/Package/package.js';
+
+
+
+
 
 const optionalPriceDecimal = { type: Number, default: DEFAULTS.COUNTS.ZERO, min: DEFAULTS.COUNTS.ZERO, get: (v) => Math.round(v * 100) / 100, set: (v) => Math.round(v * 100) / 100 };
 const priceDecimalRequired = { type: Number, required: DEFAULTS.TRUE, default: DEFAULTS.COUNTS.ZERO, min: DEFAULTS.COUNTS.ZERO, get: (v) => Math.round(v * 100) / 100, set: (v) => Math.round(v * 100) / 100 };
@@ -113,14 +113,6 @@ export const TransportPricing = {
     maxChildren: { type: Number, default: DEFAULTS.COUNTS.ZERO },
     childPrice: optionalPriceDecimal,
     depositAmount: optionalPriceDecimal
-};
-
-const AccommodationRoomDetails = {
-    roomType: { type: String, enum: [...Object.values(PACKAGE.ACCOMMODATION.HOTEL.ROOM_TYPE), ...Object.values(PACKAGE.ACCOMMODATION.HOMESTAY.ROOM_TYPE)], default: PACKAGE.ACCOMMODATION.HOTEL.ROOM_TYPE.STANDARD_ROOM },
-    bedType: { type: String, enum: Object.values(PACKAGE.ACCOMMODATION.COMMON.BED_TYPE), default: PACKAGE.ACCOMMODATION.COMMON.BED_TYPE.DOUBLE },
-    bathroomType: { type: String, enum: Object.values(PACKAGE.BATHROOM_TYPE), default: PACKAGE.BATHROOM_TYPE.PRIVATE },
-    checkInTime: { type: String, default: DEFAULTS.NULL },
-    checkOutTime: { type: String, default: DEFAULTS.NULL },
 };
 
 export const range = {

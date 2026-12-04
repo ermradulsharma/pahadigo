@@ -6,9 +6,7 @@
  * Executes single-pipeline joins across Wishlist, Package, Review, and Category collections.
  */
 
-import mongoose from 'mongoose';
 import Wishlist from '@/core/Models/Wishlist.js';
-import Category from '@/core/Models/Category.js';
 import { getCategoriesBy } from '@/core/Helpers/queryHelpers.js';
 import { paginateArray } from '@/core/Helpers/queryUtils.js';
 import { packageItemResponse } from './packageResponse.js';
@@ -33,29 +31,6 @@ const SORT_STAGES = {
 };
 
 const PACKAGE_KEYS = Object.keys(Package.schema.paths).filter((key) => Package.schema.path(key)?.$isMongooseDocumentArray);
-
-/**
- * Maps Category Name/Slug to its corresponding Package array field name.
- * Package schema fields are camelCase versions of Category names:
- * e.g. 'Chardham Tour'       -> 'chardhamTour'
- *      'Bungee Jumping'      -> 'bungeeJumping'
- *      'Custom Trip'         -> 'customTrip'
- * Special case:
- *      'Bike/Scooter Rental' -> 'vehicleRental'
- * @param {string} name
- * @param {string} slug
- * @returns {string}
- */
-function nameToPackageField(name = '', slug = '') {
-    const cleanSlug = (slug || '').toLowerCase().trim();
-    const cleanName = (name || '').trim();
-    if (cleanSlug === 'bike-scooter-rental' || cleanName.toLowerCase() === 'bike/scooter rental') {
-        return 'vehicleRental';
-    }
-    return cleanName
-        .replace(/[^a-zA-Z0-9]+(.)/g, (_, chr) => chr.toUpperCase())
-        .replace(/^[A-Z]/, chr => chr.toLowerCase());
-}
 
 /**
  * Dynamically fetches active categories from Category Model with caching

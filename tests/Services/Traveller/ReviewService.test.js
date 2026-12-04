@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 import ReviewService from '@/core/Services/Traveller/ReviewService.js';
 import Review from '@/core/Models/Review.js';
 import Booking from '@/core/Models/Booking.js';
@@ -21,14 +22,14 @@ describe('Traveller Review Service', () => {
         const userId = 'user123';
         const data = { bookingId: 'book123', rating: 5, comment: 'Great!' };
         
-        Booking.findOne.mockResolvedValue({
+        Booking.findOne.mockReturnValue(createFluentQuery({
             _id: 'book123',
             user: userId,
             vendor: 'vendor123',
             package: 'pkg123',
             status: 'completed',
             item: { itemId: 'item123', itemType: 'homestay', title: 'Test Item' }
-        });
+        }));
 
         Review.findOneAndUpdate.mockResolvedValue({ _id: 'rev123', ...data });
 
@@ -43,11 +44,11 @@ describe('Traveller Review Service', () => {
         const userId = 'user123';
         const data = { bookingId: 'book123', rating: 5 };
         
-        Booking.findOne.mockResolvedValue({
+        Booking.findOne.mockReturnValue(createFluentQuery({
             _id: 'book123',
             user: userId,
             status: 'confirmed' // Not completed
-        });
+        }));
 
         await expect(ReviewService.submitReview(userId, data))
             .rejects.toThrow('You can only review a booking that has been completed.');
@@ -57,12 +58,12 @@ describe('Traveller Review Service', () => {
         const userId = 'user123';
         const data = { bookingId: 'book123', rating: 4 };
         
-        Booking.findOne.mockResolvedValue({
+        Booking.findOne.mockReturnValue(createFluentQuery({
             _id: 'book123',
             user: userId,
             status: 'completed',
             item: { itemId: 'item123', itemType: 'homestay', title: 'Test Item' }
-        });
+        }));
 
         Review.findOneAndUpdate.mockResolvedValue({ _id: 'rev123', rating: 4 });
 

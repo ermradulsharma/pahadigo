@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import {  useState } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '@/core/Api/index.js';
 import { DetailItem, MainPanelCard, VendorHeader, UnifiedStatusMenu, SidebarCard, StatusBadge, Modal } from '@/components/admin/VendorUIFragments.js';

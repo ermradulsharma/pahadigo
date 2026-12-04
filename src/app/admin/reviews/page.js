@@ -11,7 +11,7 @@ export default async function ReviewModerationPage() {
     
     try {
         rawReviews = await ReviewService.getAllReviews();
-    } catch (e) {
+    } catch {
         // Handle gracefully
     }
     

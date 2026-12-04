@@ -46,7 +46,6 @@ export function parseQuery(urlStr) {
 
     // Output format & sort options
     const format = (url.searchParams.get('format') || '').toLowerCase();
-    // const isFlat = format && format.trim() === 'flat' ? true : false;
     const sort = (url.searchParams.get('sort') || '').trim();
 
     // Search, category & location filters

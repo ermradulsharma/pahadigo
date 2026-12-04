@@ -33,10 +33,15 @@ describe('CategoryDocumentService', () => {
 
     const chainableMock = (data) => {
         const mock = {};
+        mock.select = jest.fn().mockReturnValue(mock);
+        mock.populate = jest.fn().mockReturnValue(mock);
         mock.sort = jest.fn().mockReturnValue(mock);
         mock.skip = jest.fn().mockReturnValue(mock);
         mock.limit = jest.fn().mockReturnValue(mock);
-        mock.lean = jest.fn().mockResolvedValue(data);
+        mock.session = jest.fn().mockReturnValue(mock);
+        mock.lean = jest.fn().mockReturnValue(mock);
+        mock.exec = jest.fn().mockResolvedValue(data);
+        mock.then = (resolve, reject) => Promise.resolve(data).then(resolve, reject);
         return mock;
     };
 
@@ -60,7 +65,7 @@ describe('CategoryDocumentService', () => {
         it('should fetch and cache if not in cache', async () => {
             CacheService.get.mockResolvedValue(null);
             CategoryDocument.find.mockReturnValue(chainableMock([{ _id: 'd1' }]));
-            CategoryDocument.countDocuments.mockResolvedValue(1);
+            CategoryDocument.countDocuments.mockReturnValue(chainableMock(1));
 
             const result = await CategoryDocumentService.getAll({ status: 'active' }, 1, 10);
             expect(result.docs.length).toBe(1);
@@ -70,13 +75,13 @@ describe('CategoryDocumentService', () => {
 
     describe('getById', () => {
         it('should return document', async () => {
-            CategoryDocument.findById.mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: 'd1' }) });
+            CategoryDocument.findById.mockReturnValue(chainableMock({ _id: 'd1' }));
             const result = await CategoryDocumentService.getById('d1');
             expect(result._id).toBe('d1');
         });
 
         it('should throw if not found', async () => {
-            CategoryDocument.findById.mockReturnValue({ lean: jest.fn().mockResolvedValue(null) });
+            CategoryDocument.findById.mockReturnValue(chainableMock(null));
             await expect(CategoryDocumentService.getById('d1')).rejects.toThrow('Verification document not found');
         });
     });
@@ -84,7 +89,7 @@ describe('CategoryDocumentService', () => {
     describe('update', () => {
         it('should update document and clear cache', async () => {
             const mockDoc = { _id: 'd1', name: 'Old', save: mockSave };
-            CategoryDocument.findById.mockResolvedValue(mockDoc);
+            CategoryDocument.findById.mockReturnValue(chainableMock(mockDoc));
 
             const result = await CategoryDocumentService.update('d1', { name: 'New' });
             expect(result.name).toBe('New');
@@ -93,14 +98,14 @@ describe('CategoryDocumentService', () => {
         });
 
         it('should throw if not found', async () => {
-            CategoryDocument.findById.mockResolvedValue(null);
+            CategoryDocument.findById.mockReturnValue(chainableMock(null));
             await expect(CategoryDocumentService.update('d1', {})).rejects.toThrow('Verification document not found');
         });
     });
 
     describe('delete', () => {
         it('should delete document and clear cache', async () => {
-            CategoryDocument.findByIdAndDelete.mockResolvedValue({ _id: 'd1' });
+            CategoryDocument.findByIdAndDelete.mockReturnValue(chainableMock({ _id: 'd1' }));
             await CategoryDocumentService.delete('d1');
             expect(CategoryDocument.findByIdAndDelete).toHaveBeenCalledWith('d1');
             expect(CacheService.deletePattern).toHaveBeenCalledWith('admin:category-docs:*');

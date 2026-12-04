@@ -1,5 +1,4 @@
 import User from '@/core/Models/User.js';
-import Vendor from '@/core/Models/Vendor.js';
 import OTPService from '@/core/Services/Auth/User/OTPService.js';
 import BaseAuthService from '@/core/Services/Auth/BaseAuthService.js';
 import googleAuthLib from 'google-auth-library';
@@ -24,7 +23,7 @@ async function getApplePublicKey(kid) {
         const key = keys.find(k => k.kid === kid);
         if (!key) throw AppError.unauthorized('Matching Apple public key not found');
         return crypto.createPublicKey({ format: 'jwk', key });
-    } catch (err) {
+    } catch {
         throw AppError.unauthorized(RESPONSE_MESSAGES.AUTH.TOKEN_INVALID);
     }
 }
@@ -118,7 +117,7 @@ class AuthService {
         let payload;
         try {
             payload = jwt.verify(idToken, applePublicKey, { algorithms: ['RS256'], issuer: 'https://appleid.apple.com', audience: appleClientId });
-        } catch (err) {
+        } catch {
             throw AppError.unauthorized(RESPONSE_MESSAGES.AUTH.TOKEN_INVALID);
         }
 

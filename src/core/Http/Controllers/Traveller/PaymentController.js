@@ -35,7 +35,7 @@ class PaymentController extends Controller {
             await booking.save();
 
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.PAYMENT.INITIATED, { order });
-        } catch (err) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.PAYMENT.FAILED);
         }
     }
@@ -51,7 +51,7 @@ class PaymentController extends Controller {
 
             await BookingService.updatePaymentStatus(razorpay_order_id, razorpay_payment_id, razorpay_signature);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.PAYMENT.VERIFIED, { success: true });
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

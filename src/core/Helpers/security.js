@@ -123,7 +123,7 @@ export const redactSensitiveData = (details) => {
 
     try {
         return cloneAndRedact(details);
-    } catch (e) {
+    } catch {
         return details;
     }
 };

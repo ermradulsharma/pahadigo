@@ -164,7 +164,7 @@ async function getServices() {
     try {
         const result = await api.service.categories.getAll();
         return result.data || [];
-    } catch (error) {
+    } catch {
         return [];
     }
 }

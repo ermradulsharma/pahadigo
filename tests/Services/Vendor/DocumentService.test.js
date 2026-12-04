@@ -20,7 +20,8 @@ const { default: User } = await import('@/core/Models/User.js');
 const createVendorQueryMock = (val) => ({
     select: jest.fn().mockReturnThis(),
     populate: jest.fn().mockReturnThis(),
-    lean: jest.fn().mockResolvedValue(val),
+    session: jest.fn().mockReturnThis(),
+    lean: jest.fn().mockReturnThis(),
     exec: jest.fn().mockResolvedValue(val),
     then: (resolve, reject) => Promise.resolve(val).then(resolve, reject)
 });

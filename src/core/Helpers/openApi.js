@@ -44,7 +44,7 @@ const buildRequestBody = (route) => {
         } else {
             jsonSchema = { type: 'object', additionalProperties: true };
         }
-    } catch (error) {
+    } catch {
         // Zod schemas with .transform() throw when converting to JSON schema.
         // We gracefully fallback to a generic object schema without logging to keep console clean.
         jsonSchema = {

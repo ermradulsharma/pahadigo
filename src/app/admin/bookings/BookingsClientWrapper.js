@@ -10,8 +10,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 
 export default function BookingsClientWrapper({ initialBookings, initialTotalMetadata }) {
-    const [bookings, setBookings] = useState(initialBookings);
-    const [totalMetadata, setTotalMetadata] = useState(initialTotalMetadata);
+    const totalMetadata = initialTotalMetadata;
     
     const router = useRouter();
     const pathname = usePathname();
@@ -54,7 +53,7 @@ export default function BookingsClientWrapper({ initialBookings, initialTotalMet
             } else {
                 toast("Refund Failed: " + (data.error || data.message || "Unknown error"), "error");
             }
-        } catch (error) {
+        } catch {
             toast("Error processing refund.", "error");
         } finally {
             setProcessingRefund(null);
@@ -72,7 +71,7 @@ export default function BookingsClientWrapper({ initialBookings, initialTotalMet
             a.click();
             URL.revokeObjectURL(url);
             toast(`${type === 'vendor' ? 'Vendor' : 'Traveller'} PDF downloaded successfully!`, "success");
-        } catch (error) {
+        } catch {
             toast("Failed to download PDF.", "error");
         }
     };

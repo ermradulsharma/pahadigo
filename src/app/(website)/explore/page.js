@@ -3,9 +3,7 @@ import Link from 'next/link';
 import {
     Compass,
     Search,
-    MapPin,
     ArrowRight,
-    Star,
     Sparkles,
     ShieldCheck,
     PhoneCall,
@@ -14,14 +12,12 @@ import {
     Mountain,
     Waves,
     Car,
-    Bike,
     Sun,
     Snowflake,
     CloudSun,
     Leaf,
     CheckCircle2,
-    Calendar,
-    Users
+    Calendar
 } from 'lucide-react';
 import PackageCard from '@/app/components/packages/PackageCard.js';
 import { createMetadata } from '@/core/Helpers/metadata.js';

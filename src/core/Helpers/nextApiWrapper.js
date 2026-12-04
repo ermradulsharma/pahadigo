@@ -129,7 +129,7 @@ export function createNextRouter(routes) {
                     req.validData = validationResult.data;
                     req.payload = validationResult.data;
                 } else if (bodyToValidate !== undefined) req.payload = bodyToValidate;
-            } catch (parseError) {
+            } catch {
                 return withRequestId(errorResponse(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.ERROR.BAD_REQUEST, {}), requestId);
             }
 
@@ -163,7 +163,7 @@ export function createNextRouter(routes) {
                             status: response?.status || 'OK',
                             payload: redactSensitiveData(req.payload)
                         }, req);
-                    } catch (logError) {
+                    } catch {
                         // Silent fail for logging errors
                     }
                 }

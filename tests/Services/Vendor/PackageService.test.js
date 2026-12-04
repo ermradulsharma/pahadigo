@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import { createMockCacheService } from '../../utils/mockHelpers.js';
+import { createMockCacheService, createFluentQuery } from '../../utils/mockHelpers.js';
 
 const createSubdocItem = (data) => ({
     _id: 'item1',
@@ -24,6 +24,7 @@ mockPkg.trekking.push = jest.fn(function(data) {
 });
 
 const mockPackageModel = {
+    schema: { paths: {}, path: jest.fn() },
     findOne: jest.fn(),
     create: jest.fn(),
     findById: jest.fn(),
@@ -64,26 +65,10 @@ const { default: Package } = await import('@/core/Models/Package.js');
 const { default: Vendor } = await import('@/core/Models/Vendor.js');
 
 const mockVendorFindOne = (data) => {
-    Vendor.findOne.mockReturnValue({
-        select: jest.fn().mockReturnValue({
-            populate: jest.fn().mockReturnValue({
-                lean: jest.fn().mockResolvedValue(data)
-            }),
-            lean: jest.fn().mockResolvedValue(data)
-        }),
-        populate: jest.fn().mockReturnValue({
-            lean: jest.fn().mockResolvedValue(data)
-        }),
-        lean: jest.fn().mockResolvedValue(data)
-    });
+    Vendor.findOne.mockReturnValue(createFluentQuery(data));
 };
 
-const createQueryMock = (val) => ({
-    select: jest.fn().mockReturnThis(),
-    populate: jest.fn().mockReturnThis(),
-    lean: jest.fn().mockResolvedValue(val),
-    then: (resolve) => Promise.resolve(val).then(resolve)
-});
+const createQueryMock = (val) => createFluentQuery(val);
 
 describe('Industry Standard: Vendor PackageService Logic', () => {
     beforeEach(() => {
@@ -117,7 +102,7 @@ describe('Industry Standard: Vendor PackageService Logic', () => {
     describe('[addItem]', () => {
         it('[Success] should add item to catalog and initialize inventory', async () => {
             mockVendorFindOne({ _id: 'v1', category: [{ _id: 'cat1', slug: 'trekking', name: 'Trekking' }] });
-            Package.findOne.mockResolvedValue(mockPkg);
+            Package.findOne.mockReturnValue(createQueryMock(mockPkg));
             
             const itemData = { title: 'New Trek' };
             await PackageService.addItem('u1', 'trekking', itemData);
@@ -127,7 +112,7 @@ describe('Industry Standard: Vendor PackageService Logic', () => {
 
         it('[Pricing] should calculate sellingPrice if not provided', async () => {
             mockVendorFindOne({ _id: 'v1', category: [{ _id: 'cat1', slug: 'trekking', name: 'Trekking' }] });
-            Package.findOne.mockResolvedValue(mockPkg);
+            Package.findOne.mockReturnValue(createQueryMock(mockPkg));
             
             const itemData = { 
                 title: 'New Trek',
@@ -148,7 +133,7 @@ describe('Industry Standard: Vendor PackageService Logic', () => {
     describe('[updateItem]', () => {
         it('[Success] should update existing item', async () => {
             mockVendorFindOne({ _id: 'v1', category: [{ _id: 'cat1', slug: 'trekking', name: 'Trekking' }] });
-            Package.findOne.mockResolvedValue(mockPkg);
+            Package.findOne.mockReturnValue(createQueryMock(mockPkg));
             
             const updates = { title: 'Updated Title' };
             const item = { _id: 'item1', set: jest.fn() };
@@ -162,7 +147,7 @@ describe('Industry Standard: Vendor PackageService Logic', () => {
 
         it('[Pricing] should recalculate sellingPrice on update', async () => {
             mockVendorFindOne({ _id: 'v1', category: [{ _id: 'cat1', slug: 'trekking', name: 'Trekking' }] });
-            Package.findOne.mockResolvedValue(mockPkg);
+            Package.findOne.mockReturnValue(createQueryMock(mockPkg));
             
             const updates = { 
                 pricing: {

@@ -1,8 +1,7 @@
 import Setting from '@/core/Models/Setting.js';
 import dbConnect from '@/core/Config/db.js';
 import { clearAppConfigCache } from '@/core/Lib/appConfig.js';
-import AppError from '@/core/Helpers/AppError.js';
-import { getSettingBy } from '@/core/Helpers/queryHelpers.js';
+
 
 /**
  * SettingsService (Admin Role)
@@ -33,7 +32,7 @@ class SettingsService {
         // Ensure cache is refreshed
         try {
             clearAppConfigCache();
-        } catch (e) {
+        } catch {
             // Log failure but don't fail request
         }
 

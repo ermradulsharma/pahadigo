@@ -1,5 +1,4 @@
 import ClosureService from '@/core/Services/Vendor/ClosureService.js';
-import BusinessService from '@/core/Services/Vendor/BusinessService.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 import Controller from '@/core/Controllers/Controller.js';
 import { closurePayload } from '@/core/Helpers/businessHelper.js';
@@ -26,7 +25,7 @@ class BusinessClosuresController extends Controller {
         try {
             const userId = this.ensureAuth(req);
             const body = req.payload;
-            const result = await ClosureService.addClosurePeriod(userId, body);
+            await ClosureService.addClosurePeriod(userId, body);
             return this.success(HTTP_STATUS.CREATED, RESPONSE_MESSAGES.CLOSURE.CREATEDs);
         } catch (error) {
             return this.handleError(error, req, 'BusinessClosuresController:createClosurePeriods');

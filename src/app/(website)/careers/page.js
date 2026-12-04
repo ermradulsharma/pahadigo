@@ -13,7 +13,6 @@ import {
     CheckCircle2,
     ArrowRight,
     MessageCircle,
-    Phone,
     MapPin,
     Sparkles,
     Users

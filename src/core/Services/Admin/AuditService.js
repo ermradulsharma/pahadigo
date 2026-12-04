@@ -163,7 +163,7 @@ class AuditService {
             }
 
             await AuditLog.create(logData);
-        } catch (error) {
+        } catch {
             // Intentionally silent or use a generic logging mechanism
         }
     }

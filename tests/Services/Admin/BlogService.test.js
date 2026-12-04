@@ -44,25 +44,28 @@ const { default: CacheService } = await import('@/core/Services/CacheService.js'
 describe('BlogService', () => {
     const chainableMock = (data) => {
         const mock = {};
+        mock.select = jest.fn().mockReturnValue(mock);
         mock.populate = jest.fn().mockReturnValue(mock);
         mock.sort = jest.fn().mockReturnValue(mock);
         mock.skip = jest.fn().mockReturnValue(mock);
         mock.limit = jest.fn().mockReturnValue(mock);
-        mock.lean = jest.fn().mockResolvedValue(data);
-        mock.session = jest.fn().mockResolvedValue(data);
+        mock.lean = jest.fn().mockReturnValue(mock);
+        mock.session = jest.fn().mockReturnValue(mock);
+        mock.exec = jest.fn().mockResolvedValue(data);
+        mock.then = (resolve, reject) => Promise.resolve(data).then(resolve, reject);
         return mock;
     };
 
     describe('generateUniqueSlug', () => {
         it('should generate a base slug if no existing blog', async () => {
-            mockFindOne.mockReturnValue({ lean: jest.fn().mockResolvedValue(null) });
+            mockFindOne.mockReturnValue(chainableMock(null));
             const result = await BlogService.generateUniqueSlug('Hello World!');
             expect(result).toBe('hello-world');
         });
 
         it('should increment slug counter if exists', async () => {
-            mockFindOne.mockReturnValueOnce({ lean: jest.fn().mockResolvedValue({ _id: '1' }) })
-                       .mockReturnValueOnce({ lean: jest.fn().mockResolvedValue(null) });
+            mockFindOne.mockReturnValueOnce(chainableMock({ _id: '1' }))
+                       .mockReturnValueOnce(chainableMock(null));
             
             const result = await BlogService.generateUniqueSlug('Hello World!');
             expect(result).toBe('hello-world-1');
@@ -71,7 +74,7 @@ describe('BlogService', () => {
 
     describe('createBlog', () => {
         it('should create blog and invalidate cache', async () => {
-            mockFindOne.mockReturnValue({ lean: jest.fn().mockResolvedValue(null) });
+            mockFindOne.mockReturnValue(chainableMock(null));
             mockCreate.mockResolvedValue([{ _id: 'b1', title: 'New Blog' }]);
 
             const result = await BlogService.createBlog({ title: 'New Blog' }, 'user1');
@@ -91,7 +94,7 @@ describe('BlogService', () => {
         it('should fetch from DB, set cache and return if no cache', async () => {
             CacheService.get.mockResolvedValueOnce(null);
             mockFind.mockReturnValue(chainableMock([{ _id: '1' }]));
-            mockCountDocuments.mockResolvedValue(1);
+            mockCountDocuments.mockReturnValue(chainableMock(1));
 
             const result = await BlogService.getBlogs();
             expect(result.docs).toHaveLength(1);
@@ -133,7 +136,7 @@ describe('BlogService', () => {
                 save: jest.fn().mockResolvedValue(true)
             };
             mockFindById.mockReturnValue(chainableMock(blogMock));
-            mockFindOne.mockReturnValue({ lean: jest.fn().mockResolvedValue(null) });
+            mockFindOne.mockReturnValue(chainableMock(null));
 
             const result = await BlogService.updateBlog('b1', { title: 'New Title' }, 'user1');
             expect(blogMock.slug).toBe('new-title');

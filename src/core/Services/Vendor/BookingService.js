@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import Booking from '@/core/Models/Booking.js';
 import NotificationService from '@/core/Services/General/NotificationService.js';
 import CacheService from '@/core/Services/CacheService.js';
 import AppError from '@/core/Errors/AppError.js';

@@ -17,7 +17,7 @@ export default async function MarketingPage() {
         ]);
         rawBanners = banners;
         rawCoupons = coupons;
-    } catch (e) {
+    } catch {
         // Handle silently
     }
 

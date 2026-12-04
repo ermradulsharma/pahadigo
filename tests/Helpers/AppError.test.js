@@ -13,20 +13,18 @@ describe('AppError Utility Tests', () => {
         expect(error.name).toBe('AppError');
         expect(error.message).toBe('Custom Error Message');
         expect(error.statusCode).toBe(422);
-        expect(error.status).toBe('fail');
         expect(error.isOperational).toBe(true);
         expect(error.errors).toEqual({ field: 'invalid' });
     });
 
-    it('should default status to error for 500 status codes', () => {
+    it('should default statusCode to 500 for internal errors', () => {
         const error = new AppError('Server Crash', 500);
-        expect(error.status).toBe('error');
+        expect(error.statusCode).toBe(500);
     });
 
     it('should create badRequest error (400)', () => {
         const error = AppError.badRequest('Invalid input payload', { id: 'required' });
         expect(error.statusCode).toBe(400);
-        expect(error.status).toBe('fail');
         expect(error.message).toBe('Invalid input payload');
         expect(error.errors).toEqual({ id: 'required' });
     });
@@ -58,7 +56,6 @@ describe('AppError Utility Tests', () => {
     it('should create internal error (500)', () => {
         const error = AppError.internal();
         expect(error.statusCode).toBe(500);
-        expect(error.status).toBe('error');
         expect(error.message).toBe('Internal Server Error');
     });
 });

@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import { faker } from '@faker-js/faker';
 import { loadEnv } from '../../Helpers/env.js';
 import connectDB from '../../Config/db.js';
@@ -69,18 +68,15 @@ const seedMass = async () => {
         await Vendor.deleteMany({});
 
         // 1. Seed Travellers
-        let totalUsersSeeded = 0;
         let globalPhoneIndex = 0;
         for (let i = 0; i < options.users; i += options.batchSize) {
             const batchCount = Math.min(options.batchSize, options.users - i);
             const userBatch = generateUsers(batchCount, USER_ROLES.TRAVELLER, globalPhoneIndex);
             await User.insertMany(userBatch, { lean: true });
-            totalUsersSeeded += batchCount;
             globalPhoneIndex += batchCount;
         }
 
         // 2. Seed Vendors
-        let totalVendorsSeeded = 0;
         for (let i = 0; i < options.vendors; i += options.batchSize) {
             const batchCount = Math.min(options.batchSize, options.vendors - i);
 
@@ -92,12 +88,11 @@ const seedMass = async () => {
             const vendorBatch = generateVendors(insertedUsers);
             await Vendor.insertMany(vendorBatch, { lean: true });
 
-            totalVendorsSeeded += batchCount;
             globalPhoneIndex += batchCount;
         }
 
         process.exit(0);
-    } catch (error) {
+    } catch {
         process.exit(1);
     }
 };

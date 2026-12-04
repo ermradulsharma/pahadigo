@@ -1,4 +1,3 @@
-// import Vendor from '@/core/Models/Vendor.js';
 import Package from '@/core/Models/Package.js';
 import InventoryService from '@/core/Services/Vendor/InventoryService.js';
 import { CATEGORY_MAP, SCHEMA_KEYS } from '@/core/Constants/categories.js';
@@ -6,11 +5,9 @@ import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 import { slugify } from './stringUtils.js';
 import { sellingPrice } from './sellingPrice.js';
 import { mapToGeoJSON } from './geoUtils.js';
-// import { uploadToCloudinary } from './cloudinary.js';
 import AppError from '@/core/Helpers/AppError.js';
 import { notifyIndexNow } from './indexNow.js';
 import { getLocationPoint } from './addressHelper.js';
-// import { getLogger } from '@/core/Lib/logger.js';
 import { getPackageBy, getBusinessByUserId, getCancellationPoliciesBy } from './queryHelpers.js';
 import Review from '../Models/Review.js';
 import Wishlist from '@/core/Models/Wishlist.js';
@@ -149,7 +146,6 @@ export async function item(userId, category, payload, itemId = null) {
     if (itemDoc.details && itemDoc.details.startPoint) mapToGeoJSON(itemDoc.details.startPoint);
     if (itemDoc.details && itemDoc.details.endPoint) mapToGeoJSON(itemDoc.details.endPoint);
 
-    // await pkg.save();
     await pkg.save({ validateModifiedOnly: true });
 
     const savedItem = pkg[schemaKey].id(itemDoc._id);

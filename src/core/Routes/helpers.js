@@ -14,7 +14,7 @@ export const wrap = (controller, methodName) => {
             let instance = typeof controller === 'function' ? controller() : controller;
             const method = instance[methodName].bind(instance);
             return method(req, params);
-        } catch (error) {
+        } catch {
             const { errorResponse } = await import('@/core/Helpers/response.js');
             const { HTTP_STATUS, RESPONSE_MESSAGES } = await import('@/core/Constants/index.js');
             return errorResponse(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);

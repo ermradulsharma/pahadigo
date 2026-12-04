@@ -6,8 +6,12 @@ const mockFind = jest.fn();
 
 const chainableMock = (data) => {
     const mock = {};
+    mock.select = jest.fn().mockReturnValue(mock);
+    mock.populate = jest.fn().mockReturnValue(mock);
     mock.session = jest.fn().mockReturnValue(mock);
-    mock.lean = jest.fn().mockResolvedValue(data);
+    mock.lean = jest.fn().mockReturnValue(mock);
+    mock.exec = jest.fn().mockResolvedValue(data);
+    mock.then = (resolve, reject) => Promise.resolve(data).then(resolve, reject);
     return mock;
 };
 

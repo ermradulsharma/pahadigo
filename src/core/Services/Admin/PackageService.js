@@ -1,5 +1,4 @@
 import Package from '@/core/Models/Package.js';
-import User from '@/core/Models/User.js';
 import { RESPONSE_MESSAGES, HTTP_STATUS } from '@/core/Constants/index.js';
 import AppError from '@/core/Helpers/AppError.js';
 import CacheService from '@/core/Services/CacheService.js';

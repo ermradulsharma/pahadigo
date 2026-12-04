@@ -1,14 +1,12 @@
-import { RESPONSE_MESSAGES, USER_ROLES, STATUS, DEFAULTS } from '@/core/Constants/index.js';
+import { RESPONSE_MESSAGES, STATUS, DEFAULTS } from '@/core/Constants/index.js';
 import User from '@/core/Models/User.js';
-import Vendor from '@/core/Models/Vendor.js';
-import { verifyToken, generateToken, generateAuthTokens, decodeToken } from '@/core/Helpers/jwt.js';
+import { verifyToken, generateAuthTokens, decodeToken } from '@/core/Helpers/jwt.js';
 import { mapToGeoJSON } from '@/core/Helpers/geoUtils.js';
 import CacheService from '@/core/Services/CacheService.js';
-import { userAuthResponse, userBusinessProfileById, userProfileById } from '@/core/Helpers/userProfileHelper.js';
+import { userAuthResponse, userProfileById } from '@/core/Helpers/userProfileHelper.js';
 import AppError from '@/core/Errors/AppError.js';
-import { getUserById, updateById, getBusinessBy } from '@/core/Helpers/queryHelpers.js';
-import NotificationService from '@/core/Services/General/NotificationService.js';
-import { getLogger } from '@/core/Lib/logger.js';
+import { getUserById, updateById } from '@/core/Helpers/queryHelpers.js';
+
 
 class BaseAuthService {
     async generateAndSaveTokens(user, rememberMe = false) {
@@ -52,7 +50,7 @@ class BaseAuthService {
         try {
             await User.findByIdAndUpdate(userId, { $set: { fcmToken: DEFAULTS.NULL } });
             await CacheService.delete(`user:profile:${userId}`);
-        } catch (fcmErr) {
+        } catch {
             // Non-blocking fallback
         }
 

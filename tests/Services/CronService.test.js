@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../utils/mockHelpers.js';
 
 const mockBookingFind = jest.fn();
 const mockBookingUpdateMany = jest.fn();
@@ -67,10 +68,7 @@ describe('CronService Unit Tests', () => {
 
     describe('autoCompleteBookings', () => {
         it('should update status to completed for past bookings', async () => {
-            mockBookingFind.mockReturnValue({
-                select: jest.fn().mockReturnThis(),
-                lean: jest.fn().mockResolvedValue([{ _id: 'b1' }])
-            });
+            mockBookingFind.mockReturnValue(createFluentQuery([{ _id: 'b1' }]));
             mockBookingUpdateMany.mockResolvedValue({ matchedCount: 1, modifiedCount: 1 });
 
             const result = await CronService.autoCompleteBookings();
@@ -84,10 +82,7 @@ describe('CronService Unit Tests', () => {
         });
 
         it('should return 0 matched when no bookings are past end date', async () => {
-            mockBookingFind.mockReturnValue({
-                select: jest.fn().mockReturnThis(),
-                lean: jest.fn().mockResolvedValue([])
-            });
+            mockBookingFind.mockReturnValue(createFluentQuery([]));
 
             const result = await CronService.autoCompleteBookings();
             expect(result).toEqual({ matched: 0, modified: 0 });
@@ -96,12 +91,9 @@ describe('CronService Unit Tests', () => {
 
     describe('autoExpireBookings', () => {
         it('should expire unpaid bookings and release inventory slots', async () => {
-            mockBookingFind.mockReturnValue({
-                select: jest.fn().mockReturnThis(),
-                lean: jest.fn().mockResolvedValue([
-                    { _id: 'b1', vendor: 'v1', item: { itemId: 'i1', itemType: 'hotel' }, startDate: '2026-08-01', endDate: '2026-08-05', occupancy: { units: 2 } }
-                ])
-            });
+            mockBookingFind.mockReturnValue(createFluentQuery([
+                { _id: 'b1', vendor: 'v1', item: { itemId: 'i1', itemType: 'hotel' }, startDate: '2026-08-01', endDate: '2026-08-05', occupancy: { units: 2 } }
+            ]));
             mockBookingUpdateMany.mockResolvedValue({ matchedCount: 1, modifiedCount: 1 });
 
             const result = await CronService.autoExpireBookings();
@@ -116,10 +108,7 @@ describe('CronService Unit Tests', () => {
 
     describe('autoResolveDisputes', () => {
         it('should auto-reject inactive disputes after 7 days', async () => {
-            mockDisputeFind.mockReturnValue({
-                select: jest.fn().mockReturnThis(),
-                lean: jest.fn().mockResolvedValue([{ _id: 'd1' }])
-            });
+            mockDisputeFind.mockReturnValue(createFluentQuery([{ _id: 'd1' }]));
             mockDisputeUpdateMany.mockResolvedValue({ matchedCount: 1, modifiedCount: 1 });
 
             const result = await CronService.autoResolveDisputes();

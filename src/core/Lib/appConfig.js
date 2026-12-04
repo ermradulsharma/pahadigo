@@ -182,7 +182,7 @@ export const getAppConfig = async (forceReal = DEFAULTS.FALSE) => {
         lastFetchTime = now;
         return config;
 
-    } catch (error) {
+    } catch {
         return {
             smtp: {
                 host: APP_DETAILS.SMTP_HOST,

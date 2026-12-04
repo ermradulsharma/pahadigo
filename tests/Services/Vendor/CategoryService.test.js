@@ -3,7 +3,9 @@ import { jest } from '@jest/globals';
 const createQueryMock = (val) => ({
     select: jest.fn().mockReturnThis(),
     populate: jest.fn().mockReturnThis(),
-    lean: jest.fn().mockResolvedValue(val),
+    session: jest.fn().mockReturnThis(),
+    lean: jest.fn().mockReturnThis(),
+    exec: jest.fn().mockResolvedValue(val),
     then: (resolve) => Promise.resolve(val).then(resolve)
 });
 
@@ -57,20 +59,20 @@ describe('Vendor CategoryService', () => {
         });
 
         it('should return empty array if vendor has no categories', async () => {
-            Vendor.findOne.mockImplementation(() => createQueryMock(null));
+            Vendor.findOne.mockImplementation(() => createQueryMock({ _id: '507f1f77bcf86cd799439011', category: [] }));
             const result = await CategoryService.getAssignedCategories('507f1f77bcf86cd799439012');
             expect(result).toEqual([]);
         });
     });
 
-    describe('assignCategoryToVendor', () => {
+    describe('assignBusinessCategory', () => {
         it('should successfully assign a category', async () => {
             const mockVendorId = '507f1f77bcf86cd799439011';
             Category.findOne.mockImplementation(() => createQueryMock({ _id: '507f1f77bcf86cd799439013', slug: 'hotel', name: 'Hotel' }));
             const mockVendor = { _id: mockVendorId, category: [], save: jest.fn().mockResolvedValue({ _id: mockVendorId }) };
             Vendor.findOne.mockImplementation(() => createQueryMock(mockVendor));
 
-            const result = await CategoryService.assignCategoryToVendor('507f1f77bcf86cd799439012', { slug: 'hotel' });
+            const result = await CategoryService.assignBusinessCategory('507f1f77bcf86cd799439012', { slug: 'hotel' });
             expect(result).toBeDefined();
         });
     });

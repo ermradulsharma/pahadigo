@@ -1,7 +1,6 @@
 import Booking from '@/core/Models/Booking.js';
 import { getBookingBy, getManyBy } from '@/core/Helpers/queryHelpers.js';
 import { bookingPayload } from '@/core/Helpers/bookingHelper.js';
-import PackageService from '@/core/Services/Traveller/PackageService.js';
 import BookingService from '@/core/Services/Traveller/BookingService.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES, PAYMENT_STATUS, BOOKING_STATUS } from '@/core/Constants/index.js';
 import Controller from '@/core/Controllers/Controller.js';
@@ -28,7 +27,7 @@ class BookingController extends Controller {
             const bookings = await getManyBy(Booking, query, '', ['user', { path: 'vendor', populate: { path: 'user' } }], { createdAt: -1 });
             const responseData = bookings.map(b => bookingPayload(b));
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.BOOKING.FETCHED_HISTORICAL, responseData);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -40,7 +39,6 @@ class BookingController extends Controller {
             const body = req.payload;
             const itemId = params.id;
             const booking = await initiateBooking({ userId, body, itemId });
-            // const booking = await BookingService.initiateBooking({ userId, body, itemId });
             return this.success(HTTP_STATUS.CREATED, RESPONSE_MESSAGES.BOOKING.CREATED, booking);
         } catch (error) {
             getLogger(req?.requestId).error({ err: error }, 'Error in initiateBooking');
@@ -57,7 +55,7 @@ class BookingController extends Controller {
             ]);
             if (!booking) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.BOOKING.NOT_FOUND_OR_UNAUTHORIZED);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.BOOKING.FETCHED_DETAIL, bookingPayload(booking, { includeUser: true, includeBusiness: true }));
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -70,7 +68,7 @@ class BookingController extends Controller {
             if (booking.status === 'cancelled') return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.BOOKING.ALREADY_CANCELLED);
             const cancelledBooking = await BookingService.refundBooking(params.id, req);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.BOOKING.CANCELLED, cancelledBooking);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -80,7 +78,7 @@ class BookingController extends Controller {
         try {
             const paymentDetails = await BookingService.initializePayment(params.id, req.user.id);
             return this.success(HTTP_STATUS.OK, "Payment order generated successfully.", paymentDetails);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -102,7 +100,7 @@ class BookingController extends Controller {
         try {
             const result = await BookingService.getBookingOTP(params.id, req.user.id);
             return this.success(HTTP_STATUS.OK, `${result.type} retrieved.`, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -141,7 +139,7 @@ class BookingController extends Controller {
 
             const dispute = await BookingService.reportDispute(params.id, req.user.id, disputeData);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.DISPUTE.RAISED, dispute);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

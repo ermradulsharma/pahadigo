@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../utils/mockHelpers.js';
 
 const mockClosureFindOne = jest.fn();
 
@@ -47,7 +48,7 @@ describe('MasterService Unit Tests', () => {
                     ]
                 }
             };
-            mockClosureFindOne.mockResolvedValue(null);
+            mockClosureFindOne.mockReturnValue(createFluentQuery(null));
 
             const result = await MasterService.isVendorActive(vendor);
             expect(result).toBe(true);
@@ -68,7 +69,7 @@ describe('MasterService Unit Tests', () => {
                     ]
                 }
             };
-            mockClosureFindOne.mockResolvedValue({ _id: 'closure1', isActive: true });
+            mockClosureFindOne.mockReturnValue(createFluentQuery({ _id: 'closure1', isActive: true }));
 
             const result = await MasterService.isVendorActive(vendor);
             expect(result).toBe(false);

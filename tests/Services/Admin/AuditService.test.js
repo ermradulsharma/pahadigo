@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/core/Models/AuditLog.js', () => ({
     default: {
@@ -51,18 +52,8 @@ describe('AuditService', () => {
 
     describe('getAuditLogs', () => {
         it('should return logs with pagination', async () => {
-            AuditLog.countDocuments.mockResolvedValue(2);
-            AuditLog.find.mockReturnValue({
-                populate: jest.fn().mockReturnValue({
-                    sort: jest.fn().mockReturnValue({
-                        skip: jest.fn().mockReturnValue({
-                            limit: jest.fn().mockReturnValue({
-                                lean: jest.fn().mockResolvedValue([{ _id: 'l1' }, { _id: 'l2' }])
-                            })
-                        })
-                    })
-                })
-            });
+            AuditLog.countDocuments.mockReturnValue(createFluentQuery(2));
+            AuditLog.find.mockReturnValue(createFluentQuery([{ _id: 'l1' }, { _id: 'l2' }]));
 
             const result = await AuditService.getAuditLogs({ userId: 'u1' }, 1, 10);
             expect(result.total).toBe(2);
@@ -72,8 +63,8 @@ describe('AuditService', () => {
         });
 
         it('should handle adminId filter and date ranges', async () => {
-            AuditLog.countDocuments.mockResolvedValue(1);
-            AuditLog.find.mockReturnValue({ populate: jest.fn().mockReturnValue({ sort: jest.fn().mockReturnValue({ skip: jest.fn().mockReturnValue({ limit: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue([]) }) }) }) }) });
+            AuditLog.countDocuments.mockReturnValue(createFluentQuery(1));
+            AuditLog.find.mockReturnValue(createFluentQuery([]));
 
             await AuditService.getAuditLogs({ adminId: 'a1', action: 'del', target: 'user', startDate: '2023-01-01', endDate: '2023-12-31' });
             

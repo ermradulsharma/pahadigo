@@ -18,15 +18,13 @@
 
 import PackageService from '@/core/Services/General/PackageService.js';
 import SearchLog from '@/core/Models/SearchLog.js';
-import Category from '@/core/Models/Category.js';
 import Wishlist from '@/core/Models/Wishlist.js';
 import { CATEGORY_MAP } from '@/core/Constants/categories.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 import { paginateArray } from '@/core/Helpers/queryUtils.js';
-import { getBy, getManyBy, getCategoriesBy } from '@/core/Helpers/queryHelpers.js';
+import {  getManyBy, getCategoriesBy } from '@/core/Helpers/queryHelpers.js';
 import Controller from '@/core/Controllers/Controller.js';
 import { formatPackageItem } from '@/core/Helpers/package.js';
-// import { getBrowsePackages } from '@/core/Helpers/Package/browsePackages.js';
 import { parseQuery } from '@/core/Helpers/search.js';
 import { getPackageItemById, getTestBrowsePackages } from '@/core/Helpers/Package/testBrowsePackages.js';
 
@@ -62,7 +60,7 @@ class PackageController extends Controller {
 
             if (result && result.pagination) return this.paginatedSuccess(HTTP_STATUS.OK, RESPONSE_MESSAGES.PACKAGE.FETCHED, result.items || result.data, result.pagination);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.PACKAGE.FETCHED, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -80,7 +78,7 @@ class PackageController extends Controller {
 
             if (result && result.pagination) return this.paginatedSuccess(HTTP_STATUS.OK, RESPONSE_MESSAGES.PACKAGE.FETCHED, result.items || result.data, result.pagination);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.PACKAGE.FETCHED, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -108,7 +106,7 @@ class PackageController extends Controller {
             const item = await getPackageItemById(itemId, userId);
             if (!item) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.PACKAGE.NOT_FOUND);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.PACKAGE.FETCHED, item);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -154,7 +152,7 @@ class PackageController extends Controller {
             });
 
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.PACKAGE.NEARBY_FETCHED, results);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -250,7 +248,7 @@ class PackageController extends Controller {
                     { upsert: true, returnDocument: 'after' }
                 );
             }
-        } catch (e) {
+        } catch {
             // Intentionally silent: search logging failure should never impact user requests
         }
     }

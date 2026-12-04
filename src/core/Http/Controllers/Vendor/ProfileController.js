@@ -1,6 +1,5 @@
 import User from '@/core/Models/User.js';
 import { getUserById } from '@/core/Helpers/queryHelpers.js';
-import Vendor from '@/core/Models/Vendor.js';
 import { BaseAuthService } from '@/core/Services/Auth/index.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES, STATUS } from '@/core/Constants/index.js';
 import { uploadToCloudinary } from '@/core/Helpers/cloudinary.js';
@@ -9,7 +8,6 @@ import { mapToGeoJSON } from '@/core/Helpers/geoUtils.js';
 import Controller from '@/core/Controllers/Controller.js';
 import UserEvents from '@/core/Events/UserEvents.js';
 
-import CacheService from '@/core/Services/CacheService.js';
 
 /**
  * ProfileController (Vendor Role) - Specialized management of
@@ -24,7 +22,7 @@ class ProfileController extends Controller {
             const user = await getUserById(userId);
             const result = await userAuthResponse(user);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.SUCCESS.FETCHED, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

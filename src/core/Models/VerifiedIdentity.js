@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { DEFAULTS, VERIFICATION_STATUS } from '../Constants/index.js';
+import { DEFAULTS } from '../Constants/index.js';
 
 const VerifiedIdentitySchema = new mongoose.Schema({
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: DEFAULTS.TRUE },

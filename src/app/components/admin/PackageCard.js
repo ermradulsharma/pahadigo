@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Briefcase, ExternalLink, Power, MapPin, Layers } from 'lucide-react';
+import {  ExternalLink, Power, MapPin, Layers } from 'lucide-react';
 
 export const getServiceName = (pkg) => {
     return pkg.title;

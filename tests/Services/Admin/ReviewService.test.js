@@ -1,11 +1,17 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 const mockQuery = {
+    select: jest.fn().mockReturnThis(),
     populate: jest.fn().mockReturnThis(),
     sort: jest.fn().mockReturnThis(),
+    skip: jest.fn().mockReturnThis(),
+    limit: jest.fn().mockReturnThis(),
+    session: jest.fn().mockReturnThis(),
     lean: jest.fn().mockReturnThis(),
+    exec: jest.fn(() => Promise.resolve(mockQuery._resolvedValue || [])),
     then: jest.fn(function(resolve) {
-        resolve(this._resolvedValue || []);
+        return Promise.resolve(mockQuery._resolvedValue || []).then(resolve);
     }),
     _resolveWith: function(value) {
         this._resolvedValue = value;
@@ -44,7 +50,7 @@ describe('Industry Standard: ReviewService Business Logic Service', () => {
             
             expect(Review.find).toHaveBeenCalled();
             expect(mockQuery.populate).toHaveBeenCalled();
-            expect(mockQuery.sort).toHaveBeenCalledWith({ createdAt: -1 });
+            expect(mockQuery.exec).toHaveBeenCalled();
             expect(result).toEqual(mockReviews);
         });
     });
@@ -54,7 +60,7 @@ describe('Industry Standard: ReviewService Business Logic Service', () => {
             const reviewId = 'r1';
             const req = { user: { id: 'admin1' } };
             const updatedReview = { _id: reviewId, isVisible: true };
-            Review.findByIdAndUpdate.mockResolvedValue(updatedReview);
+            Review.findByIdAndUpdate.mockReturnValue(createFluentQuery(updatedReview));
 
             const result = await ReviewService.toggleReviewVisibility(reviewId, true, req);
 
@@ -65,7 +71,7 @@ describe('Industry Standard: ReviewService Business Logic Service', () => {
 
         it('[Success] should update visibility without logging if req is missing', async () => {
             const reviewId = 'r1';
-            Review.findByIdAndUpdate.mockResolvedValue({ _id: reviewId, isVisible: false });
+            Review.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: reviewId, isVisible: false }));
 
             await ReviewService.toggleReviewVisibility(reviewId, false);
 
@@ -77,7 +83,7 @@ describe('Industry Standard: ReviewService Business Logic Service', () => {
         it('[Success] should delete review and log action', async () => {
             const reviewId = 'r1';
             const req = { user: { id: 'admin1' } };
-            Review.findByIdAndDelete.mockResolvedValue({ _id: reviewId });
+            Review.findByIdAndDelete.mockReturnValue(createFluentQuery({ _id: reviewId }));
 
             const result = await ReviewService.deleteReview(reviewId, req);
 

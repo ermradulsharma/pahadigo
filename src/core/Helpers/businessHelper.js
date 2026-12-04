@@ -2,7 +2,6 @@ import { userPayload } from './userProfileHelper.js';
 import { addressPayload, getLocationPoint } from './addressHelper.js';
 import { VENDOR_STATUS } from '@/core/Constants/index.js';
 import { dateFormat } from './dateUtils.js';
-import VendorClosure from '../Models/VendorClosure.js';
 import { getBusinessById } from './queryHelpers.js';
 
 /**

@@ -16,7 +16,7 @@ class LocationController extends Controller {
 
       const result = await LocationService.getCountries(page, limitParam);
       return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.LOCATION.FETCHED, result);
-    } catch (error) {
+    } catch {
       return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
     }
   }
@@ -27,7 +27,7 @@ class LocationController extends Controller {
       const country = await LocationService.getCountryById(params.id);
       if (!country) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.ERROR.NOT_FOUND);
       return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.LOCATION.FETCHED, { country });
-    } catch (error) {
+    } catch {
       return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
     }
   }
@@ -40,7 +40,7 @@ class LocationController extends Controller {
 
       const result = await LocationService.getStatesByCountry(params.id, page);
       return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.LOCATION.FETCHED, result);
-    } catch (error) {
+    } catch {
       return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
     }
   }

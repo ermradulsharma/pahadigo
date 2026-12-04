@@ -97,7 +97,7 @@ export default function PackageTab({ vendor, packages, setPackages, id, activeTa
             });
             toast(`Document ${newStatus} successfully.`, "success");
             if (onRefresh) onRefresh();
-        } catch (error) {
+        } catch {
             toast("Network Error: Failed to update document status.", "error");
             handleDocsClick({ slug: viewingDocs.categorySlug, name: viewingDocs.categoryName });
         }

@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/models/Booking.js', () => ({
     default: {
@@ -37,7 +38,7 @@ describe('Industry Standard: Vendor BookingService Logic', () => {
                 timeline: { push: jest.fn() },
                 save: jest.fn()
             };
-            Booking.findOne.mockResolvedValue(mockBooking);
+            Booking.findOne.mockReturnValue(createFluentQuery(mockBooking));
 
             const result = await BookingService.verifyStartOTP(bookingId, vendorId, otp);
 
@@ -49,7 +50,7 @@ describe('Industry Standard: Vendor BookingService Logic', () => {
 
         it('[Failure] should throw error for incorrect OTP', async () => {
             const mockBooking = { verification: { startOTP: '111111' } };
-            Booking.findOne.mockResolvedValue(mockBooking);
+            Booking.findOne.mockReturnValue(createFluentQuery(mockBooking));
 
             await expect(BookingService.verifyStartOTP('b1', 'v1', '222222'))
                 .rejects.toThrow("Invalid Start OTP provided by Traveller");
@@ -63,7 +64,7 @@ describe('Industry Standard: Vendor BookingService Logic', () => {
                 timeline: { push: jest.fn() },
                 save: jest.fn()
             };
-            Booking.findOne.mockResolvedValue(mockBooking);
+            Booking.findOne.mockReturnValue(createFluentQuery(mockBooking));
 
             await BookingService.updateBookingStatus('b1', 'v1', 'confirmed');
 

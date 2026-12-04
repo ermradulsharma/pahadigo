@@ -26,7 +26,6 @@ import {
     CheckCircle2,
     ArrowRight,
     MapPin,
-    ExternalLink,
     Award
 } from 'lucide-react';
 

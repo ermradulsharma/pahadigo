@@ -28,7 +28,7 @@ export const buildPaginationQuery = (req, defaultLimit = 10, defaultPage = 1) =>
                 if (req.query.page) page = parseInt(req.query.page, 10) || defaultPage;
                 if (req.query.limit) limit = parseInt(req.query.limit, 10) || defaultLimit;
             }
-        } catch (error) {
+        } catch {
             // Fallback to defaults on malformed URL/query parsing
         }
     }

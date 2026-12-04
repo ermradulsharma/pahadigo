@@ -47,7 +47,7 @@ const verifyToken = async (token) => {
     if (!SECRET) return DEFAULTS.NULL;
     try {
         return jwt.verify(token, SECRET, { algorithms: ['HS256'] });
-    } catch (err) {
+    } catch {
         return DEFAULTS.NULL;
     }
 };

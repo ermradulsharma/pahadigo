@@ -5,6 +5,7 @@ import Controller from '@/core/Controllers/Controller.js';
 import { z } from 'zod';
 import { validate } from '@/core/Helpers/validation.js';
 import AppError from '@/core/Helpers/AppError.js';
+import { getLogger } from '@/core/Lib/logger.js';
 
 const categorySchema = z.object({
   name: z.string().min(2),
@@ -75,8 +76,8 @@ class CategoryController extends Controller {
       const category = await CategoryService.updateCategory(params.id, data);
       return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CATEGORY.UPDATED, { category });
     } catch (error) {
-      console.log(error);
       if (error instanceof AppError) return this.error(error.statusCode, error.message);
+      getLogger(req?.requestId).error({ err: error }, '[CategoryController] update error');
       return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
     }
   }

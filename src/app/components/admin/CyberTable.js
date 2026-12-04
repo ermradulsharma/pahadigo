@@ -104,7 +104,6 @@ export default function CyberTable({
         if (sortable && sortConfig.key !== null) {
             sortableItems.sort((a, b) => {
                 const col = columns[sortConfig.key];
-                const key = col.accessor || col.header;
                 let aVal = a.item[col.accessor];
                 let bVal = b.item[col.accessor];
                 if (aVal < bVal) return sortConfig.direction === 'asc' ? -1 : 1;

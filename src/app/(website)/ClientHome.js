@@ -10,10 +10,8 @@ import {
     Calendar,
     Users,
     Search,
-    Compass,
     ShieldCheck,
     Star,
-    Car,
     Bike,
     Home as HomeIcon,
     Mountain,
@@ -21,10 +19,8 @@ import {
     Phone,
     MessageCircle,
     ArrowRight,
-    CheckCircle2,
     Sparkles,
     Clock,
-    Heart,
     BadgeCheck
 } from 'lucide-react';
 

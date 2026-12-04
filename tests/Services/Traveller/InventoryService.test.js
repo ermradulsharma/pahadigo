@@ -2,7 +2,11 @@ import { jest } from '@jest/globals';
 import { createMockModels } from '../../utils/mockHelpers.js';
 
 const createMockQuery = (val) => ({
-    lean: jest.fn().mockResolvedValue(val),
+    select: jest.fn().mockReturnThis(),
+    populate: jest.fn().mockReturnThis(),
+    session: jest.fn().mockReturnThis(),
+    lean: jest.fn().mockReturnThis(),
+    exec: jest.fn().mockResolvedValue(val),
     _resolvedValue: val,
     then: jest.fn(function(resolve) { resolve(this._resolvedValue); })
 });

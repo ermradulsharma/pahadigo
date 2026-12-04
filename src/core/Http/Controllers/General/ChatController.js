@@ -1,13 +1,10 @@
 import Conversation from '@/core/Models/Conversation.js';
 import ChatMessage from '@/core/Models/ChatMessage.js';
-import Booking from '@/core/Models/Booking.js';
-import Vendor from '@/core/Models/Vendor.js';
 import { successResponse, errorResponse } from '@/core/Helpers/response.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES, APP_DETAILS } from '@/core/Constants/index.js';
 import { EventEmitter } from 'events';
 import { getBookingById, getBusinessById, getUserById, getConversationById, getChatMessagesBy } from '@/core/Helpers/queryHelpers.js';
 import { userPayload } from '@/core/Helpers/userProfileHelper.js';
-import User from '@/core/Models/User.js';
 import { PushNotificationService } from '@/core/Services/PushNotificationService.js';
 import { getLogger } from '@/core/Lib/logger.js';
 

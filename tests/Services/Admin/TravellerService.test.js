@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 const mockQuery = {
     sort: jest.fn().mockReturnThis(),
@@ -8,6 +9,9 @@ const mockQuery = {
     skip: jest.fn().mockReturnThis(),
     limit: jest.fn().mockReturnThis(),
     session: jest.fn().mockReturnThis(),
+    exec: jest.fn(function() {
+        return Promise.resolve(this._resolvedValue !== undefined ? this._resolvedValue : []);
+    }),
     then: jest.fn(function(resolve) {
         resolve(this._resolvedValue !== undefined ? this._resolvedValue : []);
     })
@@ -74,7 +78,7 @@ describe('Industry Standard: TravellerService Business Logic Service', () => {
         it('[Success] should update traveller and log action', async () => {
             const id = 'u1';
             const req = { user: { id: 'admin1' } };
-            User.findByIdAndUpdate.mockResolvedValue({ _id: id });
+            User.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: id }));
 
             await TravellerService.updateTraveller(id, { name: 'Joe Updated' }, req);
 

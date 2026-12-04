@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 import CategoryService from '@/core/Services/General/CategoryService.js';
 import Category from '@/core/Models/Category.js';
 
@@ -16,10 +17,7 @@ describe('General CategoryService', () => {
 
     test('getAllCategories should return active categories', async () => {
         const mockCategories = [{ name: 'Trekking' }, { name: 'Rafting' }];
-        Category.find.mockReturnValue({
-            sort: jest.fn().mockReturnThis(),
-            lean: jest.fn().mockResolvedValue(mockCategories)
-        });
+        Category.find.mockReturnValue(createFluentQuery(mockCategories));
 
         const result = await CategoryService.getAllCategories();
         expect(result).toEqual(mockCategories);
@@ -27,18 +25,14 @@ describe('General CategoryService', () => {
     });
 
     test('getCategoryById should throw error if not found', async () => {
-        Category.findById.mockReturnValue({
-            lean: jest.fn().mockResolvedValue(null)
-        });
+        Category.findById.mockReturnValue(createFluentQuery(null));
 
         await expect(CategoryService.getCategoryById('c1')).rejects.toThrow();
     });
 
     test('getCategoryById should return category when found', async () => {
         const mockCategory = { _id: 'c1', slug: 'trekking' };
-        Category.findById.mockReturnValue({
-            lean: jest.fn().mockResolvedValue(mockCategory)
-        });
+        Category.findById.mockReturnValue(createFluentQuery(mockCategory));
 
         const result = await CategoryService.getCategoryById('c1');
         expect(result.slug).toBe('trekking');

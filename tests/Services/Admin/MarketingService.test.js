@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 import MarketingService from '@/core/Services/Admin/MarketingService.js';
 import Banner from '@/core/Models/Banner.js';
 import Coupon from '@/core/Models/Coupon.js';
@@ -37,7 +38,7 @@ describe('Admin MarketingService', () => {
         test('should update banner and log audit', async () => {
             const data = { title: 'Updated' };
             const req = { user: { id: 'admin1' } };
-            Banner.findByIdAndUpdate.mockResolvedValue({ _id: 'b1', ...data });
+            Banner.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: 'b1', ...data }));
 
             await MarketingService.updateBanner('b1', data, req);
 
@@ -60,7 +61,7 @@ describe('Admin MarketingService', () => {
 
         test('should delete coupon and log audit', async () => {
             const req = { user: { id: 'admin1' } };
-            Coupon.findByIdAndDelete.mockResolvedValue(true);
+            Coupon.findByIdAndDelete.mockReturnValue(createFluentQuery(true));
 
             await MarketingService.deleteCoupon('c1', req);
 

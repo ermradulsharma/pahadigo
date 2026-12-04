@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/core/Models/Policy.js', () => ({
     default: {
@@ -42,14 +43,14 @@ describe('Admin PolicyService', () => {
 
     describe('getPolicies', () => {
         it('should get all policies if no target provided', async () => {
-            Policy.find.mockReturnValue({ lean: jest.fn().mockResolvedValue([{ type: 'terms' }]) });
+            Policy.find.mockReturnValue(createFluentQuery([{ type: 'terms' }]));
             const result = await PolicyService.getPolicies();
             expect(Policy.find).toHaveBeenCalledWith({});
             expect(result).toHaveLength(1);
         });
 
         it('should get policies by target', async () => {
-            Policy.find.mockReturnValue({ lean: jest.fn().mockResolvedValue([{ type: 'terms' }]) });
+            Policy.find.mockReturnValue(createFluentQuery([{ type: 'terms' }]));
             await PolicyService.getPolicies('traveller');
             expect(Policy.find).toHaveBeenCalledWith({ target: 'traveller' });
         });
@@ -57,7 +58,7 @@ describe('Admin PolicyService', () => {
 
     describe('getPolicy', () => {
         it('should get a specific policy', async () => {
-            Policy.findOne.mockReturnValue({ lean: jest.fn().mockResolvedValue({ content: 'test' }) });
+            Policy.findOne.mockReturnValue(createFluentQuery({ content: 'test' }));
             await PolicyService.getPolicy('vendor', 'terms');
             expect(Policy.findOne).toHaveBeenCalledWith({ target: 'vendor', type: 'terms' });
         });
@@ -102,7 +103,7 @@ describe('Admin PolicyService', () => {
 
     describe('getInquiries', () => {
         it('should fetch inquiries sorted by createdAt desc', async () => {
-            Inquiry.find.mockReturnValue({ sort: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue([]) }) });
+            Inquiry.find.mockReturnValue(createFluentQuery([]));
             await PolicyService.getInquiries();
             expect(Inquiry.find).toHaveBeenCalled();
         });
@@ -110,26 +111,26 @@ describe('Admin PolicyService', () => {
 
     describe('updateInquiry', () => {
         it('should update an inquiry', async () => {
-            Inquiry.findByIdAndUpdate.mockResolvedValue({ _id: 'i1', status: 'resolved' });
+            Inquiry.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: 'i1', status: 'resolved' }));
             await PolicyService.updateInquiry('i1', { status: 'resolved' });
             expect(Inquiry.findByIdAndUpdate).toHaveBeenCalledWith('i1', { status: 'resolved' }, expect.objectContaining({ returnDocument: 'after' }));
         });
 
         it('should throw if inquiry not found', async () => {
-            Inquiry.findByIdAndUpdate.mockResolvedValue(null);
+            Inquiry.findByIdAndUpdate.mockReturnValue(createFluentQuery(null));
             await expect(PolicyService.updateInquiry('i1', {})).rejects.toThrow('Inquiry not found');
         });
     });
 
     describe('deleteInquiry', () => {
         it('should delete an inquiry', async () => {
-            Inquiry.findByIdAndDelete.mockResolvedValue({ _id: 'i1' });
+            Inquiry.findByIdAndDelete.mockReturnValue(createFluentQuery({ _id: 'i1' }));
             await PolicyService.deleteInquiry('i1');
             expect(Inquiry.findByIdAndDelete).toHaveBeenCalledWith('i1', expect.anything());
         });
 
         it('should throw if inquiry not found', async () => {
-            Inquiry.findByIdAndDelete.mockResolvedValue(null);
+            Inquiry.findByIdAndDelete.mockReturnValue(createFluentQuery(null));
             await expect(PolicyService.deleteInquiry('i1')).rejects.toThrow('Inquiry not found');
         });
     });

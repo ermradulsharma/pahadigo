@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import { DEFAULTS } from '@/core/Constants/index.js';
 import { ACTIVITY } from '@/core/Constants/Package/activity.js'
 import { range, PointLocation } from '../BasePackageSchema.js';

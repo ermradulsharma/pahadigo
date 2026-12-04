@@ -112,7 +112,7 @@ export default function PackageItemClientWrapper({ initialItem = null, itemId })
             } else {
                 toast(data.message || 'Update failed', 'error');
             }
-        } catch (e) {
+        } catch {
             toast('Invalid JSON syntax or payload structure error.', 'error');
         } finally {
             setSaving(false);

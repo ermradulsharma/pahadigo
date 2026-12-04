@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 const mockSave = jest.fn();
 const mockFind = jest.fn();
@@ -90,7 +91,7 @@ describe('Admin CategoryService', () => {
 
         it('should fetch from DB, set cache and return', async () => {
             CacheService.get.mockResolvedValue(null);
-            mockFind.mockReturnValue({ sort: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue([{ name: 'DB' }]) }) });
+            mockFind.mockReturnValue(createFluentQuery([{ name: 'DB' }]));
             
             const result = await CategoryService.listAllCategories();
             expect(result).toHaveLength(1);

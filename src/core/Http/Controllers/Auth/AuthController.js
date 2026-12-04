@@ -1,13 +1,13 @@
 import { AdminAuthService, UserAuthService, BaseAuthService } from '@/core/Services/Auth/index.js';
 import OTPService from '@/core/Services/Auth/User/OTPService.js';
-import { parseBody } from '@/core/Helpers/parseBody.js';
-import { parseNestedFormData } from '@/core/Helpers/parseNestedFormData.js';
-import { uploadToCloudinary } from '@/core/Helpers/cloudinary.js';
+
+
+
 import { schemas, validate } from '@/core/Helpers/validation.js';
 import User from '@/core/Models/User.js';
 import { getUserById } from '@/core/Helpers/queryHelpers.js';
-import { HTTP_STATUS, RESPONSE_MESSAGES, USER_ROLES } from '@/core/Constants/index.js';
-import { transformAuthResponse, userAuthResponse, businessAuthResponse } from '@/core/Helpers/index.js';
+import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/core/Constants/index.js';
+import { transformAuthResponse } from '@/core/Helpers/index.js';
 import AuthEvents from '@/core/Events/AuthEvents.js';
 import Controller from '@/core/Controllers/Controller.js';
 import requestContextMiddleware from '@/core/Http/Middleware/requestContext.js';
@@ -37,7 +37,7 @@ class AuthController extends Controller {
             const identifier = validEmail ? validEmail.toLowerCase().trim() : validPhone.trim();
             const otp = await UserAuthService.initiateOTP({ identifier, role: validRole, termsAccepted: true });
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.OTP_SENT, { email: validEmail, phone: validPhone, otp });
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.FORBIDDEN, RESPONSE_MESSAGES.AUTH.OTP_FAILED);
         }
     }
@@ -53,7 +53,7 @@ class AuthController extends Controller {
             const isNewUser = Boolean(result.isNewUser);
             await AuthEvents.emitAsync(NOTIFICATION.KEY.USER.ALERT, { identifier: result.email, details: result, metadata: { ...context, authMethod: 'Password Authentication', sessionId, isNewDevice: isNewUser, isNewLocation: isNewUser } });
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.LOGIN_SUCCESS, transformAuthResponse(result));
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.UNAUTHORIZED, RESPONSE_MESSAGES.AUTH.INVALID_CREDENTIALS);
         }
     }
@@ -110,7 +110,7 @@ class AuthController extends Controller {
             });
             if (result.isNewUser && identifier) await AuthEvents.emitAsync('auth.welcome', { identifier, user: result.user });
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.LOGIN_SUCCESS, transformAuthResponse(result));
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.AUTH.INVALID_CREDENTIALS);
         }
     }
@@ -143,7 +143,7 @@ class AuthController extends Controller {
             }
 
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.LOGIN_SUCCESS, transformAuthResponse(result));
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.AUTH.INVALID_CREDENTIALS);
         }
     }
@@ -175,7 +175,7 @@ class AuthController extends Controller {
             }
 
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.LOGIN_SUCCESS, transformAuthResponse(result));
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.AUTH.INVALID_CREDENTIALS);
         }
     }
@@ -200,7 +200,7 @@ class AuthController extends Controller {
         try {
             const result = await BaseAuthService.verifyToken(req.user.id);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.TOKEN_VALID, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.UNAUTHORIZED, RESPONSE_MESSAGES.AUTH.TOKEN_INVALID);
         }
     }
@@ -211,7 +211,7 @@ class AuthController extends Controller {
             if (!token) return this.error(HTTP_STATUS.UNAUTHORIZED, RESPONSE_MESSAGES.AUTH.NO_TOKEN);
             const tokens = await BaseAuthService.refreshToken(token);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.TOKEN_REFRESHED, tokens);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.UNAUTHORIZED, RESPONSE_MESSAGES.AUTH.TOKEN_INVALID);
         }
     }
@@ -222,7 +222,7 @@ class AuthController extends Controller {
             if (!body.email) return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.VALIDATION.EMAIL_REQUIRED);
             await AdminAuthService.initiatePasswordReset(body.email);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.PASSWORD_RESET_LINK_SENT);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -242,7 +242,7 @@ class AuthController extends Controller {
 
             await AdminAuthService.resetPassword(user._id, body.password);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.PASSWORD_RESET_SUCCESS);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -262,7 +262,7 @@ class AuthController extends Controller {
 
             await AdminAuthService.updatePassword(user._id, body.newPassword);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.SUCCESS.UPDATED);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -278,7 +278,7 @@ class AuthController extends Controller {
 
             await OTPService.generateOTP(identifier, user.role, { action: 'delete_account' });
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.AUTH.OTP_SENT);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -302,7 +302,7 @@ class AuthController extends Controller {
 
             await BaseAuthService.deactivateUserAccount(req.user.id, reason);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.SUCCESS.DELETED);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -316,7 +316,7 @@ class AuthController extends Controller {
             }
             const responseData = await BaseAuthService.updateUserProfile(req.user.id, { fcmToken: body.fcmToken.trim() });
             return this.success(HTTP_STATUS.OK, "FCM token updated successfully.", { fcmToken: responseData?.fcmToken });
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

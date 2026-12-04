@@ -184,7 +184,6 @@ export default function Sidebar() {
     const pathname = usePathname();
     const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
     const drawerId = `${uid}-admin-drawer`;
-    const desktopFilterId = `${uid}-desktop-filter`;
     const mobileFilterId = `${uid}-mobile-filter`;
 
     const [collapsed, setCollapsed] = useState(false);

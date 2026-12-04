@@ -1,19 +1,15 @@
-import Link from 'next/link';
 import connectDB from '@/core/Config/db.js';
 import { getPolicyBy } from '@/core/Helpers/queryHelpers.js';
-import { sanitizeHTML } from '@/core/Helpers/security.js';
+
 import {
     FileCheck2,
     ShieldCheck,
     Globe2,
     Calendar,
     Phone,
-    Mail,
     MapPin,
     ChevronRight,
-    AlertCircle,
-    CheckCircle2,
-    Scale
+    AlertCircle
 } from 'lucide-react';
 
 export const metadata = {

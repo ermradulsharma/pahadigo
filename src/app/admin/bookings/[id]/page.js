@@ -5,8 +5,7 @@ import { calculateCancellationRefund } from '@/core/Helpers/Booking/cancellation
 import { useToast } from '@/components/ui/ToastContext.js';
 import {
   ArrowLeft, Calendar, User, ShieldCheck, CreditCard,
-  MapPin, Clock, FileText, CheckCircle2, AlertCircle,
-  ExternalLink, Undo2, RefreshCcw, Mail, Phone,
+  MapPin, Clock, FileText, CheckCircle2, AlertCircle, RefreshCcw, Mail, Phone,
   ChevronRight, BadgeCheck, Hash
 } from 'lucide-react';
 import Loading from '@/components/admin/Loading.js';
@@ -27,7 +26,7 @@ export default function BookingDetailPage({ params }) {
       if (data.success) {
         setBooking(data.data.booking);
       }
-    } catch (error) {
+    } catch {
       // fetch failed silently
     } finally {
       setLoading(false);

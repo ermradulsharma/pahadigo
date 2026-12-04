@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import connectDB from '@/core/Config/db.js';
 import { getPolicyBy } from '@/core/Helpers/queryHelpers.js';
 import { sanitizeHTML } from '@/core/Helpers/security.js';
@@ -14,8 +13,7 @@ import {
     Calendar,
     Phone,
     Mail,
-    MapPin,
-    AlertCircle
+    MapPin
 } from 'lucide-react';
 
 export const metadata = {

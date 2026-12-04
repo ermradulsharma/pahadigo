@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 import InventoryService from '@/services/General/InventoryService.js';
 import { Inventory, Package, Booking } from '@/models/index.js';
 import * as InventoryHelper from '@/helpers/InventoryHelper.js';
@@ -24,10 +25,7 @@ describe('General InventoryService', () => {
                 vendor: vendorId,
                 stay: [{ _id: itemId, isActive: true, pricing: { sellingPrice: 100 }, availability: { total: 10 } }]
             };
-            const mockQuery = (resolvedValue) => ({
-                session: jest.fn().mockReturnThis(),
-                lean: jest.fn().mockResolvedValue(resolvedValue)
-            });
+            const mockQuery = (resolvedValue) => createFluentQuery(resolvedValue);
 
             Package.findOne.mockReturnValue(mockQuery(mockPkg));
             Inventory.findOne.mockReturnValue(mockQuery(null));
@@ -41,7 +39,7 @@ describe('General InventoryService', () => {
         });
 
         test('should return null if package or item not found', async () => {
-            Package.findOne.mockReturnValue({ session: jest.fn().mockReturnThis(), lean: jest.fn().mockResolvedValue(null) });
+            Package.findOne.mockReturnValue(createFluentQuery(null));
             const result = await InventoryService._getEffectiveDay(vendorId, itemId, serviceType, date);
             expect(result).toBeNull();
         });
@@ -81,7 +79,7 @@ describe('General InventoryService', () => {
                 totalUnits: 10,
                 bookedUnits: 2
             });
-            Inventory.findOne.mockResolvedValue({ vendorId, itemId });
+            Inventory.findOne.mockReturnValue(createFluentQuery({ vendorId, itemId }));
 
             const result = await InventoryService.reserveSlotsRange(
                 vendorId, itemId, serviceType, '2026-05-01', '2026-05-01', 1
@@ -95,7 +93,7 @@ describe('General InventoryService', () => {
                 totalUnits: 10,
                 bookedUnits: 9
             });
-            Inventory.findOne.mockResolvedValue({ vendorId, itemId });
+            Inventory.findOne.mockReturnValue(createFluentQuery({ vendorId, itemId }));
 
             await expect(InventoryService.reserveSlotsRange(
                 vendorId, itemId, serviceType, '2026-05-01', '2026-05-01', 2

@@ -21,75 +21,16 @@ import mongoose from 'mongoose';
 import Package from '@/core/Models/Package.js';
 import Vendor from '@/core/Models/Vendor.js';
 import VendorClosure from '@/core/Models/VendorClosure.js';
-import VendorDocument from '@/core/Models/VendorDocument.js';
-import Category from '@/core/Models/Category.js';
 import MasterService from '@/core/Services/MasterService.js';
 import { getManyBy, getCategoriesBy, getVendorDocumentsBy, getCategoryBySlug } from '@/core/Helpers/queryHelpers.js';
-import { CATEGORY_MAP, SCHEMA_KEYS } from '@/core/Constants/categories.js';
-import { STATUS, VERIFICATION_STATUS, VENDOR_PROFILE_TYPES } from '@/core/Constants/index.js';
-import { getLocationPoint } from '@/core/Helpers/addressHelper.js';
+
+import {  VERIFICATION_STATUS } from '@/core/Constants/index.js';
+
 import { normalizeCoordinates, calculateDistanceKm } from '@/core/Services/Shared/PackageCore.js';
-import { formatPackageItem } from '@/core/Helpers/search.js';
+
 import { escapeRegex } from '@/core/Helpers/security.js';
-import { packageItemResponse } from './packageResponse.js';
+
 import { paginateItems, buildEmptyResult, schemaKey } from './shared.js';
-
-// =============================================================================
-// CACHING ARCHITECTURE
-// =============================================================================
-
-/**
- * In-memory 5-minute cache for static Category master data to avoid redundant DB reads.
- * @type {Array<Object>|null}
- */
-let cachedCategories = null;
-let lastCategoryFetchTime = 0;
-const CATEGORY_CACHE_TTL_MS = 5 * 60 * 1000;
-
-/**
- * Retrieves category master records from memory cache or fetches from MongoDB via queryHelpers.
- * @returns {Promise<Array<Object>>} Array of lean Category documents
- */
-async function getCachedCategories() {
-    const now = Date.now();
-    if (cachedCategories && (now - lastCategoryFetchTime < CATEGORY_CACHE_TTL_MS)) {
-        return cachedCategories;
-    }
-    cachedCategories = await getCategoriesBy({});
-    lastCategoryFetchTime = now;
-    return cachedCategories;
-}
-
-/**
- * In-memory 120-second (2 minutes) LRU cache for computed browse query results.
- * @type {Map<string, { data: Object, time: number }>}
- */
-const browseCache = new Map();
-const BROWSE_CACHE_TTL_MS = 120 * 1000;
-
-/**
- * Constructs a unique, deterministic cache key from all normalized input parameters.
- * @param {Object} q - Normalized request parameters
- * @returns {string} Colon-delimited cache key
- */
-function getBrowseCacheKey(q) {
-    const { query, category, minPrice, maxPrice, sort, lat, lng, radius, address, userId, isFlat, page, limit } = q || {};
-    return [
-        query || '',
-        category || '',
-        minPrice || 0,
-        maxPrice ?? '',
-        sort || '',
-        lat ?? '',
-        lng ?? '',
-        radius || 50,
-        address || '',
-        userId || '',
-        Boolean(isFlat === true || isFlat === 'true'),
-        page || 1,
-        limit !== undefined ? limit : 100
-    ].join('::');
-}
 
 // =============================================================================
 // MAIN BROWSING & DISCOVERY HANDLER
@@ -131,14 +72,6 @@ export async function getBrowsePackages(options = {}) {
         categoryObj = await getCategoriesBy({ isActive: true })
     }
 
-
-    /**
-     * Internal helper to sort and paginate an array of package items.
-     * @param {Array<Object>} itemsList - Raw package items
-     * @returns {{ items: Array<Object>, pagination: Object }} Paginated payload
-     */
-    // const paginateItems = paginateItems([], { sort, page, limit });
-    // const emptyResult = buildEmptyResult(isFlat, { sort, page, limit });
 
     // =========================================================================
     // STEP 1: Parallel Pre-fetching & Strict Vendor-Level Compliance

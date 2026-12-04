@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { VendorHeader } from '@/components/admin/VendorUIFragments.js';
 import api from '@/core/Api/index.js';
@@ -8,16 +8,13 @@ import {
     Star,
     MessageSquare,
     CheckCircle2,
-    XCircle,
     Eye,
     EyeOff,
     Trash2,
     Search,
     RefreshCw,
-    User,
     Calendar,
     ThumbsUp,
-    ShieldAlert,
     CornerDownRight
 } from 'lucide-react';
 

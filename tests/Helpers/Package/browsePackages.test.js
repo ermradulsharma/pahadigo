@@ -1,6 +1,6 @@
 import { jest } from '@jest/globals';
 import mongoose from 'mongoose';
-import { createMockQueryHelpers } from '../../utils/mockHelpers.js';
+import { createFluentQuery, createMockQueryHelpers } from '../../utils/mockHelpers.js';
 
 const mockCategoryFind = jest.fn();
 const mockVendorFind = jest.fn();
@@ -43,7 +43,11 @@ jest.unstable_mockModule('@/core/Models/VendorDocument.js', () => ({
 
 jest.unstable_mockModule('@/core/Models/Package.js', () => ({
     default: {
-        aggregate: mockPackageAggregate
+        aggregate: mockPackageAggregate,
+        schema: {
+            paths: {},
+            path: jest.fn()
+        }
     }
 }));
 
@@ -60,11 +64,7 @@ describe('Helpers: Package/browsePackages.js', () => {
             { _id: new mongoose.Types.ObjectId(), name: 'Homestay', slug: 'homestay', isActive: true }
         ]);
 
-        mockVendorFind.mockReturnValue({
-            select: jest.fn().mockReturnValue({
-                lean: jest.fn().mockResolvedValue([])
-            })
-        });
+        mockVendorFind.mockReturnValue(createFluentQuery([]));
 
         const result = await getBrowsePackages({ format: 'flat', page: 1, limit: 10 });
         expect(result.items).toEqual([]);
@@ -76,11 +76,7 @@ describe('Helpers: Package/browsePackages.js', () => {
             { _id: new mongoose.Types.ObjectId(), name: 'Homestay', slug: 'homestay', isActive: true }
         ]);
 
-        mockVendorFind.mockReturnValue({
-            select: jest.fn().mockReturnValue({
-                lean: jest.fn().mockResolvedValue([])
-            })
-        });
+        mockVendorFind.mockReturnValue(createFluentQuery([]));
 
         const result = await getBrowsePackages({ format: 'grouped' });
         expect(result).toEqual({});
@@ -94,23 +90,17 @@ describe('Helpers: Package/browsePackages.js', () => {
             { _id: catId, name: 'Homestay', slug: 'homestay', isActive: true }
         ]);
 
-        mockVendorFind.mockReturnValue({
-            select: jest.fn().mockReturnValue({
-                lean: jest.fn().mockResolvedValue([
-                    {
-                        _id: vendorId,
-                        profileType: 'individual',
-                        isApproved: true,
-                        isOperating: true,
-                        category: [{ slug: 'homestay' }]
-                    }
-                ])
-            })
-        });
+        mockVendorFind.mockReturnValue(createFluentQuery([
+            {
+                _id: vendorId,
+                profileType: 'individual',
+                isApproved: true,
+                isOperating: true,
+                category: [{ slug: 'homestay' }]
+            }
+        ]));
 
-        mockClosureFind.mockReturnValue({
-            lean: jest.fn().mockResolvedValue([])
-        });
+        mockClosureFind.mockReturnValue(createFluentQuery([]));
 
         mockVendorDocFind.mockResolvedValue([
             { vendor: vendorId, status: 'verified', category_slug: 'homestay', url: 'https://cdn.example.com/pan.pdf', docType: 'pan' },

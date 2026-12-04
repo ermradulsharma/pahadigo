@@ -51,35 +51,6 @@ export default function NotificationBell({ theme = 'dark', apiPrefix = '/api/adm
         }
     }, [apiPrefix]);
 
-    // Fetch notifications list
-    const fetchNotifications = useCallback(async () => {
-        try {
-            const token = getToken();
-            if (!token) return;
-
-            setLoading(true);
-            const queryParam = activeTab === 'unread' ? '?filter=unread' : '';
-            const res = await fetch(`${apiPrefix}${queryParam}`, {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            });
-
-            if (res.ok) {
-                const result = await res.json();
-                const items = result?.data || [];
-                setNotifications(Array.isArray(items) ? items : []);
-                if (result?.pagination?.unreadCount !== undefined) {
-                    setUnreadCount(result.pagination.unreadCount);
-                }
-            }
-        } catch {
-            // Error fetching notifications
-        } finally {
-            setLoading(false);
-        }
-    }, [activeTab, apiPrefix]);
-
     // Initial fetch on mount & establish true real-time SSE push stream (zero periodic polling!)
     useEffect(() => {
         const token = getToken();

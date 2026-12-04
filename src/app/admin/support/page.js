@@ -19,7 +19,7 @@ export default async function SupportPage() {
         ]);
         rawInquiries = inquiriesData;
         rawDisputes = disputesData?.disputes || [];
-    } catch (e) {
+    } catch {
         // Handle gracefully
     }
     

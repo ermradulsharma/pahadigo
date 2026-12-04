@@ -1,13 +1,9 @@
-// import Package from '@/core/Models/Package.js';
 import { CATEGORY_MAP } from '@/core/Constants/categories.js';
-// import InventoryService from '@/core/Services/Vendor/InventoryService.js';
 import { formatInventoryItem } from '@/core/Helpers/InventoryHelper.js';
-// import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 import { item, vendorPackagePayload, findOrCreateCatalog } from '@/core/Helpers/package.js';
 import { getPackageItemById, getBusinessById, getBusinessByUserId } from '@/core/Helpers/queryHelpers.js';
 import CacheService from '@/core/Services/CacheService.js';
 import { getLogger } from '@/core/Lib/logger.js';
-// import AppError from '@/core/Errors/AppError.js';
 import { clearBrowseCache } from '@/core/Helpers/Package/testBrowsePackages.js';
 
 /**

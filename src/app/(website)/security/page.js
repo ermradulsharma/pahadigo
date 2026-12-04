@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import connectDB from '@/core/Config/db.js';
 import { getPolicyBy } from '@/core/Helpers/queryHelpers.js';
 import { sanitizeHTML } from '@/core/Helpers/security.js';
@@ -22,7 +21,6 @@ import {
     Activity,
     Cpu,
     Layers,
-    FileText,
     ArrowRight
 } from 'lucide-react';
 

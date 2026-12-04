@@ -60,7 +60,7 @@ export const setToken = (token, role, rememberMe = DEFAULTS.FALSE) => {
             Cookies.remove(STORAGE_KEYS.ROLE, { path: '/' });
             localStorage.removeItem(STORAGE_KEYS.ROLE);
         }
-    } catch (error) {
+    } catch {
         // Gracefully handle private browsing or quota limits
     }
 };
@@ -75,7 +75,7 @@ export const removeToken = () => {
         Cookies.remove(STORAGE_KEYS.ROLE, { path: '/' });
         localStorage.removeItem(STORAGE_KEYS.TOKEN);
         localStorage.removeItem(STORAGE_KEYS.ROLE);
-    } catch (error) {
+    } catch {
         // Gracefully handle private browsing or quota limits
     }
 };

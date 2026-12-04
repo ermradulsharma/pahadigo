@@ -18,7 +18,7 @@ class BusinessDocumentController extends Controller {
             const vendor = await BusinessService.getBusinessByUserId(userId);
             if (!vendor) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.VENDOR.NOT_FOUND);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.DOCUMENTS_FETCHED, vendor.documents);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -31,7 +31,7 @@ class BusinessDocumentController extends Controller {
             const result = await DocumentService.uploadVerificationFiles(userId, body);
             if (result?.email) await BusinessEvents.emit(NOTIFICATION.KEY.BUSINESS.DOCUMENT_UPLOADED, { identifier: result.email, details: result });
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.DOCUMENTS_UPLOADED, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -43,7 +43,7 @@ class BusinessDocumentController extends Controller {
             const body = req.payload;
             const result = await DocumentService.updateDocument(userId, body);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.DOCUMENT_UPDATED, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -54,7 +54,7 @@ class BusinessDocumentController extends Controller {
             const body = req.payload;
             const result = await DocumentService.deleteDocument(req.user.id, body.documentId);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.DOCUMENT_DELETED, result);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

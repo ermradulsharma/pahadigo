@@ -9,7 +9,7 @@ import { Search, Plus, X, Layers } from 'lucide-react';
 
 export default function CategoriesClientWrapper({ initialCategories }) {
     const router = useRouter();
-    const [categories, setCategories] = useState(initialCategories);
+    const categories = initialCategories;
     const [searchQuery, setSearchQuery] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingCategory, setEditingCategory] = useState(null);
@@ -54,7 +54,7 @@ export default function CategoriesClientWrapper({ initialCategories }) {
             } else {
                 showToast("Failed: " + (res.error || "Unknown error"), 'error');
             }
-        } catch (error) { showToast('Error saving category', 'error'); }
+        } catch { showToast('Error saving category', 'error'); }
     };
 
     const handleDelete = async (id) => {
@@ -65,7 +65,7 @@ export default function CategoriesClientWrapper({ initialCategories }) {
                 showToast('Category deleted successfully');
                 router.refresh();
             }
-        } catch (error) { showToast('Error deleting category', 'error'); }
+        } catch { showToast('Error deleting category', 'error'); }
     };
 
     const handleToggleStatus = async (category) => {
@@ -75,7 +75,7 @@ export default function CategoriesClientWrapper({ initialCategories }) {
                 showToast(`Category marked as ${!category.isActive ? 'Active' : 'Inactive'}`);
                 router.refresh();
             }
-        } catch (error) { showToast('Failed to update status', 'error'); }
+        } catch { showToast('Failed to update status', 'error'); }
     };
 
     const openDocumentsModal = async (category) => {
@@ -85,7 +85,7 @@ export default function CategoriesClientWrapper({ initialCategories }) {
         try {
             const res = await api.admin.documents.getAll({ category_slug: category.slug });
             if (res.success) setDocumentsList(res.data.docs || res.data || []);
-        } catch (error) { showToast('Error loading documents', 'error'); }
+        } catch { showToast('Error loading documents', 'error'); }
         finally { setDocsLoading(false); }
     };
 
@@ -98,7 +98,7 @@ export default function CategoriesClientWrapper({ initialCategories }) {
                 setDocumentsList(prev => prev.map(d => d._id === editingDoc._id ? { ...d, ...docFormData } : d));
                 setEditingDoc(null);
             }
-        } catch (error) { showToast('Error updating document', 'error'); }
+        } catch { showToast('Error updating document', 'error'); }
     };
 
     const toggleDocField = async (doc, field) => {
@@ -109,7 +109,7 @@ export default function CategoriesClientWrapper({ initialCategories }) {
                 showToast(`${field === 'isActive' ? 'Status' : 'Requirement'} updated`);
                 setDocumentsList(prev => prev.map(d => d._id === doc._id ? { ...d, ...updateData } : d));
             }
-        } catch (error) { showToast('Failed to update document', 'error'); }
+        } catch { showToast('Failed to update document', 'error'); }
     };
 
     const openModal = (category = null) => {

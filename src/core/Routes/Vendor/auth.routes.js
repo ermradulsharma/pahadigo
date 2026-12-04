@@ -1,7 +1,6 @@
 import ProfileController from '@/core/Controllers/Auth/User/ProfileController.js';
 
 import AuthController from '@/core/Controllers/Auth/AuthController.js';
-import SOSController from '@/core/Controllers/General/SOSController.js';
 import { wrap } from '@/core/Routes/helpers.js';
 import { schemas } from '@/core/Helpers/validation.js';
 

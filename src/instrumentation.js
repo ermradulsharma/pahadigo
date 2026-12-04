@@ -24,7 +24,7 @@ export async function register() {
                     }
                 };
             }
-        } catch (e) {
+        } catch {
             // Silently fallback if http prototype patching is restricted
         }
     }

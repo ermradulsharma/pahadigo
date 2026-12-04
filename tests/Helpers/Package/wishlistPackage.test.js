@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import mongoose from 'mongoose';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 const mockWishlistAggregate = jest.fn();
 const mockCategoryFind = jest.fn();
@@ -31,11 +32,9 @@ describe('Helpers: Package/wishlistPackage.js', () => {
     it('should return empty paginated result when user has no wishlist items in flat mode', async () => {
         const userId = new mongoose.Types.ObjectId().toString();
 
-        mockCategoryFind.mockReturnValue({
-            lean: jest.fn().mockResolvedValue([
-                { _id: new mongoose.Types.ObjectId(), name: 'Homestay', slug: 'homestay', isActive: true }
-            ])
-        });
+        mockCategoryFind.mockReturnValue(createFluentQuery([
+            { _id: new mongoose.Types.ObjectId(), name: 'Homestay', slug: 'homestay', isActive: true }
+        ]));
 
         mockWishlistAggregate.mockResolvedValueOnce([]);
 
@@ -50,11 +49,9 @@ describe('Helpers: Package/wishlistPackage.js', () => {
         const packageId = new mongoose.Types.ObjectId();
         const categoryId = new mongoose.Types.ObjectId();
 
-        mockCategoryFind.mockReturnValue({
-            lean: jest.fn().mockResolvedValue([
-                { _id: categoryId, name: 'Homestay', slug: 'homestay', isActive: true }
-            ])
-        });
+        mockCategoryFind.mockReturnValue(createFluentQuery([
+            { _id: categoryId, name: 'Homestay', slug: 'homestay', isActive: true }
+        ]));
 
         const mockItem = {
             _id: packageId,
@@ -89,11 +86,9 @@ describe('Helpers: Package/wishlistPackage.js', () => {
         const userId = new mongoose.Types.ObjectId().toString();
         const categoryId = new mongoose.Types.ObjectId();
 
-        mockCategoryFind.mockReturnValue({
-            lean: jest.fn().mockResolvedValue([
-                { _id: categoryId, name: 'Homestay', slug: 'homestay', isActive: true }
-            ])
-        });
+        mockCategoryFind.mockReturnValue(createFluentQuery([
+            { _id: categoryId, name: 'Homestay', slug: 'homestay', isActive: true }
+        ]));
 
         const mockItem = {
             _id: new mongoose.Types.ObjectId(),

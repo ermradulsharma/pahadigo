@@ -1,9 +1,8 @@
 import VendorClosure from '@/core/Models/VendorClosure.js';
-import Vendor from '@/core/Models/Vendor.js';
 import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 import CacheService from '@/core/Services/CacheService.js';
 import AppError from '@/core/Errors/AppError.js';
-import { getBusinessByUserId, getVendorClosuresBy, getVendorClosureBy, updateById, getBusinessBy } from '@/core/Helpers/queryHelpers.js';
+import {  getVendorClosuresBy, getVendorClosureBy, getBusinessBy } from '@/core/Helpers/queryHelpers.js';
 
 class ClosureService {
     async invalidateVendorCaches(userId, vendorId = null) {

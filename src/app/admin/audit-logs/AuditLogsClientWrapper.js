@@ -18,12 +18,9 @@ import {
     ExternalLink,
     Shield,
     MapPin,
-    Cpu,
     Wifi,
     RotateCcw,
-    AlertTriangle,
-    ArrowRight,
-    History
+    AlertTriangle
 } from 'lucide-react';
 import api from '@/core/Api/index.js';
 import { useToast } from '@/components/ui/ToastContext.js';

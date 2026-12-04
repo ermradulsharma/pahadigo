@@ -93,11 +93,12 @@ describe('queryHelpers Data Access Layer (DAL) Tests', () => {
     });
 
     describe('getManyBy', () => {
-        it('should execute find with sorting, projection, and lean', async () => {
+        it('should execute find with projection, populate, and lean', async () => {
             mockQuery.exec.mockResolvedValueOnce([{ _id: 'doc_1' }, { _id: 'doc_2' }]);
-            const res = await getManyBy(MockModel, { status: 'active' }, 'title price', null, { createdAt: -1 });
+            const res = await getManyBy(MockModel, { status: 'active' }, 'title price', 'vendor');
             expect(MockModel.find).toHaveBeenCalledWith({ status: 'active' });
-            expect(mockQuery.sort).toHaveBeenCalledWith({ createdAt: -1 });
+            expect(mockQuery.select).toHaveBeenCalled();
+            expect(mockQuery.populate).toHaveBeenCalledWith('vendor');
             expect(mockQuery.lean).toHaveBeenCalled();
             expect(res).toHaveLength(2);
         });
@@ -107,7 +108,7 @@ describe('queryHelpers Data Access Layer (DAL) Tests', () => {
             mockQuery.limit = jest.fn().mockReturnThis();
             mockQuery.exec.mockResolvedValueOnce([{ _id: 'doc_1' }]);
 
-            await getManyBy(MockModel, {}, '', null, null, { skip: 10, limit: 5 });
+            await getManyBy(MockModel, {}, '', null, { skip: 10, limit: 5 });
             expect(mockQuery.skip).toHaveBeenCalledWith(10);
             expect(mockQuery.limit).toHaveBeenCalledWith(5);
         });

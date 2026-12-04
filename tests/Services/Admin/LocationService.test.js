@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 
 jest.unstable_mockModule('@/core/Models/Country.js', () => ({
     default: {
@@ -64,7 +65,7 @@ describe('Admin LocationService', () => {
     describe('updateCountry', () => {
         it('should update country and invalidate cache', async () => {
             const mockData = { name: 'USA' };
-            Country.findByIdAndUpdate.mockResolvedValue({ _id: 'c1', ...mockData });
+            Country.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: 'c1', ...mockData }));
             
             const result = await LocationService.updateCountry('c1', mockData);
             
@@ -74,14 +75,14 @@ describe('Admin LocationService', () => {
         });
 
         it('should throw AppError if country not found', async () => {
-            Country.findByIdAndUpdate.mockResolvedValue(null);
+            Country.findByIdAndUpdate.mockReturnValue(createFluentQuery(null));
             await expect(LocationService.updateCountry('c1', {})).rejects.toThrow('Country not found');
         });
     });
 
     describe('deleteCountry', () => {
         it('should delete country and invalidate cache', async () => {
-            Country.findByIdAndDelete.mockResolvedValue({ _id: 'c1' });
+            Country.findByIdAndDelete.mockReturnValue(createFluentQuery({ _id: 'c1' }));
             
             await LocationService.deleteCountry('c1');
             
@@ -105,7 +106,7 @@ describe('Admin LocationService', () => {
     describe('updateState', () => {
         it('should update state and invalidate cache', async () => {
             const mockData = { name: 'Goa' };
-            State.findByIdAndUpdate.mockResolvedValue({ _id: 's1', ...mockData });
+            State.findByIdAndUpdate.mockReturnValue(createFluentQuery({ _id: 's1', ...mockData }));
             
             const result = await LocationService.updateState('s1', mockData);
             
@@ -114,14 +115,14 @@ describe('Admin LocationService', () => {
         });
 
         it('should throw AppError if state not found', async () => {
-            State.findByIdAndUpdate.mockResolvedValue(null);
+            State.findByIdAndUpdate.mockReturnValue(createFluentQuery(null));
             await expect(LocationService.updateState('s1', {})).rejects.toThrow('State not found');
         });
     });
 
     describe('deleteState', () => {
         it('should delete state and invalidate cache', async () => {
-            State.findByIdAndDelete.mockResolvedValue({ _id: 's1' });
+            State.findByIdAndDelete.mockReturnValue(createFluentQuery({ _id: 's1' }));
             await LocationService.deleteState('s1');
             expect(CacheService.deletePattern).toHaveBeenCalledWith('admin:locations:states:*');
         });
@@ -139,7 +140,7 @@ describe('Admin LocationService', () => {
 
         it('should fetch from DB, set cache and return if not in cache', async () => {
             CacheService.get.mockResolvedValue(null);
-            Country.findById.mockReturnValue({ lean: jest.fn().mockResolvedValue({ _id: 'c1', name: 'DB Country' }) });
+            Country.findById.mockReturnValue(createFluentQuery({ _id: 'c1', name: 'DB Country' }));
             
             const result = await LocationService.getCountryById('c1');
             
@@ -149,7 +150,7 @@ describe('Admin LocationService', () => {
 
         it('should throw AppError if not found in DB', async () => {
             CacheService.get.mockResolvedValue(null);
-            Country.findById.mockReturnValue({ lean: jest.fn().mockResolvedValue(null) });
+            Country.findById.mockReturnValue(createFluentQuery(null));
             await expect(LocationService.getCountryById('c1')).rejects.toThrow('Country not found');
         });
     });
@@ -165,7 +166,7 @@ describe('Admin LocationService', () => {
         it('should fetch from DB, sort, set cache and return if not in cache', async () => {
             CacheService.get.mockResolvedValue(null);
             const mockDbResult = [{ name: 'A' }, { name: 'B' }];
-            Country.find.mockReturnValue({ sort: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(mockDbResult) }) });
+            Country.find.mockReturnValue(createFluentQuery(mockDbResult));
             
             const result = await LocationService.listCountries();
             
@@ -184,7 +185,7 @@ describe('Admin LocationService', () => {
         it('should fetch from DB with country filter, set cache and return', async () => {
             CacheService.get.mockResolvedValue(null);
             const mockDbResult = [{ name: 'State A' }];
-            State.find.mockReturnValue({ sort: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(mockDbResult) }) });
+            State.find.mockReturnValue(createFluentQuery(mockDbResult));
             
             const result = await LocationService.listStates('c1');
             
@@ -194,7 +195,7 @@ describe('Admin LocationService', () => {
 
         it('should fetch all states if countryId is not provided', async () => {
             CacheService.get.mockResolvedValue(null);
-            State.find.mockReturnValue({ sort: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue([]) }) });
+            State.find.mockReturnValue(createFluentQuery([]));
             
             await LocationService.listStates();
             

@@ -1,8 +1,8 @@
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/core/Constants/index.js';
-import { getBusinessById, getBusinessByUserId, getPackageBy, getUserById } from "@/core/Helpers/queryHelpers.js";
+import {  getBusinessByUserId, getPackageBy, getUserById } from "@/core/Helpers/queryHelpers.js";
 import { itemsFormate } from '@/core/Helpers/package.js';
-import { businessPayload } from '@/core/Helpers/businessHelper.js';
-import { userPayload, userBusinessPayload } from '@/core/Helpers/userProfileHelper.js';
+
+import {  userBusinessPayload } from '@/core/Helpers/userProfileHelper.js';
 import Controller from '../Controller.js';
 
 class VendorController extends Controller {
@@ -19,7 +19,7 @@ class VendorController extends Controller {
                 responseData.businessDetails.items = await itemsFormate(packages, business.category, req.user?.id);
             }
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.USER.FETCHED, responseData);
-        } catch (error) {
+        } catch {
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

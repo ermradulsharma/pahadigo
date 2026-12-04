@@ -57,7 +57,9 @@ const { default: Vendor } = await import('@/core/Models/Vendor.js');
 const createQueryMock = (val) => ({
     select: jest.fn().mockReturnThis(),
     populate: jest.fn().mockReturnThis(),
-    lean: jest.fn().mockResolvedValue(val),
+    session: jest.fn().mockReturnThis(),
+    lean: jest.fn().mockReturnThis(),
+    exec: jest.fn().mockResolvedValue(val),
     then: (resolve) => Promise.resolve(val).then(resolve)
 });
 

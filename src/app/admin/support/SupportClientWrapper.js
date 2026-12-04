@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '@/core/Api/index.js';
 import {
-  Mail, CheckCircle, Trash2, Clock, User, Phone, Terminal,
-  ShieldAlert, MessageSquare, ExternalLink, Filter, Search,
-  Eye, AlertCircle, CheckSquare, XCircle, Info, Plus
+   CheckCircle, Trash2, User, Phone, Terminal,
+  ShieldAlert, MessageSquare, ExternalLink, Search,
+  Eye, AlertCircle, CheckSquare, Info, Plus
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -26,13 +26,6 @@ export default function SupportClientWrapper({ initialInquiries, initialDisputes
       chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
     }
   };
-
-  const loadMessages = useCallback(async (disputeId) => {
-    try {
-      const res = await api.admin.disputes.getMessages(disputeId);
-      if (res.success) setMessages(res.data || []);
-    } catch (e) { /* chat load failed */ }
-  }, []);
 
   useEffect(() => {
     scrollToBottom();
@@ -59,7 +52,7 @@ export default function SupportClientWrapper({ initialInquiries, initialDisputes
       if (res.success) {
         setMessages(prev => [...prev, res.data]);
       }
-    } catch (e) { /* send failed */ }
+    } catch { /* send failed */ }
     finally { setIsSending(false); }
   };
 
@@ -74,7 +67,7 @@ export default function SupportClientWrapper({ initialInquiries, initialDisputes
         if (selectedItem?._id === id) setSelectedItem({ ...selectedItem, status });
         router.refresh();
       }
-    } catch (e) { /* update failed */ }
+    } catch { /* update failed */ }
   };
 
   const handleDeleteInquiry = async (id) => {
@@ -86,7 +79,7 @@ export default function SupportClientWrapper({ initialInquiries, initialDisputes
         if (selectedItem?._id === id) setSelectedItem(null);
         router.refresh();
       }
-    } catch (e) { /* delete failed */ }
+    } catch { /* delete failed */ }
   };
 
   const handleResolveDispute = async (id, status, notes = "") => {
@@ -100,7 +93,7 @@ export default function SupportClientWrapper({ initialInquiries, initialDisputes
         if (selectedItem?._id === id) setSelectedItem({ ...selectedItem, status, adminNotes: notes });
         router.refresh();
       }
-    } catch (e) { /* resolve failed */ }
+    } catch { /* resolve failed */ }
   };
 
   const currentList = activeTab === 'inquiries' ? data.inquiries : data.disputes;

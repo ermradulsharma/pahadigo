@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { createFluentQuery } from '../../utils/mockHelpers.js';
 import BookingService from '@/core/Services/General/BookingService.js';
 import Booking from '@/core/Models/Booking.js';
 import NotificationService from '@/core/Services/General/NotificationService.js';
@@ -17,11 +18,7 @@ describe('General BookingService', () => {
 
     test('getBookingById should return populated booking', async () => {
         const mockBooking = { _id: 'b1' };
-        const queryMock = {
-            populate: jest.fn().mockReturnThis(),
-            lean: jest.fn().mockResolvedValue(mockBooking)
-        };
-        Booking.findById.mockReturnValue(queryMock);
+        Booking.findById.mockReturnValue(createFluentQuery(mockBooking));
 
         const result = await BookingService.getBookingById('b1');
         expect(result).toEqual(mockBooking);
@@ -34,9 +31,7 @@ describe('General BookingService', () => {
             timeline: [],
             save: jest.fn().mockResolvedValue(true)
         };
-        Booking.findOne.mockReturnValue({
-            session: jest.fn().mockResolvedValue(mockBooking)
-        });
+        Booking.findOne.mockReturnValue(createFluentQuery(mockBooking));
 
         const result = await BookingService.updatePaymentStatus('order123', 'pay123', 'sig123');
 
@@ -47,9 +42,7 @@ describe('General BookingService', () => {
     });
 
     test('updatePaymentStatus should throw error if booking not found', async () => {
-        Booking.findOne.mockReturnValue({
-            session: jest.fn().mockResolvedValue(null)
-        });
+        Booking.findOne.mockReturnValue(createFluentQuery(null));
         await expect(BookingService.updatePaymentStatus('order123', 'pay123', 'sig123')).rejects.toThrow();
     });
 
@@ -61,9 +54,7 @@ describe('General BookingService', () => {
             timeline: [],
             save: jest.fn().mockResolvedValue(true)
         };
-        Booking.findOne.mockReturnValue({
-            session: jest.fn().mockResolvedValue(mockBooking)
-        });
+        Booking.findOne.mockReturnValue(createFluentQuery(mockBooking));
 
         await expect(
             BookingService.updatePaymentStatus('order123', 'pay123', 'WEBHOOK_VERIFIED', { amount: 100, currency: 'INR' })

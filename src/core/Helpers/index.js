@@ -18,7 +18,6 @@ export { default as generateOpenApiSpec } from './openApi.js';
 // 2. Authentication, Tokens & Security
 // ============================================================================
 export * from './auth.js';
-export * from './authUtils.js';
 export * from './jwt.js';
 export * from './security.js';
 

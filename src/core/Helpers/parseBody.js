@@ -15,7 +15,7 @@ async function parseBody(req) {
     if (contentType.includes('application/json')) {
         try {
             return await req.json();
-        } catch (e) {
+        } catch {
             return {};
         }
     }
@@ -29,7 +29,7 @@ async function parseBody(req) {
                 body[key] = value;
             }
             return body;
-        } catch (e) {
+        } catch {
             return {};
         }
     }

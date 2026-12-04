@@ -1,10 +1,10 @@
 import Controller from '@/core/Controllers/Controller.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/core/Constants/index.js';
-import { Package, SearchLog, Wishlist } from '@/core/Models/index.js';
-import { getCategoriesBy, getSearchLogsBy } from '@/core/Helpers/queryHelpers.js';
+import {  SearchLog, Wishlist } from '@/core/Models/index.js';
+import {  getSearchLogsBy } from '@/core/Helpers/queryHelpers.js';
 import { parseQuery } from '@/core/Helpers/search.js';
 import getWishlistPackages, { addToWishlistItem } from '@/core/Helpers/Package/wishlistPackage.js';
-import { schemaKey } from '@/core/Helpers/Package/shared.js';
+
 
 /**
  * TravellerController (Traveller Role) - Handles Wishlist, Search History, and preferences.

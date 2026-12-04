@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import { DEFAULTS } from '@/core/Constants/index.js';
 import { ACCOMMODATION } from '@/core/Constants/Package/accommodation.js';
 import { PACKAGE } from '@/core/Constants/Package/package.js';
