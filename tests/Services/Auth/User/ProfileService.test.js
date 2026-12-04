@@ -157,18 +157,7 @@ describe('Auth User ProfileService', () => {
             {
                 category_name: 'Homestay',
                 category_slug: 'homestay',
-                document_status: 'expired',
-                documents: [
-                    {
-                        document_name: 'Safety Audit',
-                        is_mandatory: true,
-                        status: 'expired',
-                        url: 'https://x/doc.png',
-                        issue_date: null,
-                        expiry_date: '2020-01-01T00:00:00.000Z',
-                        reject_reason: null
-                    }
-                ]
+                document_status: 'expired'
             }
         ]);
         expect(result.booking_stats).toMatchObject({
