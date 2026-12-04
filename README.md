@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/img/pahadigo_banner.png" alt="PahadiGo Banner" width="100%"/>
+  <img src="public/img/pahadigo_banner_04_12_2026.png" alt="PahadiGo Banner" width="100%"/>
 </p>
 
 <p align="center">
