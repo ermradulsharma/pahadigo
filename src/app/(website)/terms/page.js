@@ -23,19 +23,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Terms & Conditions - Indian Govt Compliant | Tripdhara',
-    description: 'Tripdhara Terms & Conditions in strict compliance with the Motor Vehicles Act 1988, Consumer Protection Act 2019, IT Act 2000, and Uttarakhand Tourism Regulations.',
+    title: 'Terms & Conditions - Indian Govt Compliant | PahadiGo',
+    description: 'PahadiGo Terms & Conditions in strict compliance with the Motor Vehicles Act 1988, Consumer Protection Act 2019, IT Act 2000, and Uttarakhand Tourism Regulations.',
     keywords: [
-        'Tripdhara Terms and Conditions',
+        'PahadiGo Terms and Conditions',
         'Motor Vehicles Act Bike Rental Rules',
         'Inner Line Permit Guidelines Uttarakhand',
         'Himalayan Travel Safety Agreements'
     ],
     openGraph: {
-        title: 'Terms & Conditions | Tripdhara',
+        title: 'Terms & Conditions | PahadiGo',
         description: 'Statutory travel agreements, vehicle rental obligations, and mountain safety regulations.',
-        url: 'https://tripdhara.in/terms',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/terms',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -82,8 +82,8 @@ export default async function TermsAndConditionsPage() {
                         description: 'Official statutory terms and booking conditions under Indian Law and Tourism Regulations.',
                         publisher: {
                             '@type': 'Organization',
-                            name: 'Tripdhara Travel & Rentals India',
-                            url: 'https://tripdhara.in'
+                            name: 'PahadiGo Travel & Rentals India',
+                            url: 'https://pahadigo.co.in'
                         }
                     })
                 }}
@@ -193,7 +193,7 @@ export default async function TermsAndConditionsPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Welcome to <strong>Tripdhara</strong>. These Terms and Conditions govern all travel services, vehicle rentals, homestay reservations, and adventure packages arranged by Tripdhara across Uttarakhand, Himachal Pradesh, and adjacent Himalayan regions.
+                                            Welcome to <strong>PahadiGo</strong>. These Terms and Conditions govern all travel services, vehicle rentals, homestay reservations, and adventure packages arranged by PahadiGo across Uttarakhand, Himachal Pradesh, and adjacent Himalayan regions.
                                         </p>
                                         <p className="text-gray-600 leading-relaxed">
                                             This document constitutes an electronic record under the <strong>Information Technology Act, 2000</strong> and rules made thereunder, including the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong>. By accessing our platform, sending an inquiry, or executing a booking via WhatsApp or web forms, you unconditionally accept and agree to be bound by these statutory terms.
@@ -340,7 +340,7 @@ export default async function TermsAndConditionsPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            All homestays, wooden luxury cottages, and valley resorts partner directly with Tripdhara under Uttarakhand &amp; Himachal Pradesh Tourism Development Board standards:
+                                            All homestays, wooden luxury cottages, and valley resorts partner directly with PahadiGo under Uttarakhand &amp; Himachal Pradesh Tourism Development Board standards:
                                         </p>
                                         <ul className="space-y-3 text-sm text-gray-700">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
@@ -415,7 +415,7 @@ export default async function TermsAndConditionsPage() {
                                             </li>
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
-                                                <span><strong>No Hidden Convenience Fees:</strong> In compliance with the Consumer Protection E-Commerce Rules 2020, all prices quoted on Tripdhara include clear breakdowns of taxes, driver allowances, and fuel charges.</span>
+                                                <span><strong>No Hidden Convenience Fees:</strong> In compliance with the Consumer Protection E-Commerce Rules 2020, all prices quoted on PahadiGo include clear breakdowns of taxes, driver allowances, and fuel charges.</span>
                                             </li>
                                         </ul>
                                     </section>
@@ -433,7 +433,7 @@ export default async function TermsAndConditionsPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara is not liable for itinerary disruptions, delays, or cancellations caused by <strong>Force Majeure</strong> events beyond reasonable control, including but not limited to: cloudbursts, severe landslides, unexpected snowfall, flash floods, road blockages by Border Roads Organisation (BRO) / PWD, strikes, or sudden Government/Army travel curfews under Section 56 of the Indian Contract Act, 1872.
+                                            PahadiGo is not liable for itinerary disruptions, delays, or cancellations caused by <strong>Force Majeure</strong> events beyond reasonable control, including but not limited to: cloudbursts, severe landslides, unexpected snowfall, flash floods, road blockages by Border Roads Organisation (BRO) / PWD, strikes, or sudden Government/Army travel curfews under Section 56 of the Indian Contract Act, 1872.
                                         </p>
                                         <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 text-emerald-950">
                                             <div className="flex items-start space-x-3">
@@ -443,7 +443,7 @@ export default async function TermsAndConditionsPage() {
                                                         Rerouting Commitment
                                                     </h3>
                                                     <p className="text-xs sm:text-sm text-emerald-900/90 leading-relaxed">
-                                                        In Force Majeure cases, Tripdhara will make every effort to arrange alternative safe transit or provide trip credit vouchers usable within <strong>12 months</strong>.
+                                                        In Force Majeure cases, PahadiGo will make every effort to arrange alternative safe transit or provide trip credit vouchers usable within <strong>12 months</strong>.
                                                     </p>
                                                 </div>
                                             </div>
@@ -468,7 +468,7 @@ export default async function TermsAndConditionsPage() {
                                         <ul className="space-y-3 text-sm text-gray-700">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
-                                                <span><strong>Arbitration:</strong> Any legal dispute or claim arising out of or in connection with these terms shall be settled through binding arbitration under the <strong>Arbitration and Conciliation Act, 1996</strong> by a sole arbitrator appointed mutually by Tripdhara and the user. The seat of arbitration shall be Dehradun, Uttarakhand.</span>
+                                                <span><strong>Arbitration:</strong> Any legal dispute or claim arising out of or in connection with these terms shall be settled through binding arbitration under the <strong>Arbitration and Conciliation Act, 1996</strong> by a sole arbitrator appointed mutually by PahadiGo and the user. The seat of arbitration shall be Dehradun, Uttarakhand.</span>
                                             </li>
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
@@ -502,11 +502,11 @@ export default async function TermsAndConditionsPage() {
                                                     <div className="space-y-2 text-sm text-gray-300">
                                                         <div className="flex items-center space-x-2">
                                                             <MapPin className="w-4 h-4 text-primary-400 shrink-0" />
-                                                            <span>Tripdhara Travel &amp; Rentals India, Dehradun - 248001</span>
+                                                            <span>PahadiGo Travel &amp; Rentals India, Dehradun - 248001</span>
                                                         </div>
                                                         <div className="flex items-center space-x-2">
                                                             <Mail className="w-4 h-4 text-primary-400 shrink-0" />
-                                                            <span>legal@tripdhara.com</span>
+                                                            <span>legal@pahadigo.co.in</span>
                                                         </div>
                                                     </div>
                                                 </div>

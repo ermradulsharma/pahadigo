@@ -34,7 +34,7 @@ export const uploadToCloudinary = async (file, folder = 'general') => {
 
         const base64Image = `data:${mimeType};base64,${buffer.toString('base64')}`;
         
-        const brandFolder = process.env.CLOUDINARY_FOLDER || 'tripdhara';
+        const brandFolder = process.env.CLOUDINARY_FOLDER || 'pahadigo';
         const uploadPreset = process.env.CLOUDINARY_UPLOAD_PRESET;
 
         const cleanFolder = String(folder || 'general')

@@ -28,7 +28,7 @@ export class AuthNotificationService {
     async sendWelcomeEmail(email, details) {
         try {
             const config = await getAppConfig();
-            const exploreUrl = config?.app?.url ? `${config.app.url}/explore` : 'https://tripdhara.com/explore';
+            const exploreUrl = config?.app?.url ? `${config.app.url}/explore` : 'https://pahadigo.co.in/explore';
             const account = {
                 NAME: details?.name || 'User',
                 EMAIL: details?.email || '',
@@ -55,7 +55,7 @@ export class AuthNotificationService {
     async sendAlertEmail(email, details, metadata = {}) {
         try {
             const config = await getAppConfig();
-            const baseUrl = config?.app?.url || 'https://tripdhara.com';
+            const baseUrl = config?.app?.url || 'https://pahadigo.com' ? 'https://pahadigo.co.in' : 'https://pahadigo.co.in';
             const securityUrl = `${baseUrl}/security`;
             const revokeUrl = metadata.sessionId ? `${baseUrl}/auth/revoke-session?id=${metadata.sessionId}` : `${baseUrl}/security`;
 

@@ -127,7 +127,7 @@ const FAQ_DATA = [
         answer: (
             <>
                 <p className="mb-2">
-                    100% Yes. Every Tripdhara chauffeur is a local mountain veteran with a minimum of <strong>5+ years of verified driving experience</strong> across steep Himalayan gradients, heavy monsoon fog, black ice, and snow routes (including Badrinath, Kedarnath, Atal Tunnel, and Spiti).
+                    100% Yes. Every PahadiGo chauffeur is a local mountain veteran with a minimum of <strong>5+ years of verified driving experience</strong> across steep Himalayan gradients, heavy monsoon fog, black ice, and snow routes (including Badrinath, Kedarnath, Atal Tunnel, and Spiti).
                 </p>
                 <p>
                     All drivers undergo mandatory police background verification, regular breathalyzer monitoring, and quarterly hill safety orientation.
@@ -143,7 +143,7 @@ const FAQ_DATA = [
         answer: (
             <>
                 <p className="mb-2">
-                    Yes. All chauffeur-driven package quotes on Tripdhara are <strong>all-inclusive</strong>. They cover vehicle fuel, commercial driver allowances, FASTag highway tolls, and commercial interstate entry taxes (All India Tourist Permits - AITP).
+                    Yes. All chauffeur-driven package quotes on PahadiGo are <strong>all-inclusive</strong>. They cover vehicle fuel, commercial driver allowances, FASTag highway tolls, and commercial interstate entry taxes (All India Tourist Permits - AITP).
                 </p>
                 <p>
                     You will never encounter surprise charges or driver food levies during the ride. Dedicated parking fees at specific temples or monuments are paid per actual municipal receipts.
@@ -162,7 +162,7 @@ const FAQ_DATA = [
                     To eliminate driver fatigue on dangerous high-altitude hairpin bends, maximum daily driving duty is capped at <strong>10 hours or 250 km</strong>.
                 </p>
                 <p>
-                    Driving past <strong>9:00 PM</strong> on unlit mountain ghats is strictly restricted by Uttarakhand Police and Tripdhara safety protocols, unless pre-arranged for verified flight or train terminal emergencies.
+                    Driving past <strong>9:00 PM</strong> on unlit mountain ghats is strictly restricted by Uttarakhand Police and PahadiGo safety protocols, unless pre-arranged for verified flight or train terminal emergencies.
                 </p>
             </>
         )
@@ -175,11 +175,11 @@ const FAQ_DATA = [
         id: 'stays-verification',
         category: 'stays',
         tag: '100% Inspected',
-        question: 'How are homestays and mountain resorts verified on Tripdhara?',
+        question: 'How are homestays and mountain resorts verified on PahadiGo?',
         answer: (
             <>
                 <p className="mb-2">
-                    Every single homestay and resort on Tripdhara is physical-ground inspected by our regional operations team. We rigorously audit:
+                    Every single homestay and resort on PahadiGo is physical-ground inspected by our regional operations team. We rigorously audit:
                 </p>
                 <ul className="list-disc pl-5 space-y-1 mb-2 text-gray-600">
                     <li>24/7 running hot water &amp; winter heating setup.</li>
@@ -201,7 +201,7 @@ const FAQ_DATA = [
                     Under the <strong>Registration of Foreigners Act 1939</strong> and Bureau of Immigration rules, every hotel, resort, and homestay in India must submit Form-C online to the FRRO within 24 hours of a foreign national’s check-in.
                 </p>
                 <p>
-                    All Tripdhara partner properties are equipped with official FRRO Portal access and assist guests with effortless photo and visa upload upon arrival.
+                    All PahadiGo partner properties are equipped with official FRRO Portal access and assist guests with effortless photo and visa upload upon arrival.
                 </p>
             </>
         )
@@ -214,7 +214,7 @@ const FAQ_DATA = [
         answer: (
             <>
                 <p className="mb-2">
-                    Yes! One of the core highlights of staying with Tripdhara homestay hosts is experiencing authentic regional organic delicacies.
+                    Yes! One of the core highlights of staying with PahadiGo homestay hosts is experiencing authentic regional organic delicacies.
                 </p>
                 <p>
                     You will enjoy home-cooked Mandua (finger millet) roti, Kafuli (spinach and fenugreek gravy), Jhangora kheer, local Bhatt ki Churkani dal, and fresh Himalayan herbal teas sourced directly from adjacent terraced farms.
@@ -274,7 +274,7 @@ const FAQ_DATA = [
                     Standard destinations like Chopta, Tungnath, Auli, and Spiti Valley (via Shimla/Kaza) do <strong>not</strong> require Inner Line Permits for Indian citizens.
                 </p>
                 <p>
-                    However, restricted border sectors near the Indo-Tibet frontier (e.g. <strong>Niti Valley, Nelang Valley, Mana Pass interior, or foreign nationals traveling between Kaza and Rekong Peo</strong>) require Sub-Divisional Magistrate (SDM) / DC Inner Line Permits. Tripdhara facilitates end-to-end permit paperwork when Aadhaar / Passport copies are uploaded 72 hours prior to arrival.
+                    However, restricted border sectors near the Indo-Tibet frontier (e.g. <strong>Niti Valley, Nelang Valley, Mana Pass interior, or foreign nationals traveling between Kaza and Rekong Peo</strong>) require Sub-Divisional Magistrate (SDM) / DC Inner Line Permits. PahadiGo facilitates end-to-end permit paperwork when Aadhaar / Passport copies are uploaded 72 hours prior to arrival.
                 </p>
             </>
         )
@@ -303,7 +303,7 @@ const FAQ_DATA = [
         id: 'payments-methods',
         category: 'payments',
         tag: '256-bit SSL',
-        question: 'What payment methods are supported on Tripdhara?',
+        question: 'What payment methods are supported on PahadiGo?',
         answer: (
             <>
                 <p className="mb-2">
@@ -613,7 +613,7 @@ export default function FAQPage() {
                                 </a>
 
                                 <a
-                                    href="https://wa.me/917017288052?text=Hello%20Tripdhara%2C%20I%20have%20an%20enquiry%20regarding%20my%20Himalayan%20booking"
+                                    href="https://wa.me/917017288052?text=Hello%20PahadiGo%2C%20I%20have%20an%20enquiry%20regarding%20my%20Himalayan%20booking"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-300 border border-white/10 text-sm font-semibold transition-all"

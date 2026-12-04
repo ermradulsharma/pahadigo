@@ -5,7 +5,7 @@ import PageHero from '@/app/components/PageHero.js';
 import { createMetadata } from '@/core/Helpers/metadata.js';
 
 export const metadata = createMetadata({
-    title: 'Sacred Char Dham Yatras & Himalayan Treks | Tripdhara',
+    title: 'Sacred Char Dham Yatras & Himalayan Treks | PahadiGo',
     description: 'Book organized Char Dham Yatras (Kedarnath, Badrinath, Gangotri, Yamunotri) and guided pilgrimage treks to Vasuki Tal & Triyuginarayan with native Pahadi guides.',
     path: '/yatra',
     image: '/img/images/og-banner.png',
@@ -22,7 +22,7 @@ export const metadata = createMetadata({
 });
 
 export default function YatraPage() {
-    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
     const schemaJsonLd = {
         '@context': 'https://schema.org',
@@ -49,7 +49,7 @@ export default function YatraPage() {
                 'name': 'Chardham Yatra & Himalayan Custom Tour Packages',
                 'provider': {
                     '@type': 'TravelAgency',
-                    'name': 'Tripdhara',
+                    'name': 'PahadiGo',
                     'url': siteUrl,
                     'telephone': '+91-7017288052'
                 },

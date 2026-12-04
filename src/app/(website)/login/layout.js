@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Login',
-    description: 'Sign in to your Tripdhara account.',
+    description: 'Sign in to your PahadiGo account.',
     robots: { index: false, follow: false },
     alternates: { canonical: '/login' },
 };

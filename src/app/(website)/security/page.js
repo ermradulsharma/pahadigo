@@ -27,21 +27,21 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Platform Security & Data Trust Center - End-to-End Encryption | Tripdhara',
-    description: 'Official Security Policy of Tripdhara: TLS 1.3 encryption, private Cloudflare R2 presigned document protection, PCI-DSS Level 1 payment compliance, and CERT-In aligned vulnerability disclosure.',
+    title: 'Platform Security & Data Trust Center - End-to-End Encryption | PahadiGo',
+    description: 'Official Security Policy of PahadiGo: TLS 1.3 encryption, private Cloudflare R2 presigned document protection, PCI-DSS Level 1 payment compliance, and CERT-In aligned vulnerability disclosure.',
     keywords: [
-        'Tripdhara Security Policy',
+        'PahadiGo Security Policy',
         'Data Security Himalayas Tourism',
         'Inner Line Permit Document Protection',
         'Cloudflare R2 Ephemeral Storage Security',
         'PCI DSS Payment Security Uttarakhand',
-        'Tripdhara Vulnerability Disclosure'
+        'PahadiGo Vulnerability Disclosure'
     ],
     openGraph: {
-        title: 'Platform Security & Trust Center | Tripdhara',
+        title: 'Platform Security & Trust Center | PahadiGo',
         description: 'Bank-grade 256-bit encryption, ephemeral presigned KYC storage, tokenized payments, and zero-trust infrastructure.',
-        url: 'https://tripdhara.in/security',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/security',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -90,12 +90,12 @@ export default async function SecurityPage() {
                     __html: JSON.stringify({
                         '@context': 'https://schema.org',
                         '@type': 'WebPage',
-                        name: 'Tripdhara Security & Trust Center',
+                        name: 'PahadiGo Security & Trust Center',
                         description: 'Official platform security policies, encryption protocols, document handling, and vulnerability disclosure standards.',
                         publisher: {
                             '@type': 'Organization',
-                            name: 'Tripdhara Travel & Rentals India',
-                            url: 'https://tripdhara.in'
+                            name: 'PahadiGo Travel & Rentals India',
+                            url: 'https://pahadigo.co.in'
                         }
                     })
                 }}
@@ -191,11 +191,11 @@ export default async function SecurityPage() {
                                     </div>
                                     <p className="text-xs text-gray-600 mb-3">Report vulnerabilities or suspicious activity directly to our Security Operations Center.</p>
                                     <a
-                                        href="mailto:security@tripdhara.com"
+                                        href="mailto:security@pahadigo.co.in"
                                         className="inline-flex items-center justify-center w-full py-2 px-3 text-xs font-bold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-sm transition-colors mb-2"
                                     >
                                         <Mail className="w-3.5 h-3.5 mr-1.5" />
-                                        security@tripdhara.com
+                                        security@pahadigo.co.in
                                     </a>
                                     <a
                                         href="tel:+917017288052"
@@ -232,7 +232,7 @@ export default async function SecurityPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            At <strong>Tripdhara</strong>, protecting our travelers, homestay hosts, adventure operators, and fleet partners is fundamental to our mission. All network communications across the Tripdhara ecosystem—including web portals, customer apps, vendor dashboards, and server-to-server microservices—are shielded by state-of-the-art cryptographic standards.
+                                            At <strong>PahadiGo</strong>, protecting our travelers, homestay hosts, adventure operators, and fleet partners is fundamental to our mission. All network communications across the PahadiGo ecosystem—including web portals, customer apps, vendor dashboards, and server-to-server microservices—are shielded by state-of-the-art cryptographic standards.
                                         </p>
                                         <div className="space-y-3 text-sm text-gray-700 mb-6">
                                             <div className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
@@ -272,7 +272,7 @@ export default async function SecurityPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara utilizes a zero-trust multi-cloud infrastructure designed to deliver maximum resilience across mountainous network conditions while preventing unauthorized access to sensitive tourist compliance data.
+                                            PahadiGo utilizes a zero-trust multi-cloud infrastructure designed to deliver maximum resilience across mountainous network conditions while preventing unauthorized access to sensitive tourist compliance data.
                                         </p>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                                             <div className="bg-primary-50/50 p-5 rounded-2xl border border-primary-100">
@@ -312,14 +312,14 @@ export default async function SecurityPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara enforces strict <strong>zero card data retention</strong> policies in compliance with Reserve Bank of India (RBI) tokenization directives and the Payment Card Industry Data Security Standard (PCI-DSS).
+                                            PahadiGo enforces strict <strong>zero card data retention</strong> policies in compliance with Reserve Bank of India (RBI) tokenization directives and the Payment Card Industry Data Security Standard (PCI-DSS).
                                         </p>
                                         <ul className="space-y-3 text-sm text-gray-700 mb-6">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
                                                 <div>
                                                     <strong className="text-gray-900 block">PCI-DSS Level 1 Certified Gateways:</strong>
-                                                    All digital transactions (UPI, Credit/Debit Cards, NetBanking, and Wallets) are processed exclusively through certified gateway partners (Razorpay / Cashfree). Raw card credentials never traverse or touch Tripdhara web servers.
+                                                    All digital transactions (UPI, Credit/Debit Cards, NetBanking, and Wallets) are processed exclusively through certified gateway partners (Razorpay / Cashfree). Raw card credentials never traverse or touch PahadiGo web servers.
                                                 </div>
                                             </li>
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
@@ -333,7 +333,7 @@ export default async function SecurityPage() {
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
                                                 <div>
                                                     <strong className="text-gray-900 block">No Storage of Sensitive Authentication Data (SAD):</strong>
-                                                    Tripdhara strictly does not capture, store, or log card verification values (CVV), PINs, or banking passwords under any circumstance.
+                                                    PahadiGo strictly does not capture, store, or log card verification values (CVV), PINs, or banking passwords under any circumstance.
                                                 </div>
                                             </li>
                                         </ul>
@@ -392,7 +392,7 @@ export default async function SecurityPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara enforces strict Role-Based Access Control (RBAC) to ensure that users, vendors, and staff have access only to the minimal resources necessary to perform their legitimate roles (Principle of Least Privilege).
+                                            PahadiGo enforces strict Role-Based Access Control (RBAC) to ensure that users, vendors, and staff have access only to the minimal resources necessary to perform their legitimate roles (Principle of Least Privilege).
                                         </p>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                                             <div className="border border-gray-200 rounded-2xl p-5 bg-white">
@@ -441,7 +441,7 @@ export default async function SecurityPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara follows a comprehensive Secure Software Development Lifecycle (SSDLC). We incorporate defensive programming patterns across backend APIs and frontend UI components.
+                                            PahadiGo follows a comprehensive Secure Software Development Lifecycle (SSDLC). We incorporate defensive programming patterns across backend APIs and frontend UI components.
                                         </p>
                                         <div className="space-y-4 mb-6">
                                             <div className="bg-gray-50 p-5 rounded-2xl border border-gray-200">
@@ -487,11 +487,11 @@ export default async function SecurityPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara values the vital contributions of independent security researchers and ethical hackers worldwide. If you believe you have discovered a security flaw, vulnerability, or exposure in our systems, we encourage you to report it responsibly.
+                                            PahadiGo values the vital contributions of independent security researchers and ethical hackers worldwide. If you believe you have discovered a security flaw, vulnerability, or exposure in our systems, we encourage you to report it responsibly.
                                         </p>
                                         <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5 mb-6 text-sm text-emerald-950">
                                             <strong className="block text-emerald-900 font-bold mb-1">Safe Harbor Commitment:</strong>
-                                            Tripdhara pledges that it will not initiate legal action against or involve law enforcement against researchers who discover and report vulnerabilities in compliance with our Responsible Disclosure Guidelines, conducted in good faith.
+                                            PahadiGo pledges that it will not initiate legal action against or involve law enforcement against researchers who discover and report vulnerabilities in compliance with our Responsible Disclosure Guidelines, conducted in good faith.
                                         </div>
                                         <div className="space-y-4 mb-6">
                                             <h3 className="font-bold text-gray-900 text-base">Guidelines for Responsible Research:</h3>
@@ -523,10 +523,10 @@ export default async function SecurityPage() {
                                                 Send your detailed vulnerability report, including reproducible steps, HTTP requests, impacted endpoints, and proof-of-concept (PoC) scripts or screenshots, directly to:
                                             </p>
                                             <a
-                                                href="mailto:security@tripdhara.com"
+                                                href="mailto:security@pahadigo.co.in"
                                                 className="inline-flex items-center space-x-2 bg-primary-600 hover:bg-primary-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm"
                                             >
-                                                <span>security@tripdhara.com</span>
+                                                <span>security@pahadigo.co.in</span>
                                                 <ArrowRight className="w-4 h-4" />
                                             </a>
                                             <div className="text-xs text-gray-400 mt-3">
@@ -582,22 +582,22 @@ export default async function SecurityPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-6">
-                                            For security inquiries, audit verifications, data access revocation under the DPDP Act 2023, or urgent incident escalations, contact the Tripdhara Security and Compliance Directorate:
+                                            For security inquiries, audit verifications, data access revocation under the DPDP Act 2023, or urgent incident escalations, contact the PahadiGo Security and Compliance Directorate:
                                         </p>
                                         <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200 space-y-4">
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                                                 <div>
                                                     <span className="text-xs text-gray-500 font-bold uppercase tracking-wider block">Security Operations Center</span>
-                                                    <a href="mailto:security@tripdhara.com" className="font-semibold text-primary-600 hover:text-primary-700 flex items-center mt-1">
+                                                    <a href="mailto:security@pahadigo.co.in" className="font-semibold text-primary-600 hover:text-primary-700 flex items-center mt-1">
                                                         <Mail className="w-4 h-4 mr-1.5" />
-                                                        security@tripdhara.com
+                                                        security@pahadigo.co.in
                                                     </a>
                                                 </div>
                                                 <div>
                                                     <span className="text-xs text-gray-500 font-bold uppercase tracking-wider block">Data Protection Officer (DPO)</span>
-                                                    <a href="mailto:dpo@tripdhara.com" className="font-semibold text-primary-600 hover:text-primary-700 flex items-center mt-1">
+                                                    <a href="mailto:dpo@pahadigo.co.in" className="font-semibold text-primary-600 hover:text-primary-700 flex items-center mt-1">
                                                         <Mail className="w-4 h-4 mr-1.5" />
-                                                        dpo@tripdhara.com
+                                                        dpo@pahadigo.co.in
                                                     </a>
                                                 </div>
                                                 <div>
@@ -611,7 +611,7 @@ export default async function SecurityPage() {
                                                     <span className="text-xs text-gray-500 font-bold uppercase tracking-wider block">Registered Security Operations Office</span>
                                                     <p className="text-gray-700 font-medium flex items-start mt-1">
                                                         <MapPin className="w-4 h-4 mr-1.5 shrink-0 text-primary-600 mt-0.5" />
-                                                        Tripdhara Technologies, Dehradun Road, Rishikesh, Uttarakhand - 249201, India
+                                                        PahadiGo Technologies, Dehradun Road, Rishikesh, Uttarakhand - 249201, India
                                                     </p>
                                                 </div>
                                             </div>

@@ -343,13 +343,13 @@ export default function Sidebar() {
                         </button>
                     ) : (
                         <>
-                            <Link href="/admin" aria-label="Tripdhara Admin home" onMouseEnter={(e) => collapsed && showCompactHint(e.currentTarget, 'Tripdhara Admin', 'Home')} onMouseLeave={() => collapsed && scheduleHideCompactHint()} onFocus={(e) => collapsed && showCompactHint(e.currentTarget, 'Tripdhara Admin', 'Home')} onBlur={() => collapsed && scheduleHideCompactHint()} className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-teal-400 focus-visible:outline-offset-2">
+                            <Link href="/admin" aria-label="PahadiGo Admin home" onMouseEnter={(e) => collapsed && showCompactHint(e.currentTarget, 'PahadiGo Admin', 'Home')} onMouseLeave={() => collapsed && scheduleHideCompactHint()} onFocus={(e) => collapsed && showCompactHint(e.currentTarget, 'PahadiGo Admin', 'Home')} onBlur={() => collapsed && scheduleHideCompactHint()} className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-teal-400 focus-visible:outline-offset-2">
                                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#12161a] border border-white/[0.08] text-teal-400">
                                     <Compass className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                                 </span>
                                 {!collapsed && (
                                     <span className="flex flex-col">
-                                        <span className="text-[15px] font-semibold leading-tight text-zinc-100">TRIPDHARA</span>
+                                        <span className="text-[15px] font-semibold leading-tight text-zinc-100">PAHADIGO</span>
                                         {/* <span className="text-xs text-zinc-500 leading-tight">Admin console</span> */}
                                     </span>
                                 )}
@@ -461,7 +461,7 @@ export default function Sidebar() {
                             </span>
                             <span className="flex flex-col">
                                 <span className="text-[15px] font-semibold leading-tight text-zinc-100">
-                                    Tripdhara
+                                    PahadiGo
                                 </span>
                                 <span className="text-xs text-zinc-500 leading-tight">
                                     Admin console

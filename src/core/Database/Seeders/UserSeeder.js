@@ -54,7 +54,7 @@ export const seedUsers = async () => {
             {
                 // Vendor User
                 name: 'Jennifer Boyer',
-                email: 'vendor@tripdhara.in',
+                email: 'vendor@pahadigo.co.in',
                 phone: '9876543210',
                 role: USER_ROLES.VENDOR,
                 authProvider: AUTH_PROVIDERS.LOCAL,

@@ -19,19 +19,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Vendor Partner Terms & Agreement - Marketplace SLAs | Tripdhara',
-    description: 'Official Vendor Partner Agreement and Marketplace Terms for Himalayan homestay hosts, fleet operators, and certified adventure outfitters on Tripdhara.',
+    title: 'Vendor Partner Terms & Agreement - Marketplace SLAs | PahadiGo',
+    description: 'Official Vendor Partner Agreement and Marketplace Terms for Himalayan homestay hosts, fleet operators, and certified adventure outfitters on PahadiGo.',
     keywords: [
-        'Tripdhara Vendor Terms',
+        'PahadiGo Vendor Terms',
         'Himalayan Travel Marketplace Partner Agreement',
         'Homestay Host Terms Uttarakhand',
         'TDS Section 194-O Travel Operator Policy'
     ],
     openGraph: {
-        title: 'Vendor Partner Terms & Agreement | Tripdhara',
+        title: 'Vendor Partner Terms & Agreement | PahadiGo',
         description: 'Commercial terms, commission structure, T+2 payout SLAs, quality standards, and tax compliance for verified vendors.',
-        url: 'https://tripdhara.in/vendor-terms',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/vendor-terms',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -156,7 +156,7 @@ export default async function VendorTermsPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                Tripdhara is committed to high traveler trust and safety. Every vendor partner (homestay host, transport fleet operator, adventure organizer) must complete strict verification:
+                                PahadiGo is committed to high traveler trust and safety. Every vendor partner (homestay host, transport fleet operator, adventure organizer) must complete strict verification:
                             </p>
                             <ul className="list-disc pl-5 space-y-2 text-sm text-gray-600 mb-4">
                                 <li><strong>Homestays:</strong> Valid registration certificate with Uttarakhand Tourism Development Board (UTDB) or Himachal Pradesh Tourism Development Corporation (HPTDC), electricity bills, and owner PAN/Aadhaar.</li>
@@ -176,7 +176,7 @@ export default async function VendorTermsPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                Listing on Tripdhara is free. Tripdhara retains a transparent platform service fee on completed bookings:
+                                Listing on PahadiGo is free. PahadiGo retains a transparent platform service fee on completed bookings:
                             </p>
                             <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 space-y-2 mb-4">
                                 <p><strong>Automated Payout Timeline:</strong> Vendor payouts are automatically disbursed within <strong>T+2 banking days</strong> following guest check-out or successful trip completion directly via NEFT/RTGS to the verified vendor bank account.</p>
@@ -235,7 +235,7 @@ export default async function VendorTermsPage() {
                             <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 space-y-1.5">
                                 <p>• A cancellation penalty equivalent to <strong>20% of the booking value</strong> deducted from subsequent payouts.</p>
                                 <p>• Obligation to compensate any incremental cost required to arrange equivalent alternative lodging or transportation for the stranded guest.</p>
-                                <p>• Multiple infractions result in permanent blacklisting from Tripdhara.</p>
+                                <p>• Multiple infractions result in permanent blacklisting from PahadiGo.</p>
                             </div>
                         </section>
                     </div>

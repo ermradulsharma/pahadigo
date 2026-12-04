@@ -43,7 +43,7 @@ yarn-error.log*
 .vercel
 
 # audit
-tripdhara.in-audit/
+pahadigo.co.in-audit/
 
 # typescript
 *.tsbuildinfo

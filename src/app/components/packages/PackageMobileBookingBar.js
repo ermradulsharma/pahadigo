@@ -8,13 +8,13 @@ export default function PackageMobileBookingBar({ service, price }) {
     const category = service?.category_name || 'Experience';
 
     const handleWhatsAppClick = () => {
-        const message = `*Tripdhara Mobile Inquiry*\n` +
+        const message = `*PahadiGo Mobile Inquiry*\n` +
             `━━━━━━━━━━━━━━━━━━━━━━\n` +
             `*Package:* ${title}\n` +
             `*Category:* ${category}\n` +
             `*Rate:* ₹${formattedPrice} / person\n` +
             `━━━━━━━━━━━━━━━━━━━━━━\n` +
-            `_Hi Tripdhara Desk, I would like to check availability and book this package directly with the local host._`;
+            `_Hi PahadiGo Desk, I would like to check availability and book this package directly with the local host._`;
 
         const waUrl = `https://wa.me/917017288052?text=${encodeURIComponent(message)}`;
         window.open(waUrl, '_blank', 'noopener,noreferrer');

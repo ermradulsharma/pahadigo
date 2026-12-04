@@ -20,7 +20,7 @@ import {
     ArrowLeft
 } from 'lucide-react';
 
-// Verified Real Himalayan & Tripdhara Coordinates
+// Verified Real Himalayan & PahadiGo Coordinates
 const REAL_LOCATIONS = {
     KEDARNATH: {
         tag: 'Kedarnath',
@@ -32,7 +32,7 @@ const REAL_LOCATIONS = {
     },
     RISHIKESH: {
         tag: 'Rishikesh HQ',
-        name: 'Tripdhara HQ, Rishikesh',
+        name: 'PahadiGo HQ, Rishikesh',
         lat: '30.0869° N',
         lng: '78.2676° E',
         alt: '372m',
@@ -306,7 +306,7 @@ export default function NotFound() {
                                     <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
                                         <span className="flex items-center gap-1.5">
                                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                                            <span>Tripdhara Geo-Verified</span>
+                                            <span>PahadiGo Geo-Verified</span>
                                         </span>
                                         <span className="text-gray-300 font-mono">Error 404 • Lost Path</span>
                                     </div>
@@ -374,7 +374,7 @@ export default function NotFound() {
                                 <span>+91 70172 88052</span>
                             </a>
                             <a
-                                href="https://wa.me/917017288052?text=Hi%20Tripdhara%20Team%2C%20I%20got%20lost%20on%20the%20website%20and%20need%20travel%20assistance."
+                                href="https://wa.me/917017288052?text=Hi%20PahadiGo%20Team%2C%20I%20got%20lost%20on%20the%20website%20and%20need%20travel%20assistance."
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#25D366] hover:bg-[#20ba59] text-white transition-all shadow-md active:scale-95"
@@ -396,7 +396,7 @@ export default function NotFound() {
 
             {/* Minimal Clean Bottom Bar (No global footer) */}
             <footer className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
-                <p>&copy; {new Date().getFullYear()} Tripdhara. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} PahadiGo. All rights reserved.</p>
                 <div className="flex items-center gap-4">
                     <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
                     <span>&bull;</span>

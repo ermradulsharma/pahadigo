@@ -5,7 +5,7 @@ import PageHero from '@/app/components/PageHero.js';
 import { createMetadata } from '@/core/Helpers/metadata.js';
 
 export const metadata = createMetadata({
-    title: 'Himalayan Adventure Activities | Tripdhara',
+    title: 'Himalayan Adventure Activities | PahadiGo',
     description: 'Book verified adventure activities in Rishikesh & Uttarakhand including white water river rafting, 83m bungee jump, paragliding, and guided Himalayan trekking.',
     path: '/activities',
     image: '/img/images/og-banner.png',
@@ -21,7 +21,7 @@ export const metadata = createMetadata({
 });
 
 export default function ActivitiesPage() {
-    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
     const schemaJsonLd = {
         '@context': 'https://schema.org',
@@ -48,7 +48,7 @@ export default function ActivitiesPage() {
                 'name': 'Himalayan Outdoor & Adventure Sports',
                 'provider': {
                     '@type': 'TravelAgency',
-                    'name': 'Tripdhara',
+                    'name': 'PahadiGo',
                     'url': siteUrl,
                     'telephone': '+91-7017288052'
                 },
@@ -179,7 +179,7 @@ export default function ActivitiesPage() {
                     <div className="lg:col-span-5 relative">
                         <div className="relative h-[380px] sm:h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                             <Image
-                                src="/img/images/tripdhara_rafting.png"
+                                src="/img/images/pahadigo_rafting.png"
                                 alt="White Water River Rafting Rishikesh"
                                 fill
                                 priority
@@ -202,7 +202,7 @@ export default function ActivitiesPage() {
                     <div className="lg:col-span-5 order-2 lg:order-1 relative">
                         <div className="relative h-[380px] sm:h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                             <Image
-                                src="/img/images/tripdhara_trekking.png"
+                                src="/img/images/pahadigo_trekking.png"
                                 alt="Himalayan Guided Trekking Trails"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -311,7 +311,7 @@ export default function ActivitiesPage() {
                     <div className="lg:col-span-5 relative">
                         <div className="relative h-[380px] sm:h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                             <Image
-                                src="/img/images/tripdhara_bungee.png"
+                                src="/img/images/pahadigo_bungee.png"
                                 alt="India's Highest 83m Bungee Jump Mohan Chatti Rishikesh"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -332,7 +332,7 @@ export default function ActivitiesPage() {
                     <div className="lg:col-span-5 order-2 lg:order-1 relative">
                         <div className="relative h-[380px] sm:h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                             <Image
-                                src="/img/images/tripdhara_paragliding.png"
+                                src="/img/images/pahadigo_paragliding.png"
                                 alt="Tandem Paragliding Joyride Rishikesh Bhimtal"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 40vw"

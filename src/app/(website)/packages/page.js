@@ -71,11 +71,11 @@ export async function generateMetadata({ searchParams }) {
 
     let title = 'Explore Himalayan Tour Packages & Experiences';
     if (categoryName && q) {
-        title = `${categoryName} Experiences in "${q}" - Tripdhara`;
+        title = `${categoryName} Experiences in "${q}" - PahadiGo`;
     } else if (categoryName) {
-        title = `${categoryName} Packages & Experiences - Tripdhara`;
+        title = `${categoryName} Packages & Experiences - PahadiGo`;
     } else if (q) {
-        title = `Experiences matching "${q}" - Tripdhara`;
+        title = `Experiences matching "${q}" - PahadiGo`;
     }
 
     return createMetadata({
@@ -119,12 +119,12 @@ export default async function PackagesPage({ searchParams }) {
     const totalCount = pagination?.total ?? services.length;
     const currentCat = categories.find(c => c.slug?.toLowerCase() === category?.toLowerCase());
     const displayCategoryTitle = currentCat ? currentCat.name : category;
-    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: displayCategoryTitle ? `${displayCategoryTitle} Packages - Tripdhara` : 'Himalayan Tour Packages & Stays - Tripdhara',
+        name: displayCategoryTitle ? `${displayCategoryTitle} Packages - PahadiGo` : 'Himalayan Tour Packages & Stays - PahadiGo',
         itemListElement: (services || []).map((service, index) => ({
             '@type': 'ListItem',
             position: index + 1,
@@ -140,7 +140,7 @@ export default async function PackagesPage({ searchParams }) {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
-            {/* Tripdhara Brand Hero Section (Sleek, Compact) */}
+            {/* PahadiGo Brand Hero Section (Sleek, Compact) */}
             <div className="bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 pt-28 pb-10 relative overflow-hidden border-b border-gray-800">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.08),transparent_50%)]" />
 
@@ -149,7 +149,7 @@ export default async function PackagesPage({ searchParams }) {
                         <div>
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-black uppercase tracking-widest mb-3 backdrop-blur-md">
                                 <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                                <span>Tripdhara Himalayan Network • Rishikesh & Dehradun</span>
+                                <span>PahadiGo Himalayan Network • Rishikesh & Dehradun</span>
                             </div>
 
                             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight font-display">

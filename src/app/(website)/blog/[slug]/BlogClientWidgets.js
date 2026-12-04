@@ -72,8 +72,8 @@ export function ShareToolbar({ title, url }) {
         }
     };
 
-    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${title}\n\nRead more on Tripdhara:\n${fullUrl}`)}`;
-    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(fullUrl)}&via=Tripdhara`;
+    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${title}\n\nRead more on PahadiGo:\n${fullUrl}`)}`;
+    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(fullUrl)}&via=PahadiGo`;
     const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`;
 
     return (

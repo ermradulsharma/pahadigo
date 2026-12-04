@@ -17,19 +17,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Inner Line Permit (ILP) & Border Sector Policy - Indo-Tibet Sectors | Tripdhara',
-    description: 'Official Inner Line Permit (ILP) & Border Sector Policy of Tripdhara covering SDM permit processing for Niti Valley, Nelang Valley, Spiti, and FRRO Form-C compliance.',
+    title: 'Inner Line Permit (ILP) & Border Sector Policy - Indo-Tibet Sectors | PahadiGo',
+    description: 'Official Inner Line Permit (ILP) & Border Sector Policy of PahadiGo covering SDM permit processing for Niti Valley, Nelang Valley, Spiti, and FRRO Form-C compliance.',
     keywords: [
-        'Tripdhara Inner Line Permit Policy',
+        'PahadiGo Inner Line Permit Policy',
         'Niti Valley ILP Guidelines',
         'Nelang Valley Border Permit',
         'FRRO Form-C Homestay Registration Uttarakhand'
     ],
     openGraph: {
-        title: 'Inner Line Permit (ILP) & Border Policy | Tripdhara',
+        title: 'Inner Line Permit (ILP) & Border Policy | PahadiGo',
         description: 'Permit application timelines, restricted border zone protocols, and foreigner immigration compliance in the Himalayas.',
-        url: 'https://tripdhara.in/permit-policy',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/permit-policy',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -181,7 +181,7 @@ export default async function PermitPolicyPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                To facilitate timely processing with the respective Sub-Divisional Magistrate (SDM) and District Magistrate (DM) administrative desks, travelers visiting restricted sectors must submit documents through their Tripdhara booking portal at least <strong>72 hours prior to arrival</strong>:
+                                To facilitate timely processing with the respective Sub-Divisional Magistrate (SDM) and District Magistrate (DM) administrative desks, travelers visiting restricted sectors must submit documents through their PahadiGo booking portal at least <strong>72 hours prior to arrival</strong>:
                             </p>
                             <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-600">
                                 <li>High-resolution scan of original Aadhaar Card / Passport (both front and back).</li>
@@ -201,7 +201,7 @@ export default async function PermitPolicyPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                In strict accordance with the <strong>Registration of Foreigners Rules 1992</strong>, all foreign nationals staying at Tripdhara partner properties must be registered on the Indian Bureau of Immigration Form-C online portal within 24 hours of arrival.
+                                In strict accordance with the <strong>Registration of Foreigners Rules 1992</strong>, all foreign nationals staying at PahadiGo partner properties must be registered on the Indian Bureau of Immigration Form-C online portal within 24 hours of arrival.
                             </p>
                             <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200 text-xs sm:text-sm text-gray-700">
                                 Foreign guests must present original Passport and valid Indian Visa / e-Visa upon check-in. Our ground hosts complete online Form-C submission and provide a digital verification slip to the guest.
@@ -241,7 +241,7 @@ export default async function PermitPolicyPage() {
                                 If border permits are denied or rescinded by district magistrates, army authorities, or disaster management bureaus due to national security exercises, weather emergencies, or flash floods:
                             </p>
                             <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 font-medium">
-                                Tripdhara reroutes travelers to an equivalent open mountain destination at no charge, or issues a <strong>100% 12-Month Travel Credit Voucher</strong> with <strong>zero cancellation penalty</strong>.
+                                PahadiGo reroutes travelers to an equivalent open mountain destination at no charge, or issues a <strong>100% 12-Month Travel Credit Voucher</strong> with <strong>zero cancellation penalty</strong>.
                             </div>
                         </section>
                     </div>

@@ -5,7 +5,7 @@ import { getLogger } from '@/core/Lib/logger.js';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-    title: 'Countries | Tripdhara Admin',
+    title: 'Countries | PahadiGo Admin',
     description: 'View countries, ISO codes, phone codes, currencies, and states.'
 };
 

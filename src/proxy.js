@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 
 const DEFAULT_ALLOWED_ORIGINS = [
-    'https://tripdhara.in',
-    'https://www.tripdhara.in',
-    'https://admin.tripdhara.in',
-    'https://api.tripdhara.in',
+    'https://pahadigo.co.in',
+    'https://www.pahadigo.co.in',
+    'https://admin.pahadigo.co.in',
+    'https://api.pahadigo.co.in',
 ];
 
 const isAllowedOrigin = (origin) => {
@@ -19,7 +19,7 @@ const isAllowedOrigin = (origin) => {
 
     try {
         const parsed = new URL(origin);
-        return parsed.protocol === 'https:' && parsed.hostname.endsWith('.tripdhara.in');
+        return parsed.protocol === 'https:' && parsed.hostname.endsWith('.pahadigo.co.in');
     } catch {
         return false;
     }

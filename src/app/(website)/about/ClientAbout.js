@@ -222,7 +222,7 @@ export default function ClientAbout() {
                 <motion.div style={{ y: heroY, opacity }} className="absolute inset-0 z-0">
                     <Image
                         src="/img/background.png"
-                        alt="The Majestic Himalayas - Tripdhara"
+                        alt="The Majestic Himalayas - PahadiGo"
                         fill
                         sizes="100vw"
                         className="object-cover object-center opacity-40 scale-105"
@@ -263,7 +263,7 @@ export default function ClientAbout() {
                         transition={{ duration: 0.8, delay: 0.3 }}
                         className="text-lg sm:text-2xl text-gray-200 max-w-3xl mx-auto font-medium leading-relaxed mb-10"
                     >
-                        Tripdhara bridges the gap between global explorers and the unsung heroes of the mountains—local homestay families, licensed trek leaders, and verified mountain operators.
+                        PahadiGo bridges the gap between global explorers and the unsung heroes of the mountains—local homestay families, licensed trek leaders, and verified mountain operators.
                     </motion.p>
 
                     {/* Official Portals Badges */}
@@ -273,13 +273,9 @@ export default function ClientAbout() {
                         transition={{ duration: 0.8, delay: 0.45 }}
                         className="flex flex-wrap items-center justify-center gap-4 text-xs font-bold"
                     >
-                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-950/80 text-blue-200 border border-blue-800/60 backdrop-blur-md">
-                            <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-                            Global Portal: tripdhara.com
-                        </span>
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-950/80 text-amber-200 border border-amber-800/60 backdrop-blur-md">
                             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                            India Domestic Portal: tripdhara.in
+                            Official Portal: pahadigo.co.in
                         </span>
                         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-950/80 text-emerald-200 border border-emerald-800/60 backdrop-blur-md">
                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -302,7 +298,7 @@ export default function ClientAbout() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                         <div className="lg:col-span-7 space-y-6">
                             <span className="text-primary-600 font-extrabold text-xs uppercase tracking-widest block">
-                                The Genesis of Tripdhara
+                                The Genesis of PahadiGo
                             </span>
                             <h2 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight font-display leading-tight">
                                 Organizing the Unorganized Himalayan Frontier
@@ -311,7 +307,7 @@ export default function ClientAbout() {
                                 The Himalayas have captivated humanity for centuries. Yet, navigating this vast mountain landscape has historically meant facing opaque pricing, unverified accommodations, and safety vulnerabilities. Meanwhile, the real hosts—local family homestays, licensed river marshals, and high-altitude guides—remained invisible, squeezed by layers of exploitative middlemen.
                             </p>
                             <p className="text-gray-600 text-base sm:text-lg leading-relaxed font-normal">
-                                <strong className="text-gray-900 font-bold">Tripdhara was born out of a profound love for the mountains.</strong> We are building the foundational digital infrastructure for Himalayan tourism: a transparent, verified bridge where every booking directly uplifts local mountain communities while providing travelers memories that last a lifetime.
+                                <strong className="text-gray-900 font-bold">PahadiGo was born out of a profound love for the mountains.</strong> We are building the foundational digital infrastructure for Himalayan tourism: a transparent, verified bridge where every booking directly uplifts local mountain communities while providing travelers memories that last a lifetime.
                             </p>
 
                             <div className="pt-4 border-t border-gray-100 flex flex-wrap gap-6 items-center">
@@ -487,7 +483,7 @@ export default function ClientAbout() {
                             Symbiotic Platform
                         </span>
                         <h2 className="text-3xl sm:text-5xl font-black tracking-tight font-display text-white mb-4">
-                            The Tripdhara Ecosystem
+                            The PahadiGo Ecosystem
                         </h2>
                         <p className="text-gray-300 text-base leading-relaxed">
                             A dual-sided ecosystem engineered to empower mountain vendors with digital inclusion while granting travelers complete transparency, safety, and authentic local immersion.
@@ -666,7 +662,7 @@ export default function ClientAbout() {
 
                             <div className="flex flex-wrap gap-4 pt-2">
                                 <a
-                                    href="https://wa.me/917017288052?text=Hello%20Tripdhara!%20I%20would%20like%20to%20plan%20a%20trip."
+                                    href="https://wa.me/917017288052?text=Hello%20PahadiGo!%20I%20would%20like%20to%20plan%20a%20trip."
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-lg transition-all flex items-center gap-2 transform hover:scale-105"
@@ -682,11 +678,11 @@ export default function ClientAbout() {
                                     <span>Call: +91 7017288052</span>
                                 </a>
                                 <a
-                                    href="mailto:contact@tripdhara.com"
+                                    href="mailto:contact@pahadigo.co.in"
                                     className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl font-bold text-sm backdrop-blur-md transition-all flex items-center gap-2"
                                 >
                                     <Mail className="w-4 h-4" />
-                                    <span>contact@tripdhara.com</span>
+                                    <span>contact@pahadigo.co.in</span>
                                 </a>
                             </div>
                         </div>
@@ -694,7 +690,7 @@ export default function ClientAbout() {
                         <div className="lg:col-span-5 bg-white/10 border border-white/20 rounded-3xl p-8 backdrop-blur-xl text-center">
                             <h3 className="text-xl font-black font-display mb-2 text-white">Join the Movement</h3>
                             <p className="text-xs text-gray-300 mb-6 leading-relaxed">
-                                Whether you are an explorer seeking pristine trails or a local host wanting direct market access, welcome to the Tripdhara family.
+                                Whether you are an explorer seeking pristine trails or a local host wanting direct market access, welcome to the PahadiGo family.
                             </p>
                             <div className="space-y-3">
                                 <Link

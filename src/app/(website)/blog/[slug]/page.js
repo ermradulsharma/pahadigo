@@ -14,7 +14,7 @@ import {
     ReadingProgressBar, ShareToolbar, TableOfContents, ArticleFeedback
 } from './BlogClientWidgets.js';
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
@@ -24,11 +24,11 @@ export async function generateMetadata({ params }) {
         if (!blog) return createMetadata({ title: 'Guide Not Found', noIndex: true });
 
         return createMetadata({
-            title: `${blog.title} - Himalayan Travel Guide | Tripdhara`,
-            description: blog.excerpt || `Read ${blog.title} on Tripdhara. Authentic Himalayan field insights.`,
+            title: `${blog.title} - Himalayan Travel Guide | PahadiGo`,
+            description: blog.excerpt || `Read ${blog.title} on PahadiGo. Authentic Himalayan field insights.`,
             image: blog.coverImage || '/img/background.png',
             path: `/blog/${blog.slug}`,
-            keywords: blog.tags || ['Himalayan Guide', 'Tripdhara Blog', 'Uttarakhand Trek']
+            keywords: blog.tags || ['Himalayan Guide', 'PahadiGo Blog', 'Uttarakhand Trek']
         });
     } catch {
         return createMetadata({ title: 'Travel Guide', noIndex: true });
@@ -89,12 +89,12 @@ export default async function BlogPostPage({ params }) {
                 dateModified: blog.updatedAt || blog.createdAt,
                 author: {
                     '@type': 'Organization',
-                    name: 'Tripdhara Mountain Editorial Desk',
+                    name: 'PahadiGo Mountain Editorial Desk',
                     url: siteUrl
                 },
                 publisher: {
                     '@type': 'Organization',
-                    name: 'Tripdhara',
+                    name: 'PahadiGo',
                     url: siteUrl,
                     logo: {
                         '@type': 'ImageObject',
@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }) {
 
             <ReadingProgressBar />
 
-            {/* Article Hero matching Tripdhara dark header transition */}
+            {/* Article Hero matching PahadiGo dark header transition */}
             <header className="relative min-h-[460px] sm:min-h-[520px] w-full overflow-hidden bg-gray-950 text-white flex items-end pb-14 sm:pb-16 pt-32 sm:pt-36">
                 <Image
                     src={blog.coverImage || '/img/background.png'}
@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }) {
                             </div>
                             <div>
                                 <span className="block text-sm font-medium text-white font-display">
-                                    Tripdhara Mountain Desk
+                                    PahadiGo Mountain Desk
                                 </span>
                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-300 tabular-nums">
                                     <span className="inline-flex items-center gap-1.5">
@@ -304,7 +304,7 @@ export default async function BlogPostPage({ params }) {
                                         Editorial dispatch
                                     </span>
                                     <h2 className="text-lg font-semibold font-display text-white">
-                                        Tripdhara Mountain Travel Desk
+                                        PahadiGo Mountain Travel Desk
                                     </h2>
                                     <p className="text-xs text-gray-300 mt-1 leading-relaxed">
                                         Reviewed with certified trek leaders and Pahadi hosts across Uttarakhand and Himachal Pradesh for route conditions, transport, and stay availability.
@@ -341,7 +341,7 @@ export default async function BlogPostPage({ params }) {
 
                             <div className="space-y-2.5">
                                 <a
-                                    href={`https://api.whatsapp.com/send?phone=919412096459&text=${encodeURIComponent(`Hi Tripdhara Team, I read "${blog.title}" and would like trip planning assistance.`)}`}
+                                    href={`https://api.whatsapp.com/send?phone=919412096459&text=${encodeURIComponent(`Hi PahadiGo Team, I read "${blog.title}" and would like trip planning assistance.`)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-full py-2.5 px-4 rounded-xl bg-primary-600 hover:bg-primary-500 active:scale-[0.98] text-white font-medium text-xs flex items-center justify-center gap-2 transition-[background-color,transform] duration-150"
@@ -463,10 +463,10 @@ export default async function BlogPostPage({ params }) {
                             </div>
                         </div>
 
-                        {/* Tripdhara Standards */}
+                        {/* PahadiGo Standards */}
                         <div className="bg-white rounded-2xl p-5 space-y-3 border border-gray-200/80 text-xs">
                             <span className="text-xs font-medium text-gray-500 block">
-                                Tripdhara standards
+                                PahadiGo standards
                             </span>
                             <div className="flex items-start gap-2.5 text-gray-700">
                                 <CheckCircle2 className="w-4 h-4 text-primary-600 shrink-0 mt-0.5" strokeWidth={1.5} />
@@ -584,7 +584,7 @@ export default async function BlogPostPage({ params }) {
                                 Explore packages
                             </Link>
                             <a
-                                href="https://api.whatsapp.com/send?phone=919412096459&text=Hello%20Tripdhara!%20I%20am%20interested%20in%20a%20Himalayan%20tour%20package."
+                                href="https://api.whatsapp.com/send?phone=919412096459&text=Hello%20PahadiGo!%20I%20am%20interested%20in%20a%20Himalayan%20tour%20package."
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="px-5 py-3 bg-white/10 hover:bg-white/15 active:scale-[0.98] text-white rounded-xl font-medium text-sm border border-white/15 inline-flex items-center gap-2 transition-[background-color,transform] duration-150"

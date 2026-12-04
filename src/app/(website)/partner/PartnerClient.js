@@ -113,7 +113,7 @@ ${formData.description}
             <section className="relative pt-36 pb-24 lg:pt-48 lg:pb-32 overflow-hidden bg-gray-950 text-white">
                 <Image
                     src="/img/background.png"
-                    alt="Partner with Tripdhara"
+                    alt="Partner with PahadiGo"
                     fill
                     sizes="100vw"
                     priority
@@ -146,7 +146,7 @@ ${formData.description}
                                     <ArrowRight className="w-5 h-5" />
                                 </a>
                                 <a
-                                    href="https://wa.me/917017288052?text=Hello%20Tripdhara!%20I%20want%20to%20partner%20as%20a%20vendor."
+                                    href="https://wa.me/917017288052?text=Hello%20PahadiGo!%20I%20want%20to%20partner%20as%20a%20vendor."
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-2xl font-bold backdrop-blur-md transition-all flex items-center gap-2"
@@ -159,7 +159,7 @@ ${formData.description}
 
                         {/* Quick Partner Trust Card */}
                         <div className="lg:col-span-5 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl p-8 sm:p-10 shadow-2xl">
-                            <h2 className="text-2xl font-bold text-white mb-6 font-display">The Tripdhara Vendor Guarantee</h2>
+                            <h2 className="text-2xl font-bold text-white mb-6 font-display">The PahadiGo Vendor Guarantee</h2>
                             <div className="space-y-6">
                                 <div className="flex items-start gap-4">
                                     <div className="w-12 h-12 rounded-xl bg-primary-500/20 text-primary-400 border border-primary-500/30 flex items-center justify-center shrink-0">
@@ -276,10 +276,10 @@ ${formData.description}
                                 <Phone className="w-3.5 h-3.5 text-secondary-400" /> +91 7017288052
                             </a>
                             <a
-                                href="mailto:contact@tripdhara.com"
+                                href="mailto:contact@pahadigo.co.in"
                                 className="font-bold text-gray-300 flex items-center gap-1.5 hover:text-white transition-colors"
                             >
-                                <Mail className="w-3.5 h-3.5 text-primary-400" /> contact@tripdhara.com
+                                <Mail className="w-3.5 h-3.5 text-primary-400" /> contact@pahadigo.co.in
                             </a>
                         </div>
                     </div>

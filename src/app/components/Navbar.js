@@ -28,7 +28,7 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center">
                     {/* Logo */}
-                    <div className="flex-shrink-0 flex items-center"><Link href="/" className="flex items-center gap-2 group"><span className={`text-2xl font-bold font-display tracking-tight transition-colors ${scrolled ? 'text-gray-900' : 'text-white'}`}>Trip<span className="text-primary-600">dhara</span></span></Link></div>
+                    <div className="flex-shrink-0 flex items-center"><Link href="/" className="flex items-center gap-2 group"><span className={`text-2xl font-bold font-display tracking-tight transition-colors ${scrolled ? 'text-gray-900' : 'text-white'}`}>Pahadi<span className="text-primary-600">Go</span></span></Link></div>
 
                     {/* Desktop Menu */}
                     <div className="hidden md:flex items-center space-x-8">{navLinks.map((link) => (<Link key={link.name} href={link.href} className={`text-sm font-medium transition-colors hover:text-primary-500 ${scrolled ? 'text-gray-700' : 'text-white/90'}`} >{link.name}</Link>))}</div>

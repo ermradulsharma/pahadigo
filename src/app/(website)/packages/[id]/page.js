@@ -35,7 +35,7 @@ import {
 } from 'lucide-react';
 
 const DEFAULT_IMAGE = BRAND_ASSETS.DEFAULT_COVER;
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
 const getPackageDetails = cache(async (id) => {
     try {
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }) {
         const category = service.category_name || 'Experience';
         const metaTitle = `${title} - ${category} in ${address}`;
 
-        const description = service.description || `Book ${title} in ${address} directly with verified local hosts on Tripdhara.`;
+        const description = service.description || `Book ${title} in ${address} directly with verified local hosts on PahadiGo.`;
         const rawPhoto = Array.isArray(service.photos) ? service.photos[0] : service.photos;
         const image = (typeof rawPhoto === 'string' ? rawPhoto : rawPhoto?.url) || DEFAULT_IMAGE;
 
@@ -106,7 +106,7 @@ export default async function ServiceDetailPage({ params }) {
                         <MapPin className="w-8 h-8" />
                     </div>
                     <span className="px-3 py-1 rounded-full bg-white/10 text-white text-[10px] font-black uppercase tracking-widest border border-white/20 mb-3 inline-block">
-                        Tripdhara Catalog
+                        PahadiGo Catalog
                     </span>
                     <h2 className="text-3xl sm:text-4xl font-black text-white mb-3 font-display">Experience Not Found</h2>
                     <p className="text-gray-400 mb-8 text-sm leading-relaxed">
@@ -151,7 +151,7 @@ export default async function ServiceDetailPage({ params }) {
                 touristType: ['Adventure', 'Nature', 'Culture'],
                 provider: {
                     '@type': 'TravelAgency',
-                    name: 'Tripdhara',
+                    name: 'PahadiGo',
                     url: siteUrl,
                 },
                 offers: {
@@ -226,7 +226,7 @@ export default async function ServiceDetailPage({ params }) {
                     className="object-cover object-center scale-105 transition-transform duration-1000 ease-out"
                 />
 
-                {/* Signature Tripdhara Mountain Gradient Overlays */}
+                {/* Signature PahadiGo Mountain Gradient Overlays */}
                 <div className="absolute inset-0 bg-gray-950/30 mix-blend-multiply" />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/60 to-transparent opacity-95" />
                 <div className="absolute inset-0 bg-gradient-to-b from-gray-950/80 via-transparent to-transparent" />
@@ -303,7 +303,7 @@ export default async function ServiceDetailPage({ params }) {
 
                             <a
                                 href="tel:+917017288052"
-                                aria-label="Call Tripdhara Helpline"
+                                aria-label="Call PahadiGo Helpline"
                                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md text-xs font-bold transition-all duration-200 shadow-sm hover:scale-[1.02] active:scale-95"
                             >
                                 <Phone className="w-3.5 h-3.5 text-emerald-400" />
@@ -326,7 +326,7 @@ export default async function ServiceDetailPage({ params }) {
                     {/* Left Column (8 cols): Story, Details, Itinerary, Host */}
                     <div className="lg:col-span-8 space-y-8">
 
-                        {/* Tripdhara Direct Host Guarantee Banner */}
+                        {/* PahadiGo Direct Host Guarantee Banner */}
                         <div className="bg-gradient-to-r from-emerald-950/90 via-gray-900 to-teal-950/90 text-white rounded-3xl p-6 sm:p-8 border border-emerald-500/30 shadow-xl relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                             <div className="flex items-start sm:items-center gap-4">
                                 <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center shrink-0 shadow-lg backdrop-blur-md">
@@ -334,7 +334,7 @@ export default async function ServiceDetailPage({ params }) {
                                 </div>
                                 <div>
                                     <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 block mb-1">
-                                        Tripdhara Sovereign Guarantee
+                                        PahadiGo Sovereign Guarantee
                                     </span>
                                     <h3 className="font-black text-white text-lg sm:text-xl font-display leading-tight">
                                         100% Direct Local Host Rate • Zero Middleman

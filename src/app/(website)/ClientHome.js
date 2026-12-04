@@ -345,7 +345,7 @@ export default function ClientHome({ categories = [] }) {
 
 
             {/* ========================================================
-                2. CORE TRAVEL PORTALS (Four Pillars of Tripdhara)
+                2. CORE TRAVEL PORTALS (Four Pillars of PahadiGo)
             ======================================================== */}
             <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-2xl mx-auto mb-14">
@@ -542,7 +542,7 @@ export default function ClientHome({ categories = [] }) {
 
 
             {/* ========================================================
-                5. WHY TRIPDHARA (Clean Bento Grid)
+                5. WHY PAHADIGO (Clean Bento Grid)
             ======================================================== */}
             <section className="py-20 bg-gray-50 border-t border-gray-200/60">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -552,7 +552,7 @@ export default function ClientHome({ categories = [] }) {
                             The Local Advantage
                         </span>
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 font-display tracking-tight">
-                            Why Travel with Tripdhara?
+                            Why Travel with PahadiGo?
                         </h2>
                         <p className="text-sm sm:text-base text-gray-600 mt-3">
                             We bridge on-ground Himalayan reality with modern booking standards.
@@ -661,7 +661,7 @@ export default function ClientHome({ categories = [] }) {
                                 <span>+91 70172 88052</span>
                             </a>
                             <a
-                                href="https://wa.me/917017288052?text=Namaste%20Tripdhara%21%20I%20would%20like%20to%20plan%20a%20mountain%20journey."
+                                href="https://wa.me/917017288052?text=Namaste%20PahadiGo%21%20I%20would%20like%20to%20plan%20a%20mountain%20journey."
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center py-3.5 px-6 rounded-xl font-bold text-sm text-gray-950 bg-white hover:bg-gray-100 shadow-lg transition-all"

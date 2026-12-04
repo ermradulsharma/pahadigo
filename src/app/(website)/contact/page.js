@@ -109,7 +109,7 @@ export default function ContactPage() {
                         <Sparkles className="w-3.5 h-3.5 text-secondary-400" /> 24/7 Himalayan Travel Desk
                     </div>
                     <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight font-display mb-4">
-                        Connect with Tripdhara
+                        Connect with PahadiGo
                     </h1>
                     <p className="text-gray-300 text-base md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
                         Have questions about high-altitude routes, homestay availability, river rafting stretches, or custom trip planning? Our on-ground coordinators are here for you.
@@ -125,7 +125,7 @@ export default function ContactPage() {
 
                         {/* WhatsApp Priority Card */}
                         <a
-                            href="https://wa.me/917017288052?text=Hello%20Tripdhara!%20I%20would%20like%20to%20plan%20a%20trip."
+                            href="https://wa.me/917017288052?text=Hello%20PahadiGo!%20I%20would%20like%20to%20plan%20a%20trip."
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group block p-6 bg-gradient-to-br from-emerald-950 to-gray-900 rounded-3xl border border-emerald-500/30 shadow-xl hover:border-emerald-400 hover:shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-1 text-white relative overflow-hidden"
@@ -182,11 +182,11 @@ export default function ContactPage() {
                                         Email Support
                                     </h2>
                                     <div className="mt-2 space-y-1">
-                                        <a href="mailto:contact@tripdhara.com" className="text-sm font-semibold text-primary-600 hover:text-primary-700 block transition-colors">
-                                            contact@tripdhara.com
+                                        <a href="mailto:contact@pahadigo.co.in" className="text-sm font-semibold text-primary-600 hover:text-primary-700 block transition-colors">
+                                            contact@pahadigo.co.in
                                         </a>
-                                        <a href="mailto:info@tripdhara.com" className="text-sm font-semibold text-gray-600 hover:text-gray-900 block transition-colors">
-                                            info@tripdhara.com
+                                        <a href="mailto:info@pahadigo.co.in" className="text-sm font-semibold text-gray-600 hover:text-gray-900 block transition-colors">
+                                            info@pahadigo.co.in
                                         </a>
                                     </div>
                                     <p className="text-xs text-gray-400 mt-2">Replies typically within 2-4 business hours.</p>
@@ -218,13 +218,13 @@ export default function ContactPage() {
                         {/* Official Portals Card */}
                         <div className="p-5 bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl text-white flex items-center justify-between text-xs">
                             <div className="flex items-center gap-2">
-                                <Globe className="w-4 h-4 text-secondary-400" />
-                                <span>Global: <strong className="text-white">tripdhara.com</strong></span>
+                                <Globe className="w-4 h-4 text-emerald-400" />
+                                <span>Official Portal: <strong className="text-white">pahadigo.co.in</strong></span>
                             </div>
                             <span className="text-gray-400">|</span>
                             <div className="flex items-center gap-2">
-                                <Globe className="w-4 h-4 text-emerald-400" />
-                                <span>India: <strong className="text-white">tripdhara.in</strong></span>
+                                <ShieldCheck className="w-4 h-4 text-secondary-400" />
+                                <span>Verified Himalayan Network</span>
                             </div>
                         </div>
                     </div>
@@ -364,7 +364,7 @@ export default function ContactPage() {
                         </div>
                         <div>
                             <h3 className="text-lg font-bold text-gray-900">Are you a local mountain vendor or guide?</h3>
-                            <p className="text-xs text-gray-500 mt-0.5">List your homestay, rafting stretch, or taxi service directly on Tripdhara.</p>
+                            <p className="text-xs text-gray-500 mt-0.5">List your homestay, rafting stretch, or taxi service directly on PahadiGo.</p>
                         </div>
                     </div>
                     <Link

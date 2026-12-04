@@ -444,7 +444,7 @@ export default function VendorDetailsPage({ params }) {
 
                         {approvalModal.status === 'verified' ? (
                             <p className="text-sm text-slate-300">
-                                Approve <span className="font-bold text-white">{vendor.vendorProfile?.businessName || vendor.name}</span> to activate listings and bookings on Tripdhara?
+                                Approve <span className="font-bold text-white">{vendor.vendorProfile?.businessName || vendor.name}</span> to activate listings and bookings on PahadiGo?
                             </p>
                         ) : (
                             <div>

@@ -9,8 +9,8 @@ export default function PackageShareButton({ title }) {
     const handleShare = async () => {
         const url = typeof window !== 'undefined' ? window.location.href : '';
         const shareData = {
-            title: title || 'Tripdhara Himalayan Experience',
-            text: `Check out this verified Himalayan experience on Tripdhara: ${title}`,
+            title: title || 'PahadiGo Himalayan Experience',
+            text: `Check out this verified Himalayan experience on PahadiGo: ${title}`,
             url
         };
 

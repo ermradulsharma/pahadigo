@@ -6,7 +6,7 @@ import { getBlogsBy } from '@/core/Helpers/queryHelpers.js';
 import createMetadata from '@/core/Helpers/metadata.js';
 
 export const metadata = createMetadata({
-    title: 'Himalayan Travel Guides, Stories & Field Reports | Tripdhara',
+    title: 'Himalayan Travel Guides, Stories & Field Reports | PahadiGo',
     description: 'Practical guides, high-altitude acclimatization tips, village homestay etiquette, and trekking insights by verified Himalayan locals and expedition leaders.',
     path: '/blog',
     keywords: [
@@ -66,12 +66,12 @@ export default async function BlogIndexPage({ searchParams }) {
           )
         : allBlogs;
 
-    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
     const blogListJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Blog',
-        name: 'Tripdhara Himalayan Travel Field Guides',
+        name: 'PahadiGo Himalayan Travel Field Guides',
         description: 'Authentic mountain travel dispatches, trekking field guides, and local cultural insights.',
         url: `${siteUrl}/blog`,
         blogPost: allBlogs.map((b) => ({
@@ -93,7 +93,7 @@ export default async function BlogIndexPage({ searchParams }) {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(blogListJsonLd) }}
             />
 
-            {/* Mountain Hero matching Tripdhara subpage transition into gray-50 */}
+            {/* Mountain Hero matching PahadiGo subpage transition into gray-50 */}
             <header className="relative bg-gray-950 pt-36 sm:pt-40 pb-20 sm:pb-24 overflow-hidden text-white">
                 <Image
                     src="/img/background.png"
@@ -124,7 +124,7 @@ export default async function BlogIndexPage({ searchParams }) {
                 </div>
             </header>
 
-            {/* Topic filter bar matching Tripdhara subpage -mt-10 card pattern */}
+            {/* Topic filter bar matching PahadiGo subpage -mt-10 card pattern */}
             {availableTags.length > 0 && (
                 <section aria-label="Filter guides by topic" className="relative -mt-10 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="bg-white p-4 sm:p-5 rounded-2xl border border-gray-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
@@ -349,7 +349,7 @@ export default async function BlogIndexPage({ searchParams }) {
                     </div>
                 )}
 
-                {/* Grounded Call-to-Action consistent with Tripdhara footer chrome */}
+                {/* Grounded Call-to-Action consistent with PahadiGo footer chrome */}
                 <section className="mt-16 bg-gray-900 rounded-2xl p-8 sm:p-12 text-white border border-gray-800">
                     <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                         <div className="max-w-2xl space-y-3">

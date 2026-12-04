@@ -459,13 +459,13 @@ export default function BlogForm({ initialData = null, blogId = null }) {
                         </div>
                         <div className="space-y-1">
                             <div className="text-[11px] font-mono text-emerald-400 truncate">
-                                https://tripdhara.in &gt; blogs &gt; {generatedSlug}
+                                https://pahadigo.co.in &gt; blogs &gt; {generatedSlug}
                             </div>
                             <div className="text-sm font-semibold text-sky-400 hover:underline line-clamp-1 cursor-pointer">
                                 {formData.title || 'Enter a publication title to preview search snippet'}
                             </div>
                             <div className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                                {formData.excerpt || formData.content.slice(0, 140) || 'Discover authentic travel itineraries, verified homestays, and adventure packages across India with Tripdhara...'}
+                                {formData.excerpt || formData.content.slice(0, 140) || 'Discover authentic travel itineraries, verified homestays, and adventure packages across India with PahadiGo...'}
                             </div>
                         </div>
                     </div>

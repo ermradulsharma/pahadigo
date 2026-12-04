@@ -27,15 +27,15 @@ import PackageCard from '@/app/components/packages/PackageCard.js';
 import { createMetadata } from '@/core/Helpers/metadata.js';
 import api from '@/core/Api/public/index.js';
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
 export const metadata = createMetadata({
-    title: 'Explore the Himalayas - Circuits, Treks, Homestays & Yatras | Tripdhara',
+    title: 'Explore the Himalayas - Circuits, Treks, Homestays & Yatras | PahadiGo',
     description: 'Discover verified Himalayan travel circuits across Uttarakhand, Himachal Pradesh, Ladakh & Kashmir. Book local village homestays, sacred Char Dham Yatras, alpine treks, rafting & mountain 4x4 rentals.',
     path: '/explore',
     image: '/img/images/og-banner.png',
     keywords: [
-        'Explore Himalayas Tripdhara',
+        'Explore Himalayas PahadiGo',
         'Himalayan Travel Circuits',
         'Char Dham Yatra Packages',
         'Spiti Valley Road Trip',
@@ -101,7 +101,7 @@ const HIMALAYAN_CIRCUITS = [
         id: 'circuit-parvati',
         title: 'Parvati Valley & Great Himalayan National Park',
         region: 'Himachal Pradesh',
-        image: '/img/images/tripdhara_camping.png',
+        image: '/img/images/pahadigo_camping.png',
         tag: 'Treks & Forest Retreats',
         altitude: '5,500 - 12,000 ft',
         duration: '4 - 6 Days',
@@ -125,7 +125,7 @@ const HIMALAYAN_CIRCUITS = [
         id: 'circuit-adventure',
         title: 'Ganga Whitewater Rapids & Alpine Treks',
         region: 'Rishikesh & Garhwal',
-        image: '/img/images/tripdhara_rafting.png',
+        image: '/img/images/pahadigo_rafting.png',
         tag: 'Adrenaline & River',
         altitude: '1,200 - 8,500 ft',
         duration: '3 - 5 Days',
@@ -252,7 +252,7 @@ export default async function ExplorePage() {
             },
             {
                 '@type': 'CollectionPage',
-                'name': 'Explore the Himalayas - Tripdhara',
+                'name': 'Explore the Himalayas - PahadiGo',
                 'url': `${siteUrl}/explore`,
                 'description': 'Comprehensive discovery guide for Himalayan circuits, verified local homestays, trekking expeditions, and Char Dham pilgrimage routes.'
             }
@@ -560,7 +560,7 @@ export default async function ExplorePage() {
                             Travel Responsibly with Direct Local Impact
                         </h2>
                         <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
-                            Tripdhara operates on a direct self-employment model. Every rupee you spend directly empowers local homestay families, licensed Himalayan trek guides, and native mountain chauffeurs.
+                            PahadiGo operates on a direct self-employment model. Every rupee you spend directly empowers local homestay families, licensed Himalayan trek guides, and native mountain chauffeurs.
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">

@@ -5,10 +5,10 @@ import Blog from '@/core/Models/Blog.js';
 import { SCHEMA_KEYS } from '@/core/Constants/categories.js';
 
 export default async function sitemap() {
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://tripdhara.in';
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://pahadigo.co.in';
     const now = new Date().toISOString();
 
-    // 1. All Static Public Pages across Tripdhara
+    // 1. All Static Public Pages across PahadiGo
     const staticRoutes = [
         // Core Hubs & Experience Pillars
         { path: '', priority: 1.0, changeFrequency: 'daily' },

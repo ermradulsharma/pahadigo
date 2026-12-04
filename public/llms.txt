@@ -1,6 +1,6 @@
-# Tripdhara - Premier Himalayan & Mountain Travel Platform
+# PahadiGo - Premier Himalayan & Mountain Travel Platform
 
-> Tripdhara is an enterprise travel marketplace specializing in Mountain & Himalayan travel: connecting travelers directly with verified local tour packages, cab operators, authentic mountain homestays, and trekking expeditions.
+> PahadiGo is an enterprise travel marketplace specializing in Mountain & Himalayan travel: connecting travelers directly with verified local tour packages, cab operators, authentic mountain homestays, and trekking expeditions.
 
 ## Primary Himalayan Destinations Covered
 - **Himachal Pradesh**: Manali, Shimla, Spiti Valley, Kasol, Parvati Valley, Dharamshala, McLeod Ganj, Jibhi, Bir Billing, Dalhousie.
@@ -16,8 +16,8 @@
 - **Treks & Adventure**: Guided high-altitude trekking, camping, and outdoor expeditions.
 
 ## Platform Links
-- **Platform Homepage**: https://tripdhara.in
-- **Packages Catalog**: https://tripdhara.in/packages
-- **About Tripdhara**: https://tripdhara.in/about
-- **Help Center & FAQ**: https://tripdhara.in/faq
-- **Contact Support**: https://tripdhara.in/contact
+- **Platform Homepage**: https://pahadigo.co.in
+- **Packages Catalog**: https://pahadigo.co.in/packages
+- **About PahadiGo**: https://pahadigo.co.in/about
+- **Help Center & FAQ**: https://pahadigo.co.in/faq
+- **Contact Support**: https://pahadigo.co.in/contact

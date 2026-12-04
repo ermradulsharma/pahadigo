@@ -4,7 +4,7 @@ import { getServerToken } from '@/app/utils/authUtils.js';
 import { redirect } from 'next/navigation';
 
 export const metadata = {
-    title: 'Admin Dashboard | Tripdhara',
+    title: 'Admin Dashboard | PahadiGo',
     description: 'System telemetry and analytics.'
 };
 

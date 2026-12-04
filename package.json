@@ -1,13 +1,13 @@
 {
-    "name": "tripdhara",
+    "name": "pahadigo",
     "version": "1.2.0",
-    "description": "Tripdhara - A modern travel and booking platform built with Next.js",
+    "description": "PahadiGo - A modern travel and booking platform built with Next.js",
     "author": "Er. Mradul Sharma",
     "private": true,
     "type": "module",
-    "repository": "https://github.com/tripdhara/tripdhara-web",
+    "repository": "https://github.com/ermradulsharma/pahadigo",
     "keywords": [
-        "Tripdhara",
+        "PahadiGo",
         "Himachal Pradesh Tourism",
         "Manali Tour Packages",
         "Spiti Valley Trip",
@@ -64,10 +64,10 @@
     "sponsor": {
         "url": "https://github.com/sponsors/ermradulsharma"
     },
-    "homepage": "https://tripdhara.in",
-    "previewUrl": "https://tripdhara.vercel.app",
+    "homepage": "https://pahadigo.co.in",
+    "previewUrl": "https://pahadigo.vercel.app",
     "bugs": {
-        "url": "https://github.com/tripdhara/tripdhara-web/issues"
+        "url": "https://github.com/ermradulsharma/pahadigo/issues"
     },
     "scripts": {
         "build": "next build",

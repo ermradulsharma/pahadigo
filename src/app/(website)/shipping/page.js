@@ -19,19 +19,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Shipping & Service Delivery Policy - Instant Voucher & Fleet Handover | Tripdhara',
-    description: 'Official Shipping & Fulfillment Policy of Tripdhara covering instant digital voucher delivery, airport/station vehicle handover, and homestay check-in SLAs.',
+    title: 'Shipping & Service Delivery Policy - Instant Voucher & Fleet Handover | PahadiGo',
+    description: 'Official Shipping & Fulfillment Policy of PahadiGo covering instant digital voucher delivery, airport/station vehicle handover, and homestay check-in SLAs.',
     keywords: [
-        'Tripdhara Shipping Policy',
+        'PahadiGo Shipping Policy',
         'Travel Service Fulfillment SLA',
         'Digital Booking Voucher Delivery',
         'Himalayan Vehicle Handover Protocol'
     ],
     openGraph: {
-        title: 'Shipping & Delivery Policy | Tripdhara',
+        title: 'Shipping & Delivery Policy | PahadiGo',
         description: 'Instant digital voucher delivery SLAs, vehicle handover protocols, and physical check-in verification.',
-        url: 'https://tripdhara.in/shipping',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/shipping',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -156,7 +156,7 @@ export default async function ShippingPolicyPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                Tripdhara is a technology-enabled travel and mobility platform. We do not dispatch physical cargo via postal courier. All booking confirmations, digital boarding vouchers, GPS pickup coordinates, and GST tax invoices are delivered electronically:
+                                PahadiGo is a technology-enabled travel and mobility platform. We do not dispatch physical cargo via postal courier. All booking confirmations, digital boarding vouchers, GPS pickup coordinates, and GST tax invoices are delivered electronically:
                             </p>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
                                 <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200">
@@ -189,7 +189,7 @@ export default async function ShippingPolicyPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                For self-drive motorcycles (Royal Enfield Himalayan, Scram, Hunter, Scooters) and 4x4 SUVs, physical vehicle handover takes place at verified Tripdhara Mobility Hubs:
+                                For self-drive motorcycles (Royal Enfield Himalayan, Scram, Hunter, Scooters) and 4x4 SUVs, physical vehicle handover takes place at verified PahadiGo Mobility Hubs:
                             </p>
                             <ul className="space-y-2 text-sm text-gray-600 mb-6 pl-4 border-l-2 border-primary-500">
                                 <li><strong>Dehradun Hub:</strong> Jolly Grant Airport (DED) Arrival Terminal &amp; ISBT Dehradun.</li>
@@ -213,7 +213,7 @@ export default async function ShippingPolicyPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                • <strong>Homestay &amp; Resort Check-In:</strong> Standard check-in is <strong>12:00 PM</strong>, check-out is <strong>10:00 AM</strong>. Present your digital Tripdhara confirmation voucher at the reception for immediate room key handover.<br/>
+                                • <strong>Homestay &amp; Resort Check-In:</strong> Standard check-in is <strong>12:00 PM</strong>, check-out is <strong>10:00 AM</strong>. Present your digital PahadiGo confirmation voucher at the reception for immediate room key handover.<br/>
                                 • <strong>Trekking &amp; Expedition Reporting:</strong> Group departures assemble at the basecamp hub designated on your voucher (e.g. Sari village for Deoriatal-Chopta, Sankri for Kedarkantha). Basecamp managers issue high-altitude equipment upon physical arrival.
                             </p>
                         </section>
@@ -250,7 +250,7 @@ export default async function ShippingPolicyPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                In the rare circumstance that an assigned vehicle or accommodation cannot be fulfilled due to mechanical breakdown or property emergency, Tripdhara guarantees:
+                                In the rare circumstance that an assigned vehicle or accommodation cannot be fulfilled due to mechanical breakdown or property emergency, PahadiGo guarantees:
                             </p>
                             <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 space-y-2">
                                 <p><strong>1. Instant Equivalent or Upgraded Vehicle Replacement</strong> provided within 60 to 90 minutes at zero additional cost.</p>

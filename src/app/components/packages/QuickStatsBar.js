@@ -326,7 +326,7 @@ export default function QuickStatsBar({ service }) {
                 </div>
                 <div>
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Direct Network</p>
-                    <p className="text-lg font-black text-gray-900">Tripdhara Verified Host</p>
+                    <p className="text-lg font-black text-gray-900">PahadiGo Verified Host</p>
                 </div>
             </div>
 

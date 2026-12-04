@@ -558,7 +558,7 @@ export default function SystemHealthClientWrapper({ initialHealth = null }) {
                         />
                         <MetricBlock 
                             label="Primary Database Core" 
-                            value={health.database?.name || 'tripdhara'} 
+                            value={health.database?.name || 'pahadigo'} 
                             detail={`Host: ${health.database?.host || 'localhost'}`} 
                         />
                     </div>

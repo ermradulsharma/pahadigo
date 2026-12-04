@@ -49,7 +49,7 @@ export default function PackageBookingForm({ service = {}, price = 0 }) {
         const category = service?.category_name || 'Experience';
         const address = service?.address || 'Uttarakhand, Himalayas';
 
-        const message = `*Tripdhara Direct Host Booking Inquiry*\n` +
+        const message = `*PahadiGo Direct Host Booking Inquiry*\n` +
             `━━━━━━━━━━━━━━━━━━━━━━\n` +
             `🏔️ *Package:* ${title}\n` +
             `🏷️ *Category:* ${category}\n` +
@@ -63,7 +63,7 @@ export default function PackageBookingForm({ service = {}, price = 0 }) {
             `📅 *Travel Date:* ${formData.date}\n` +
             `👥 *Party:* ${formData.adults} Adults${formData.children > 0 ? `, ${formData.children} Children` : ''}\n` +
             `━━━━━━━━━━━━━━━━━━━━━━\n` +
-            `_Direct inquiry via Tripdhara Sovereign Portal (tripdhara.com)_`;
+            `_Direct inquiry via PahadiGo Sovereign Portal (pahadigo.co.in)_`;
 
         const encodedText = encodeURIComponent(message);
         const waUrl = `https://wa.me/917017288052?text=${encodedText}`;

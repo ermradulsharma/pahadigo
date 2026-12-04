@@ -90,7 +90,7 @@ export default function VendorsClientWrapper({ initialVendors = null }) {
     const addVendorFields = [
         { name: 'businessName', label: 'Business Name', type: 'text', required: true, placeholder: 'e.g. Himalayan Trails Pvt. Ltd.' },
         { name: 'ownerName', label: 'Owner / Primary Contact', type: 'text', required: true, placeholder: 'e.g. Rajesh Sharma' },
-        { name: 'email', label: 'Email Address', type: 'email', required: true, placeholder: 'e.g. partner@tripdhara.com' },
+        { name: 'email', label: 'Email Address', type: 'email', required: true, placeholder: 'e.g. partner@pahadigo.co.in' },
         { name: 'phone', label: 'Phone Number', type: 'tel', required: true, placeholder: 'e.g. +91 9876543210' },
         { name: 'password', label: 'Password', type: 'password', required: true, placeholder: 'Minimum 6 characters' }
     ];
@@ -624,7 +624,7 @@ export default function VendorsClientWrapper({ initialVendors = null }) {
                 return {
                     title: 'Approve Vendor',
                     subtitle: 'Grant marketplace visibility and booking access',
-                    body: <>Approve <span className="font-bold text-white">{name}</span> to operate and accept bookings on Tripdhara?</>,
+                    body: <>Approve <span className="font-bold text-white">{name}</span> to operate and accept bookings on PahadiGo?</>,
                     confirmText: 'Approve Vendor',
                     btnClass: 'bg-emerald-600 hover:bg-emerald-500 text-white',
                     iconClass: 'bg-emerald-500/20 text-emerald-400'
@@ -817,7 +817,7 @@ export default function VendorsClientWrapper({ initialVendors = null }) {
                 loadingText="Loading Vendors..."
                 searchable={false}
                 emptyText="No vendors found matching your filter criteria."
-                exportFilename="tripdhara_vendors_directory"
+                exportFilename="pahadigo_vendors_directory"
                 bulkActions={(selectedVendors) => {
                     const validSelected = (selectedVendors || []).filter((v) => v?._id);
                     if (validSelected.length === 0) return null;

@@ -640,7 +640,7 @@ export default function PackagesClientWrapper({
                     emptyText="No Package items match your search criteria."
                     searchable={false}
                     itemsPerPage={15}
-                    exportFilename="tripdhara_packages_inventory"
+                    exportFilename="pahadigo_packages_inventory"
                 />
             </main>
 

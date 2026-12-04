@@ -156,7 +156,7 @@ export async function item(userId, category, payload, itemId = null) {
 
     if (!itemId && savedItem) await InventoryService.initializeFromItem(businessId, savedItem._id, schemaKey);
 
-    notifyIndexNow([`https://tripdhara.in/packages/${savedItem._id}`]).catch(() => { });
+    notifyIndexNow([`https://pahadigo.co.in/packages/${savedItem._id}`]).catch(() => { });
     const base = normalizePackageItem(savedItem);
     return {
         ...base,

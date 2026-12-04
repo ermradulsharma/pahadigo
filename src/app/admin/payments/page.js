@@ -2,7 +2,7 @@ import BookingService from '@/core/Services/Admin/BookingService.js';
 import PaymentsClientWrapper from './PaymentsClientWrapper.js';
 
 export const metadata = {
-    title: 'Vendor Payouts | Tripdhara Admin',
+    title: 'Vendor Payouts | PahadiGo Admin',
     description: 'Manage platform vendor payouts and financial records.'
 };
 

@@ -101,7 +101,7 @@ export default function CountriesClientWrapper({ initialCountries = [] }) {
                 searchPlaceholder="Search by country, ISO code, phone code, or currency..."
                 itemsPerPage={20}
                 emptyText="No countries found matching your filters."
-                exportFilename="tripdhara_countries"
+                exportFilename="pahadigo_countries"
             />
         </div>
     );

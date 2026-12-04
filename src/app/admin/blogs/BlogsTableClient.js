@@ -132,7 +132,7 @@ export default function BlogsTableClient({
             header: 'Author',
             accessor: 'author.name',
             tdClassName: 'text-xs text-slate-300 font-mono',
-            render: (blog) => blog.author?.name || 'Tripdhara Editorial'
+            render: (blog) => blog.author?.name || 'PahadiGo Editorial'
         },
         {
             header: 'Tags',
@@ -275,7 +275,7 @@ export default function BlogsTableClient({
                 loading={loading}
                 loadingText="Querying Editorial Core..."
                 emptyText={searchQuery ? 'No blogs match your search query.' : 'No publications found in this vector.'}
-                exportFilename="tripdhara_blogs_export"
+                exportFilename="pahadigo_blogs_export"
 
                 // Server-side Pagination
                 totalItems={total}

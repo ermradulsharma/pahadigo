@@ -5,7 +5,7 @@ import PageHero from '@/app/components/PageHero.js';
 import { createMetadata } from '@/core/Helpers/metadata.js';
 
 export const metadata = createMetadata({
-    title: 'Travel & Vehicle Rental Services | Tripdhara',
+    title: 'Travel & Vehicle Rental Services | PahadiGo',
     description: 'Rent self-drive cars (Thar, Scorpio), adventure motorcycles (Royal Enfield Himalayan, Classic, XPulse), or book chauffeur-driven mountain SUVs across Uttarakhand and Himachal.',
     path: '/rental',
     image: '/img/images/og-banner.png',
@@ -21,7 +21,7 @@ export const metadata = createMetadata({
 });
 
 export default function RentalPage() {
-    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
     const schemaJsonLd = {
         '@context': 'https://schema.org',
@@ -48,7 +48,7 @@ export default function RentalPage() {
                 'name': 'Himalayan Mountain Travel & Vehicle Rentals',
                 'provider': {
                     '@type': 'TravelAgency',
-                    'name': 'Tripdhara',
+                    'name': 'PahadiGo',
                     'url': siteUrl,
                     'telephone': '+91-7017288052'
                 },
@@ -161,7 +161,7 @@ export default function RentalPage() {
                     <div className="lg:col-span-5 relative">
                         <div className="relative h-[380px] sm:h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                             <Image
-                                src="/img/images/tripdhara_car.png"
+                                src="/img/images/pahadigo_car.png"
                                 alt="Self Drive Car Rental Uttarakhand"
                                 fill
                                 priority
@@ -184,7 +184,7 @@ export default function RentalPage() {
                     <div className="lg:col-span-5 order-2 lg:order-1 relative">
                         <div className="relative h-[380px] sm:h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                             <Image
-                                src="/img/images/tripdhara_bike.png"
+                                src="/img/images/pahadigo_bike.png"
                                 alt="Adventure Bike Rental Royal Enfield Himalayan"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -297,7 +297,7 @@ export default function RentalPage() {
                     <div className="lg:col-span-5 relative">
                         <div className="relative h-[380px] sm:h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                             <Image
-                                src="/img/images/tripdhara_chauffer_car.png"
+                                src="/img/images/pahadigo_chauffer_car.png"
                                 alt="Premium Chauffeur Driven SUV Mountain Cabs"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 40vw"

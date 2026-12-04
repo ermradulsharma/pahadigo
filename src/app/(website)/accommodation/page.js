@@ -5,8 +5,8 @@ import PageHero from '@/app/components/PageHero.js';
 import { createMetadata } from '@/core/Helpers/metadata.js';
 
 export const metadata = createMetadata({
-    title: 'Mountain Accommodations | Tripdhara',
-    description: 'Book verified local homestays, boutique hotels, and riverside luxury camping in Uttarakhand and Himachal Pradesh with Tripdhara.',
+    title: 'Mountain Accommodations | PahadiGo',
+    description: 'Book verified local homestays, boutique hotels, and riverside luxury camping in Uttarakhand and Himachal Pradesh with PahadiGo.',
     path: '/accommodation',
     image: '/img/images/og-banner.png',
     keywords: [
@@ -64,7 +64,7 @@ const ACCOMMODATION_SECTIONS = [
             href: '/packages?category=homestay'
         },
         image: {
-            src: '/img/images/tripdhara_homestay.png',
+            src: '/img/images/pahadigo_homestay.png',
             alt: 'Traditional Himalayan Homestay',
             tag: 'Verified Host',
             title: 'Organic Mountain Living',
@@ -110,7 +110,7 @@ const ACCOMMODATION_SECTIONS = [
             href: '/packages?category=hotel'
         },
         image: {
-            src: '/img/images/tripdhara_hotel.png',
+            src: '/img/images/pahadigo_hotel.png',
             alt: 'Independent Valley-View Hotel',
             tag: 'Premium Partner',
             title: 'Panoramic Valley Panoramas',
@@ -156,7 +156,7 @@ const ACCOMMODATION_SECTIONS = [
             href: '/packages?category=camping'
         },
         image: {
-            src: '/img/images/tripdhara_camping.png',
+            src: '/img/images/pahadigo_camping.png',
             alt: 'Riverside & Alpine Camping',
             tag: 'Eco Adventure',
             title: 'Wilderness Glamping',
@@ -166,7 +166,7 @@ const ACCOMMODATION_SECTIONS = [
 ];
 
 export default function AccommodationPage() {
-    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
     const schemaJsonLd = {
         '@context': 'https://schema.org',
@@ -193,7 +193,7 @@ export default function AccommodationPage() {
                 'name': 'Himalayan Stays & Accommodations',
                 'provider': {
                     '@type': 'TravelAgency',
-                    'name': 'Tripdhara',
+                    'name': 'PahadiGo',
                     'url': siteUrl,
                     'telephone': '+91-7017288052'
                 },

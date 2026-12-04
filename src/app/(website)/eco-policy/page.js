@@ -19,19 +19,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Responsible Tourism & Himalayan Eco-Policy - Leave No Trace | Tripdhara',
-    description: 'Official Eco-Tourism Policy of Tripdhara adhering to National Green Tribunal (NGT) directives, Forest Department conservation, and the 7 Principles of Leave No Trace.',
+    title: 'Responsible Tourism & Himalayan Eco-Policy - Leave No Trace | PahadiGo',
+    description: 'Official Eco-Tourism Policy of PahadiGo adhering to National Green Tribunal (NGT) directives, Forest Department conservation, and the 7 Principles of Leave No Trace.',
     keywords: [
-        'Tripdhara Eco Tourism Policy',
+        'PahadiGo Eco Tourism Policy',
         'Himalayan Leave No Trace Guidelines',
         'Plastic Free Trekking Uttarakhand',
         'NGT Eco Sensitive Zone Rules'
     ],
     openGraph: {
-        title: 'Himalayan Eco-Tourism & Conservation Policy | Tripdhara',
+        title: 'Himalayan Eco-Tourism & Conservation Policy | PahadiGo',
         description: 'Sustainable mountain travel practices, zero single-use plastic mandate, alpine meadow preservation, and campfire restrictions.',
-        url: 'https://tripdhara.in/eco-policy',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/eco-policy',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -134,9 +134,9 @@ export default async function EcoPolicyPage() {
                                         <span>Green Himalayas Desk</span>
                                     </div>
                                     <p className="text-xs text-gray-600">Report trail pollution or unsustainable vendor practices.</p>
-                                    <a href="mailto:eco@tripdhara.com" className="mt-2.5 flex items-center text-xs font-bold text-emerald-700 hover:text-emerald-800">
+                                    <a href="mailto:eco@pahadigo.co.in" className="mt-2.5 flex items-center text-xs font-bold text-emerald-700 hover:text-emerald-800">
                                         <Mail className="w-3.5 h-3.5 mr-1.5" />
-                                        eco@tripdhara.com
+                                        eco@pahadigo.co.in
                                     </a>
                                 </div>
                             </div>
@@ -156,7 +156,7 @@ export default async function EcoPolicyPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                The Himalayas are biologically diverse, culturally sacred, and ecologically fragile. In accordance with the <strong>Environment (Protection) Act 1986</strong> and National Green Tribunal (NGT) mandates, Tripdhara requires every traveler, homestay host, fleet driver, and trek guide to uphold the global <strong>&ldquo;Leave No Trace&rdquo; (LNT)</strong> standard.
+                                The Himalayas are biologically diverse, culturally sacred, and ecologically fragile. In accordance with the <strong>Environment (Protection) Act 1986</strong> and National Green Tribunal (NGT) mandates, PahadiGo requires every traveler, homestay host, fleet driver, and trek guide to uphold the global <strong>&ldquo;Leave No Trace&rdquo; (LNT)</strong> standard.
                             </p>
                         </section>
 
@@ -174,7 +174,7 @@ export default async function EcoPolicyPage() {
                                 Under Uttarakhand Plastic Waste Management Rules, disposable plastic water bottles and single-use wrappers are strictly banned on high-altitude trails:
                             </p>
                             <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 space-y-2 mb-4">
-                                <p><strong>Mandatory Reusable Gear:</strong> All trekkers must carry insulated hydration flasks or reusable water bladders. Natural spring water filtered through gravity filters is provided at every Tripdhara basecamp free of charge.</p>
+                                <p><strong>Mandatory Reusable Gear:</strong> All trekkers must carry insulated hydration flasks or reusable water bladders. Natural spring water filtered through gravity filters is provided at every PahadiGo basecamp free of charge.</p>
                                 <p><strong>Pack It In, Pack It Out:</strong> Any non-biodegradable trash (snack wrappers, batteries, wet wipes) must be brought back to basecamp for segregated recycling.</p>
                             </div>
                         </section>

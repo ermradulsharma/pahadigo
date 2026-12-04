@@ -122,7 +122,7 @@ function LoginForm() {
                         </div>
                     </div>
                     <h1 className="text-4xl font-bold text-white tracking-tighter mb-2">
-                        Tripdhara<span className="text-indigo-500">.</span>
+                        PahadiGo<span className="text-indigo-500">.</span>
                     </h1>
                     <div className="flex items-center gap-2">
                         <div className="h-[1px] w-8 bg-white/10"></div>
@@ -179,7 +179,7 @@ function LoginForm() {
                                                 onChange={(e) => setEmail(e.target.value)}
                                                 type="email"
                                                 autoComplete="email"
-                                                placeholder="admin@tripdhara.in"
+                                                placeholder="admin@pahadigo.co.in"
                                                 className="block w-full pl-11 pr-4 py-3 bg-black/40 border border-white/5 rounded-2xl text-sm text-white placeholder:text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all"
                                             />
                                         </div>
@@ -317,7 +317,7 @@ function LoginForm() {
                                                 onChange={(e) => setEmail(e.target.value)}
                                                 type="email"
                                                 autoComplete="email"
-                                                placeholder="admin@tripdhara.in"
+                                                placeholder="admin@pahadigo.co.in"
                                                 className="block w-full pl-11 pr-4 py-3 bg-black/40 border border-white/5 rounded-2xl text-sm text-white placeholder:text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all"
                                             />
                                         </div>

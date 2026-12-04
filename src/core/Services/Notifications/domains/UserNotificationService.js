@@ -18,7 +18,7 @@ export class UserNotificationService {
                 FCM_TOKEN: details.fcmToken,
 
                 UPDATE_TIME: details?.updatedAt || '',
-                SECURITY_URL: 'https://tripdhara.com/security'
+                SECURITY_URL: 'https://pahadigo.co.in/security'
             }
             const html = await renderTemplate(NOTIFICATION.TEMPLATE.USER.PROFILE.UPDATED, account);
             await NotificationDispatcher.dispatch({

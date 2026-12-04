@@ -219,7 +219,7 @@ export default function PackageItemClientWrapper({ initialItem = null, itemId })
                                 <div className="flex items-center gap-4 bg-white/5 p-4 rounded-xl border border-white/5">
                                     <div className="flex-1">
                                         <label className="block text-[10px] font-mono font-bold text-slate-300 uppercase tracking-widest mb-1">Network Transmission (Status)</label>
-                                        <p className="text-xs text-slate-500">Toggle whether this package node is active and visible on Tripdhara.</p>
+                                        <p className="text-xs text-slate-500">Toggle whether this package node is active and visible on PahadiGo.</p>
                                     </div>
                                     <button
                                         type="button"

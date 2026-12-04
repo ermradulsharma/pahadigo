@@ -218,7 +218,7 @@ class NotificationService {
     }
 
     async sendLoginAlertSMS(phone, details) {
-        const message = `Tripdhara Alert: Your account was logged in from ${details.device} (${details.location}) at ${details.loginTime}. If this wasn't you, please secure your account.`;
+        const message = `PahadiGo Alert: Your account was logged in from ${details.device} (${details.location}) at ${details.loginTime}. If this wasn't you, please secure your account.`;
         return await this.sendSMS(phone, message);
     }
 
@@ -439,7 +439,7 @@ class NotificationService {
     async sendNewsletterWelcomeEmail(email) {
         try {
             const html = await renderTemplate('Emails/newsletter.html', {});
-            await this._sendEmailHelper({ to: email, subject: `Welcome to the Tripdhara Newsletter!`, html: html });
+            await this._sendEmailHelper({ to: email, subject: `Welcome to the PahadiGo Newsletter!`, html: html });
             return true;
         } catch (error) {
             getLogger().error({ err: error }, "[NotificationService] sendNewsletterWelcomeEmail Error");
@@ -630,7 +630,7 @@ class NotificationService {
             if (!user) return false;
             const userName = user.name || user.email || 'A user';
             const locationStr = alert?.location?.address ? alert.location.address : (alert?.location?.latitude && alert?.location?.longitude ? `Lat: ${alert.location.latitude}, Long: ${alert.location.longitude}` : 'Unknown Location');
-            const message = `EMERGENCY ALERT! ${userName} has triggered an SOS alert on Tripdhara. Location: ${locationStr}. Please check on them immediately.`;
+            const message = `EMERGENCY ALERT! ${userName} has triggered an SOS alert on PahadiGo. Location: ${locationStr}. Please check on them immediately.`;
             const contacts = Array.isArray(user.emergencyContacts) ? user.emergencyContacts : [];
 
             // Dispatch all SMS and push notifications concurrently
@@ -690,7 +690,7 @@ class NotificationService {
             await this._sendEmailHelper({
                 to: email,
                 subject: `Invoice for Booking ${booking.bookingCode}`,
-                html: `<p>Dear user,</p><p>Please find attached the invoice for your booking <strong>${booking.bookingCode}</strong>.</p><p>Thank you,<br/>Tripdhara Team</p>`,
+                html: `<p>Dear user,</p><p>Please find attached the invoice for your booking <strong>${booking.bookingCode}</strong>.</p><p>Thank you,<br/>PahadiGo Team</p>`,
                 attachments: [
                     {
                         filename: `Invoice_${booking.bookingCode}.pdf`,

@@ -21,11 +21,11 @@ import {
 import createMetadata from '@/core/Helpers/metadata.js';
 
 export const metadata = createMetadata({
-    title: 'Earn with Tripdhara - Self-Employment & Income Platform for Himalayan Locals',
-    description: 'Monetize your commercial cab, homestay, bike rental, rafting setup, or guiding skills with Tripdhara. 0% listing fee, direct traveler bookings, and guaranteed weekly bank payouts.',
+    title: 'Earn with PahadiGo - Self-Employment & Income Platform for Himalayan Locals',
+    description: 'Monetize your commercial cab, homestay, bike rental, rafting setup, or guiding skills with PahadiGo. 0% listing fee, direct traveler bookings, and guaranteed weekly bank payouts.',
     path: '/careers',
     keywords: [
-        'Earn with Tripdhara',
+        'Earn with PahadiGo',
         'Himachal Cab Driver Registration',
         'Homestay Earning Platform',
         'Rishikesh Rafting Partner',
@@ -109,7 +109,7 @@ const howItWorks = [
     }
 ];
 
-export default function EarnWithTripdharaPage() {
+export default function EarnWithPahadiGoPage() {
     return (
         <div className="bg-gray-50 min-h-screen font-sans selection:bg-primary-500 selection:text-white">
 
@@ -117,7 +117,7 @@ export default function EarnWithTripdharaPage() {
             <header className="relative pt-36 pb-24 lg:pt-48 lg:pb-32 overflow-hidden bg-gray-950 text-white">
                 <Image
                     src="/img/background.png"
-                    alt="Earn with Tripdhara"
+                    alt="Earn with PahadiGo"
                     fill
                     priority
                     loading="eager"
@@ -139,7 +139,7 @@ export default function EarnWithTripdharaPage() {
                     </h1>
 
                     <p className="text-base sm:text-xl text-gray-200 max-w-3xl mx-auto font-medium leading-relaxed mb-10">
-                        Tripdhara is the dedicated Himalayan travel network that empowers mountain drivers, homestay families, bike fleet owners, and adventure operators to connect directly with travelers and earn dignified, sustainable livelihoods.
+                        PahadiGo is the dedicated Himalayan travel network that empowers mountain drivers, homestay families, bike fleet owners, and adventure operators to connect directly with travelers and earn dignified, sustainable livelihoods.
                     </p>
 
                     <div className="flex flex-wrap items-center justify-center gap-4">
@@ -151,7 +151,7 @@ export default function EarnWithTripdharaPage() {
                             <ArrowRight className="w-5 h-5" />
                         </Link>
                         <a
-                            href="https://wa.me/917017288052?text=Hello%20Tripdhara!%20I%20want%20to%20register%20and%20start%20earning%20with%20my%20vehicle/homestay."
+                            href="https://wa.me/917017288052?text=Hello%20PahadiGo!%20I%20want%20to%20register%20and%20start%20earning%20with%20my%20vehicle/homestay."
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-2xl font-bold backdrop-blur-md transition-all flex items-center gap-2 text-sm"
@@ -203,7 +203,7 @@ export default function EarnWithTripdharaPage() {
                             Self-Employment Opportunities
                         </span>
                         <h2 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight font-display mb-4">
-                            6 Ways to Earn with Tripdhara
+                            6 Ways to Earn with PahadiGo
                         </h2>
                         <p className="text-gray-600 text-base sm:text-lg">
                             Whether you own a commercial cab, extra rooms, two-wheelers, or outdoor adventure licenses, there is a dedicated earning model for you.
@@ -310,7 +310,7 @@ export default function EarnWithTripdharaPage() {
                                     <ArrowRight className="w-4 h-4" />
                                 </Link>
                                 <a
-                                    href="https://wa.me/917017288052?text=Hello%20Tripdhara!%20I%20want%20to%20register%20as%20a%20local%20earning%20partner."
+                                    href="https://wa.me/917017288052?text=Hello%20PahadiGo!%20I%20want%20to%20register%20as%20a%20local%20earning%20partner."
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-xl transition-all flex items-center gap-2"
@@ -337,10 +337,10 @@ export default function EarnWithTripdharaPage() {
                                 Call Helpline: +91 7017288052
                             </a>
                             <a
-                                href="mailto:contact@tripdhara.com"
+                                href="mailto:contact@pahadigo.co.in"
                                 className="text-xs font-semibold text-gray-300 hover:text-white block transition-colors"
                             >
-                                contact@tripdhara.com
+                                contact@pahadigo.co.in
                             </a>
                         </div>
                     </div>

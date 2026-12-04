@@ -20,19 +20,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Cancellation & Weather Policy - Indian Govt Compliant | Tripdhara',
-    description: 'Official Cancellation Policy of Tripdhara in strict compliance with Consumer Protection Act 2019, E-Commerce Rules 2020, and Section 56 Indian Contract Act 1872.',
+    title: 'Cancellation & Weather Policy - Indian Govt Compliant | PahadiGo',
+    description: 'Official Cancellation Policy of PahadiGo in strict compliance with Consumer Protection Act 2019, E-Commerce Rules 2020, and Section 56 Indian Contract Act 1872.',
     keywords: [
-        'Tripdhara Cancellation Policy',
+        'PahadiGo Cancellation Policy',
         'Himalayan Weather Refund Policy',
         'Char Dham Road Closure Refund',
         'Uttarakhand Travel Cancellation Slabs'
     ],
     openGraph: {
-        title: 'Cancellation & Weather Policy | Tripdhara',
+        title: 'Cancellation & Weather Policy | PahadiGo',
         description: 'Statutory cancellation terms, weather disruption refunds, and mountain travel guarantees.',
-        url: 'https://tripdhara.in/cancellation',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/cancellation',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -75,8 +75,8 @@ export default async function CancellationPolicyPage() {
                         description: 'Official statutory cancellation policy and weather guarantees for Himalayan travel services.',
                         publisher: {
                             '@type': 'Organization',
-                            name: 'Tripdhara Travel & Rentals India',
-                            url: 'https://tripdhara.in'
+                            name: 'PahadiGo Travel & Rentals India',
+                            url: 'https://pahadigo.co.in'
                         }
                     })
                 }}
@@ -189,7 +189,7 @@ export default async function CancellationPolicyPage() {
                                             Under Section 56 of the <strong>Indian Contract Act, 1872</strong>, contracts become void when performance becomes impossible due to unforeseen natural disasters or statutory government bans.
                                         </p>
                                         <p className="text-gray-600 leading-relaxed mb-6">
-                                            Traveling across Himalayan passes (Uttarakhand Char Dham routes, Chopta, Auli, Spiti Valley, Leh-Ladakh) involves exposure to sudden weather disruptions. Tripdhara provides full statutory protection:
+                                            Traveling across Himalayan passes (Uttarakhand Char Dham routes, Chopta, Auli, Spiti Valley, Leh-Ladakh) involves exposure to sudden weather disruptions. PahadiGo provides full statutory protection:
                                         </p>
                                         <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 sm:p-6 text-emerald-950">
                                             <div className="flex items-start space-x-3">
@@ -322,7 +322,7 @@ export default async function CancellationPolicyPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Commercial tourist vehicles operated by Tripdhara undergo rigorous mechanical fitness inspections:
+                                            Commercial tourist vehicles operated by PahadiGo undergo rigorous mechanical fitness inspections:
                                         </p>
                                         <ul className="space-y-3 text-sm text-gray-700">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
@@ -361,7 +361,7 @@ export default async function CancellationPolicyPage() {
                                             <div className="bg-primary-50/50 rounded-2xl p-5 border border-primary-100">
                                                 <h4 className="font-bold text-gray-900 mb-1 text-sm">Turnaround Time (SLA)</h4>
                                                 <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                                                    Refund requests are processed by Tripdhara within <strong>24 hours</strong> of cancellation approval. Credits reflect in the user&apos;s bank account within <strong>3 to 7 business days</strong> depending on banking channels.
+                                                    Refund requests are processed by PahadiGo within <strong>24 hours</strong> of cancellation approval. Credits reflect in the user&apos;s bank account within <strong>3 to 7 business days</strong> depending on banking channels.
                                                 </p>
                                             </div>
                                         </div>
@@ -388,7 +388,7 @@ export default async function CancellationPolicyPage() {
                                             <div className="relative z-10 grid sm:grid-cols-2 gap-6">
                                                 <div>
                                                     <div className="text-xs font-bold text-primary-400 uppercase tracking-wider mb-2">Emergency Desk</div>
-                                                    <h3 className="text-xl font-bold text-white mb-2">Tripdhara Travel Desk</h3>
+                                                    <h3 className="text-xl font-bold text-white mb-2">PahadiGo Travel Desk</h3>
                                                     <div className="space-y-2 text-sm text-gray-300">
                                                         <div className="flex items-center space-x-2">
                                                             <MapPin className="w-4 h-4 text-primary-400 shrink-0" />
@@ -396,7 +396,7 @@ export default async function CancellationPolicyPage() {
                                                         </div>
                                                         <div className="flex items-center space-x-2">
                                                             <Mail className="w-4 h-4 text-primary-400 shrink-0" />
-                                                            <span>support@tripdhara.com</span>
+                                                            <span>support@pahadigo.co.in</span>
                                                         </div>
                                                     </div>
                                                 </div>

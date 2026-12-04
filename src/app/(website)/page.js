@@ -1,14 +1,14 @@
 import api from '@/core/Api/public/index.js';
 import ClientHome from './ClientHome.js';
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
 export const metadata = {
     metadataBase: new URL(siteUrl),
-    title: 'Tripdhara - Premier Himalayan Travel: Tour Packages, Mountain Cabs & Homestays',
-    description: 'Explore the Himalayas with Tripdhara. Book verified Himachal tour packages, Spiti Valley cab rentals, Kasol homestays, Leh-Ladakh bike trips, Uttarakhand trekking, and Kashmir tour packages at best prices.',
+    title: 'PahadiGo - Premier Himalayan Travel: Tour Packages, Mountain Cabs & Homestays',
+    description: 'Explore the Himalayas with PahadiGo. Book verified Himachal tour packages, Spiti Valley cab rentals, Kasol homestays, Leh-Ladakh bike trips, Uttarakhand trekking, and Kashmir tour packages at best prices.',
     keywords: [
-        'Tripdhara',
+        'PahadiGo',
         'Himalayan Tour Packages',
         'Himachal Tour Packages',
         'Manali Tour Packages',
@@ -27,23 +27,23 @@ export const metadata = {
         'Trekking in Himalayas',
         'Mountain Cab Booking India'
     ],
-    authors: [{ name: 'Tripdhara Travel Platform', url: siteUrl }],
-    creator: 'Tripdhara',
-    publisher: 'Tripdhara',
+    authors: [{ name: 'PahadiGo Travel Platform', url: siteUrl }],
+    creator: 'PahadiGo',
+    publisher: 'PahadiGo',
     alternates: {
         canonical: '/',
     },
     openGraph: {
-        title: 'Tripdhara - Premier Himalayan Travel: Packages, Cabs, Homestays & Treks',
+        title: 'PahadiGo - Premier Himalayan Travel: Packages, Cabs, Homestays & Treks',
         description: 'Book verified Himalayan tour packages, mountain cab rentals for Spiti & Leh, cozy homestays in Kasol & Manali, and trekking across Himachal, Uttarakhand, Kashmir, Ladakh & Northeast India.',
         url: siteUrl,
-        siteName: 'Tripdhara',
+        siteName: 'PahadiGo',
         images: [
             {
                 url: '/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'Tripdhara Himalayan Travel Platform',
+                alt: 'PahadiGo Himalayan Travel Platform',
             },
         ],
         locale: 'en_IN',
@@ -51,10 +51,10 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Tripdhara - Himalayan Tour Packages, Mountain Cabs & Homestays',
+        title: 'PahadiGo - Himalayan Tour Packages, Mountain Cabs & Homestays',
         description: 'Book verified Himalayan tour packages, Spiti & Leh cabs, and mountain homestays at best prices.',
         images: ['/logo.png'],
-        creator: '@Tripdhara',
+        creator: '@PahadiGo',
     },
     robots: {
         index: true,
@@ -75,11 +75,11 @@ const jsonLdData = {
         {
             '@type': 'TravelAgency',
             '@id': `${siteUrl}/#organization`,
-            'name': 'Tripdhara',
+            'name': 'PahadiGo',
             'url': siteUrl,
             'logo': `${siteUrl}/logo.png`,
             'image': `${siteUrl}/logo.png`,
-            'description': 'Tripdhara is India’s premier Himalayan travel platform offering verified mountain tour packages, cab rentals for high-altitude passes, authentic homestays, and trekking expeditions across Himachal Pradesh, Uttarakhand, Leh-Ladakh, Kashmir, and Northeast India.',
+            'description': 'PahadiGo is India’s premier Himalayan travel platform offering verified mountain tour packages, cab rentals for high-altitude passes, authentic homestays, and trekking expeditions across Himachal Pradesh, Uttarakhand, Leh-Ladakh, Kashmir, and Northeast India.',
             'address': {
                 '@type': 'PostalAddress',
                 'addressRegion': 'Himachal Pradesh & Uttarakhand',
@@ -112,14 +112,14 @@ const jsonLdData = {
             ],
             'priceRange': '₹₹',
             'sameAs': [
-                'https://github.com/tripdhara/tripdhara-web'
+                'https://github.com/ermradulsharma/pahadigo'
             ]
         },
         {
             '@type': 'WebSite',
             '@id': `${siteUrl}/#website`,
             'url': siteUrl,
-            'name': 'Tripdhara',
+            'name': 'PahadiGo',
             'publisher': { '@id': `${siteUrl}/#organization` },
             'potentialAction': {
                 '@type': 'SearchAction',
@@ -133,10 +133,10 @@ const jsonLdData = {
             'mainEntity': [
                 {
                     '@type': 'Question',
-                    'name': 'How to book a cab from Manali to Spiti Valley on Tripdhara?',
+                    'name': 'How to book a cab from Manali to Spiti Valley on PahadiGo?',
                     'acceptedAnswer': {
                         '@type': 'Answer',
-                        'text': 'Bottom Line Up Front (BLUF): You can book verified SUVs (Innova/Sumo) or Tempo Travellers directly on Tripdhara with transparent per-day pricing, licensed local drivers, and instant booking confirmation.'
+                        'text': 'Bottom Line Up Front (BLUF): You can book verified SUVs (Innova/Sumo) or Tempo Travellers directly on PahadiGo with transparent per-day pricing, licensed local drivers, and instant booking confirmation.'
                     }
                 },
                 {
@@ -144,15 +144,15 @@ const jsonLdData = {
                     'name': 'What are the best tour packages for Himachal Pradesh?',
                     'acceptedAnswer': {
                         '@type': 'Answer',
-                        'text': 'Tripdhara offers curated tour packages including 5-Day Manali Adventure, 7-Day Complete Spiti Circuit, Kasol Riverside Camping, and Shimla Heritage packages.'
+                        'text': 'PahadiGo offers curated tour packages including 5-Day Manali Adventure, 7-Day Complete Spiti Circuit, Kasol Riverside Camping, and Shimla Heritage packages.'
                     }
                 },
                 {
                     '@type': 'Question',
-                    'name': 'Are homestays listed on Tripdhara verified?',
+                    'name': 'Are homestays listed on PahadiGo verified?',
                     'acceptedAnswer': {
                         '@type': 'Answer',
-                        'text': 'Yes, all homestays on Tripdhara undergo strict physical verification for safety, hygiene, authentic local host experience, and reliable Wi-Fi.'
+                        'text': 'Yes, all homestays on PahadiGo undergo strict physical verification for safety, hygiene, authentic local host experience, and reliable Wi-Fi.'
                     }
                 }
             ]

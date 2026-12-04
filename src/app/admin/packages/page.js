@@ -1,7 +1,7 @@
 import PackagesClientWrapper from './PackagesClientWrapper.js';
 
 export const metadata = {
-    title: 'Packages Inventory | Tripdhara Admin',
+    title: 'Packages Inventory | PahadiGo Admin',
     description: 'Manage platform packages and inventory.'
 };
 

@@ -19,19 +19,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Grievance Redressal Policy - IT Rules 2021 & CPA 2020 | Tripdhara',
-    description: 'Official Statutory Grievance Redressal Policy of Tripdhara in compliance with Information Technology Rules 2021 and Consumer Protection E-Commerce Rules 2020.',
+    title: 'Grievance Redressal Policy - IT Rules 2021 & CPA 2020 | PahadiGo',
+    description: 'Official Statutory Grievance Redressal Policy of PahadiGo in compliance with Information Technology Rules 2021 and Consumer Protection E-Commerce Rules 2020.',
     keywords: [
-        'Tripdhara Grievance Officer',
+        'PahadiGo Grievance Officer',
         'Travel Grievance Redressal Mechanism',
         'IT Rules 2021 Grievance Officer',
         'National Consumer Helpline Travel Escalation'
     ],
     openGraph: {
-        title: 'Grievance Redressal Policy | Tripdhara',
+        title: 'Grievance Redressal Policy | PahadiGo',
         description: 'Statutory grievance officer details, escalation matrix, and resolution timelines for Himalayan travelers.',
-        url: 'https://tripdhara.in/grievance',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/grievance',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -134,7 +134,7 @@ export default async function GrievancePolicyPage() {
                                         <span>Grievance Officer</span>
                                     </div>
                                     <p className="text-xs font-semibold text-gray-900">Mr. Gaurav Sharma</p>
-                                    <p className="text-xs text-gray-600 mt-1">Tripdhara Experiences, Rajpur Road, Dehradun</p>
+                                    <p className="text-xs text-gray-600 mt-1">PahadiGo Experiences, Rajpur Road, Dehradun</p>
                                     <a href="tel:+917017288052" className="mt-3 flex items-center text-xs font-bold text-primary-700 hover:text-primary-800">
                                         <Phone className="w-3.5 h-3.5 mr-1.5" />
                                         +91 70172 88052
@@ -164,12 +164,12 @@ export default async function GrievancePolicyPage() {
                                         </h2>
                                     </div>
                                     <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                        In compliance with Rule 3(2) of the <strong>Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong>, and Rule 5(9) of the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong>, Tripdhara publishes this Grievance Redressal Mechanism to ensure transparent, accountable, and time-bound resolution of consumer disputes, service complaints, and vendor discrepancies.
+                                        In compliance with Rule 3(2) of the <strong>Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong>, and Rule 5(9) of the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong>, PahadiGo publishes this Grievance Redressal Mechanism to ensure transparent, accountable, and time-bound resolution of consumer disputes, service complaints, and vendor discrepancies.
                                     </p>
                                     <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs sm:text-sm text-amber-900 leading-relaxed flex items-start space-x-3">
                                         <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                                         <span>
-                                            Tripdhara is an intermediary platform connecting travelers with verified Himalayan local transport operators, homestay hosts, and adventure guides. Every complaint is tracked with a unique digital token ID until full resolution.
+                                            PahadiGo is an intermediary platform connecting travelers with verified Himalayan local transport operators, homestay hosts, and adventure guides. Every complaint is tracked with a unique digital token ID until full resolution.
                                         </span>
                                     </div>
                                 </section>
@@ -200,14 +200,14 @@ export default async function GrievancePolicyPage() {
                                         </div>
                                         <div className="p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-2">
                                             <p className="text-xs uppercase font-bold text-gray-500">Dedicated Grievance Email</p>
-                                            <a href="mailto:grievance@tripdhara.com" className="text-base font-bold text-primary-600 hover:underline">
-                                                grievance@tripdhara.com
+                                            <a href="mailto:grievance@pahadigo.co.in" className="text-base font-bold text-primary-600 hover:underline">
+                                                grievance@pahadigo.co.in
                                             </a>
-                                            <p className="text-xs text-gray-500">Cc: support@tripdhara.com</p>
+                                            <p className="text-xs text-gray-500">Cc: support@pahadigo.co.in</p>
                                         </div>
                                         <div className="p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-2">
                                             <p className="text-xs uppercase font-bold text-gray-500">Physical Nodal Office</p>
-                                            <p className="text-sm font-semibold text-gray-800">Tripdhara Himalayan Mobility</p>
+                                            <p className="text-sm font-semibold text-gray-800">PahadiGo Himalayan Mobility</p>
                                             <p className="text-xs text-gray-500">Rajpur Road, Jakhan, Dehradun, Uttarakhand - 248001</p>
                                         </div>
                                     </div>
@@ -231,7 +231,7 @@ export default async function GrievancePolicyPage() {
                                             <div>
                                                 <h4 className="font-bold text-gray-900 text-sm">Mandatory Acknowledgment SLA</h4>
                                                 <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
-                                                    Tripdhara generates a unique Ticket ID and acknowledges receipt of any consumer complaint within <strong>48 hours</strong> of receipt.
+                                                    PahadiGo generates a unique Ticket ID and acknowledges receipt of any consumer complaint within <strong>48 hours</strong> of receipt.
                                                 </p>
                                             </div>
                                         </div>
@@ -286,19 +286,19 @@ export default async function GrievancePolicyPage() {
                                                 <tr>
                                                     <td className="p-3.5 font-bold text-gray-900">Tier 1: Frontline Support</td>
                                                     <td className="p-3.5">Customer Care Desk</td>
-                                                    <td className="p-3.5 text-primary-600 font-medium">support@tripdhara.com</td>
+                                                    <td className="p-3.5 text-primary-600 font-medium">support@pahadigo.co.in</td>
                                                     <td className="p-3.5 font-semibold text-gray-800">24 to 72 Hours</td>
                                                 </tr>
                                                 <tr className="bg-primary-50/30">
                                                     <td className="p-3.5 font-bold text-primary-900">Tier 2: Statutory Officer</td>
                                                     <td className="p-3.5 font-semibold text-gray-900">Grievance Redressal Officer</td>
-                                                    <td className="p-3.5 text-primary-700 font-medium">grievance@tripdhara.com</td>
+                                                    <td className="p-3.5 text-primary-700 font-medium">grievance@pahadigo.co.in</td>
                                                     <td className="p-3.5 font-bold text-primary-800">Max 15 Days</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="p-3.5 font-bold text-gray-900">Tier 3: Executive Review</td>
                                                     <td className="p-3.5">Appellate Compliance Board</td>
-                                                    <td className="p-3.5 text-gray-700 font-medium">legal@tripdhara.com</td>
+                                                    <td className="p-3.5 text-gray-700 font-medium">legal@pahadigo.co.in</td>
                                                     <td className="p-3.5 font-semibold text-gray-800">Binding Final Decision</td>
                                                 </tr>
                                             </tbody>

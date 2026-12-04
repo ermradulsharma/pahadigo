@@ -1,6 +1,6 @@
-# Tripdhara Engineering Guidelines
+# PahadiGo Engineering Guidelines
 
-Project: **Tripdhara** (`tripdhara-web`) — Travel & Booking Platform (Next.js 16+ Web Admin/Public SSR + `/api/v1/` Mobile APIs for Traveller & Vendor apps).
+Project: **PahadiGo** (`pahadigo`) — Travel & Booking Platform (Next.js 16+ Web Admin/Public SSR + `/api/v1/` Mobile APIs for Traveller & Vendor apps).
 
 ## Core Invariants
 - **Stack**: Next.js 16+ (App Router), React 19, Tailwind CSS v4 (`src/app/globals.css`), MongoDB (Mongoose 9), Upstash Redis & QStash, Razorpay, Cloudinary, Cloudflare R2, Pino, Zod v4.

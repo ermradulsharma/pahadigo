@@ -20,19 +20,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Vehicle Rental & Security Deposit Policy - MVA 1988 | Tripdhara',
-    description: 'Official Vehicle Rental & Security Deposit Policy of Tripdhara in compliance with Motor Vehicles Act 1988, Rent a Cab Scheme 1989, and Rent a Motorcycle Scheme 1997.',
+    title: 'Vehicle Rental & Security Deposit Policy - MVA 1988 | PahadiGo',
+    description: 'Official Vehicle Rental & Security Deposit Policy of PahadiGo in compliance with Motor Vehicles Act 1988, Rent a Cab Scheme 1989, and Rent a Motorcycle Scheme 1997.',
     keywords: [
-        'Tripdhara Bike Rental Policy',
+        'PahadiGo Bike Rental Policy',
         'Uttarakhand Bike Rental Security Deposit',
         'MVA 1988 Self Drive Terms',
         'Rishikesh Motorcycle Rental Rules'
     ],
     openGraph: {
-        title: 'Vehicle Rental & Deposit Policy | Tripdhara',
+        title: 'Vehicle Rental & Deposit Policy | PahadiGo',
         description: 'Comprehensive guidelines on documentation, 24-hour UPI deposit refunds, level-to-level fuel, speed limits, and traffic challans.',
-        url: 'https://tripdhara.in/rental-policy',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/rental-policy',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -236,7 +236,7 @@ export default async function RentalPolicyPage() {
                                 </h2>
                             </div>
                             <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                                Tripdhara operates on a 100% fair <strong>Level-to-Level Fuel Policy</strong>. The vehicle is provided with a recorded quantity of fuel (digitally documented on your Handover Inspection Sheet). The renter must return the vehicle at the exact same fuel level:
+                                PahadiGo operates on a 100% fair <strong>Level-to-Level Fuel Policy</strong>. The vehicle is provided with a recorded quantity of fuel (digitally documented on your Handover Inspection Sheet). The renter must return the vehicle at the exact same fuel level:
                             </p>
                             <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-600">
                                 <li>No refund or credit is issued for fuel returned in excess of the handover level.</li>

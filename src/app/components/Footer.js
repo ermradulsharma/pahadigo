@@ -25,7 +25,7 @@ export default function Footer() {
             const data = await res.json();
 
             if (res.ok) {
-                toast(data.message || 'Subscribed successfully to Tripdhara newsletter!', 'success');
+                toast(data.message || 'Subscribed successfully to PahadiGo newsletter!', 'success');
                 setEmail('');
             } else {
                 toast('Failed to subscribe. Please try again.', 'error');
@@ -45,7 +45,7 @@ export default function Footer() {
                     <div className="col-span-2 md:col-span-1 space-y-3">
                         <Link href="/" className="inline-block">
                             <span className="text-2xl font-bold font-display text-white">
-                                Trip<span className="text-primary-500">dhara</span>
+                                Pahadi<span className="text-primary-500">Go</span>
                             </span>
                         </Link>
                         <p className="text-gray-300 text-sm leading-relaxed max-w-sm">
@@ -64,7 +64,7 @@ export default function Footer() {
                                 </svg>
                             </a>
                             <a
-                                href="https://instagram.com/tripdhara"
+                                href="https://instagram.com/pahadigo"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
@@ -75,7 +75,7 @@ export default function Footer() {
                                 </svg>
                             </a>
                             <a
-                                href="https://youtube.com/@tripdhara"
+                                href="https://youtube.com/@pahadigo"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="YouTube"
@@ -86,7 +86,7 @@ export default function Footer() {
                                 </svg>
                             </a>
                             <a
-                                href="https://facebook.com/tripdhara"
+                                href="https://facebook.com/pahadigo"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Facebook"
@@ -180,7 +180,7 @@ export default function Footer() {
                         <Link href="/shipping" className="hover:text-white transition-colors">Shipping</Link>
                     </div>
                     <p className="shrink-0 text-center md:text-end text-[11px] text-gray-400">
-                        &copy; {new Date().getFullYear()} <Link href="/" className="font-semibold text-gray-200 hover:text-primary-400 transition-colors">Trip<span className="text-primary-500">dhara</span></Link>. All rights reserved.
+                        &copy; {new Date().getFullYear()} <Link href="/" className="font-semibold text-gray-200 hover:text-primary-400 transition-colors">Pahadi<span className="text-primary-500">Go</span></Link>. All rights reserved.
                     </p>
                 </div>
             </div>

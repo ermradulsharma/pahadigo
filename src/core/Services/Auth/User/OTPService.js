@@ -19,12 +19,12 @@ class OTPService {
         const config = await getAppConfig();
         const testIdentifiersConfig = config.secrets?.test_identifiers;
         const allowedTestAccounts = new Set([
-            'reviewer@tripdhara.in',
-            'tester@tripdhara.in',
-            'apple@tripdhara.in',
-            'google@tripdhara.in',
-            'facebook@tripdhara.in',
-            'test@tripdhara.in',
+            'reviewer@pahadigo.co.in',
+            'tester@pahadigo.co.in',
+            'apple@pahadigo.co.in',
+            'google@pahadigo.co.in',
+            'facebook@pahadigo.co.in',
+            'test@pahadigo.co.in',
             '+919999999999',
             '+918888888888',
             '9999999999',
@@ -32,7 +32,7 @@ class OTPService {
             ...(testIdentifiersConfig ? testIdentifiersConfig.split(',').map(s => s.trim().toLowerCase()).filter(Boolean) : [])
         ]);
         const normalizedIdentifier = identifier.toLowerCase().trim();
-        return allowedTestAccounts.has(normalizedIdentifier) || normalizedIdentifier.endsWith('@tripdhara.test');
+        return allowedTestAccounts.has(normalizedIdentifier) || normalizedIdentifier.endsWith('@pahadigo.test');
     }
 
     /**

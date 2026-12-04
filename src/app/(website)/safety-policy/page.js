@@ -19,19 +19,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Adventure Sports & Trekking Safety Policy - High Altitude Guidelines | Tripdhara',
-    description: 'Official Adventure Tourism & Trekking Safety Policy of Tripdhara adhering to Uttarakhand Adventure Tourism Regulations, IMF mountaineering guidelines, and AMS protocols.',
+    title: 'Adventure Sports & Trekking Safety Policy - High Altitude Guidelines | PahadiGo',
+    description: 'Official Adventure Tourism & Trekking Safety Policy of PahadiGo adhering to Uttarakhand Adventure Tourism Regulations, IMF mountaineering guidelines, and AMS protocols.',
     keywords: [
-        'Tripdhara Adventure Safety Policy',
+        'PahadiGo Adventure Safety Policy',
         'Rishikesh Rafting Safety Guidelines',
         'Himalayan Trekking AMS Protocol',
         'High Altitude Medical Waiver Uttarakhand'
     ],
     openGraph: {
-        title: 'Adventure Sports & Safety Policy | Tripdhara',
+        title: 'Adventure Sports & Safety Policy | PahadiGo',
         description: 'Certified gear standards, medical fitness requirements, altitude sickness management, and weather suspension refunds.',
-        url: 'https://tripdhara.in/safety-policy',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/safety-policy',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {

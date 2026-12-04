@@ -22,19 +22,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Privacy Policy - DPDP Act 2023 Compliant | Tripdhara',
-    description: 'Official Privacy Policy of Tripdhara in strict compliance with India\'s Digital Personal Data Protection (DPDP) Act 2023, Information Technology Act 2000, and TRAI Regulations.',
+    title: 'Privacy Policy - DPDP Act 2023 Compliant | PahadiGo',
+    description: 'Official Privacy Policy of PahadiGo in strict compliance with India\'s Digital Personal Data Protection (DPDP) Act 2023, Information Technology Act 2000, and TRAI Regulations.',
     keywords: [
-        'Tripdhara Privacy Policy',
+        'PahadiGo Privacy Policy',
         'DPDP Act 2023 Travel Compliance',
-        'Data Protection Himalayas Tripdhara',
+        'Data Protection Himalayas PahadiGo',
         'Inner Line Permit Document Privacy'
     ],
     openGraph: {
-        title: 'Privacy Policy | Tripdhara',
+        title: 'Privacy Policy | PahadiGo',
         description: 'DPDP Act 2023 statutory compliance, data minimization, and privacy protections for Himalayan travelers.',
-        url: 'https://tripdhara.in/privacy',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/privacy',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -77,11 +77,11 @@ export default async function PrivacyPolicyPage() {
                         '@context': 'https://schema.org',
                         '@type': 'WebPage',
                         name: 'Privacy Policy',
-                        description: 'Official statutory privacy policy of Tripdhara compliant with India DPDP Act 2023 and IT Act 2000.',
+                        description: 'Official statutory privacy policy of PahadiGo compliant with India DPDP Act 2023 and IT Act 2000.',
                         publisher: {
                             '@type': 'Organization',
-                            name: 'Tripdhara Travel & Rentals India',
-                            url: 'https://tripdhara.in'
+                            name: 'PahadiGo Travel & Rentals India',
+                            url: 'https://pahadigo.co.in'
                         }
                     })
                 }}
@@ -194,7 +194,7 @@ export default async function PrivacyPolicyPage() {
                                             This Privacy Policy is published in compliance with Section 43A of the <strong>Information Technology Act, 2000</strong>, Rule 4 of the <strong>IT (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 (SPDI Rules)</strong>, and the <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>.
                                         </p>
                                         <p className="text-gray-600 leading-relaxed">
-                                            <strong>Tripdhara Travel &amp; Rentals India</strong> operates as a registered <strong>Data Fiduciary</strong> headquartered in Dehradun, Uttarakhand. We determine the purpose and means of processing personal data provided by users (&ldquo;Data Principals&rdquo;) seeking mountain transport, vehicle rentals, homestay reservations, and Himalayan adventure itineraries across Uttarakhand, Himachal Pradesh, and border regions.
+                                            <strong>PahadiGo Travel &amp; Rentals India</strong> operates as a registered <strong>Data Fiduciary</strong> headquartered in Dehradun, Uttarakhand. We determine the purpose and means of processing personal data provided by users (&ldquo;Data Principals&rdquo;) seeking mountain transport, vehicle rentals, homestay reservations, and Himalayan adventure itineraries across Uttarakhand, Himachal Pradesh, and border regions.
                                         </p>
                                     </section>
 
@@ -211,7 +211,7 @@ export default async function PrivacyPolicyPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            In accordance with the statutory principle of Data Minimization, Tripdhara collects only personal data strictly necessary to fulfill travel itineraries and satisfy statutory requirements:
+                                            In accordance with the statutory principle of Data Minimization, PahadiGo collects only personal data strictly necessary to fulfill travel itineraries and satisfy statutory requirements:
                                         </p>
                                         <ul className="space-y-3 text-sm text-gray-700">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
@@ -246,7 +246,7 @@ export default async function PrivacyPolicyPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara processes personal data strictly under valid statutory grounds established under Indian law:
+                                            PahadiGo processes personal data strictly under valid statutory grounds established under Indian law:
                                         </p>
                                         <ul className="space-y-3 text-sm text-gray-700">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
@@ -277,7 +277,7 @@ export default async function PrivacyPolicyPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara implements reasonable security practices and procedures as mandated under Rule 8 of the IT SPDI Rules 2011:
+                                            PahadiGo implements reasonable security practices and procedures as mandated under Rule 8 of the IT SPDI Rules 2011:
                                         </p>
                                         <ul className="space-y-3 text-sm text-gray-700">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
@@ -308,7 +308,7 @@ export default async function PrivacyPolicyPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-4">
-                                            Tripdhara enforces a strict zero-monetization data protection policy:
+                                            PahadiGo enforces a strict zero-monetization data protection policy:
                                         </p>
                                         <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 sm:p-6 text-emerald-950 mb-6">
                                             <div className="flex items-start space-x-3">
@@ -318,7 +318,7 @@ export default async function PrivacyPolicyPage() {
                                                         Zero Commercial Sharing Guarantee
                                                     </h3>
                                                     <p className="text-sm text-emerald-900/90 leading-relaxed">
-                                                        Tripdhara NEVER sells, rents, leases, or trades user personal data to third-party telemarketing companies, ad networks, or data brokers.
+                                                        PahadiGo NEVER sells, rents, leases, or trades user personal data to third-party telemarketing companies, ad networks, or data brokers.
                                                     </p>
                                                 </div>
                                             </div>
@@ -356,7 +356,7 @@ export default async function PrivacyPolicyPage() {
                                         <div className="grid sm:grid-cols-2 gap-4">
                                             <div className="bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <h4 className="font-bold text-gray-900 text-sm mb-1">Right to Access Summary (Sec 11)</h4>
-                                                <p className="text-xs text-gray-600">Request a complete summary of personal data processed by Tripdhara along with identities of entities.</p>
+                                                <p className="text-xs text-gray-600">Request a complete summary of personal data processed by PahadiGo along with identities of entities.</p>
                                             </div>
                                             <div className="bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <h4 className="font-bold text-gray-900 text-sm mb-1">Right to Correction &amp; Erasure (Sec 12)</h4>
@@ -452,11 +452,11 @@ export default async function PrivacyPolicyPage() {
                                                     <div className="space-y-2 text-sm text-gray-300">
                                                         <div className="flex items-center space-x-2">
                                                             <MapPin className="w-4 h-4 text-primary-400 shrink-0" />
-                                                            <span>Tripdhara Travel &amp; Rentals India, Dehradun - 248001</span>
+                                                            <span>PahadiGo Travel &amp; Rentals India, Dehradun - 248001</span>
                                                         </div>
                                                         <div className="flex items-center space-x-2">
                                                             <Mail className="w-4 h-4 text-primary-400 shrink-0" />
-                                                            <span>legal@tripdhara.com</span>
+                                                            <span>legal@pahadigo.co.in</span>
                                                         </div>
                                                     </div>
                                                 </div>

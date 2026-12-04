@@ -7,7 +7,7 @@ import { getLogger } from '@/core/Lib/logger.js';
 export async function notifyIndexNow(urls = []) {
     if (!urls || urls.length === 0) return { success: false, message: 'No URLs provided' };
 
-    const host = 'tripdhara.in';
+    const host = 'pahadigo.co.in';
     const key = process.env.INDEXNOW_KEY;
     if (!key) {
         getLogger().warn('[IndexNow] INDEXNOW_KEY environment variable is not configured. Skipping submission.');

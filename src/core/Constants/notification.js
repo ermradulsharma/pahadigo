@@ -132,15 +132,15 @@ export const NOTIFICATION = {
     },
     SUBJECT: {
         AUTH: {
-            OTP: "Tripdhara - One Time Password",
-            WELCOME: "Welcome To Tripdhara",
-            ALERT: "Tripdhara - New Login Alert",
+            OTP: "PahadiGo - One Time Password",
+            WELCOME: "Welcome To PahadiGo",
+            ALERT: "PahadiGo - New Login Alert",
         },
         USER: {
-            PROFILE_UPDATE: 'Tripdhara - Profile Updated',
+            PROFILE_UPDATE: 'PahadiGo - Profile Updated',
         },
         BUSINESS: {
-            WELCOME: 'Welcome To Tripdhara',
+            WELCOME: 'Welcome To PahadiGo',
             PROFILE_CREATED: 'Business Profile Created',
             PROFILE_UPDATE: 'Business Profile Updated',
             PROFILE_DEACTIVATED: 'Business Profile Deactivated',
@@ -182,12 +182,12 @@ export const NOTIFICATION = {
     PUSH: {
         USER: {
             TITLE: {
-                WELCOME: 'Welcome to Tripdhara',
+                WELCOME: 'Welcome to PahadiGo',
                 PROFILE_UPDATE: 'Profile updated',
 
             },
             BODY: {
-                WELCOME: 'Welcome to Tripdharal. Explore the best of tourism with our platform.',
+                WELCOME: 'Welcome to PahadiGo. Explore the best of tourism with our platform.',
                 PROFILE_UPDATE: 'Your profile has been updated successfully',
 
             },
@@ -199,7 +199,7 @@ export const NOTIFICATION = {
         },
         BUSINESS: {
             TITLE: {
-                WELCOME: 'Welcome to Tripdhara',
+                WELCOME: 'Welcome to PahadiGo',
                 PROFILE_CREATED: 'Business profile created',
                 PROFILE_UPDATE: 'Business profile updated',
 
@@ -232,7 +232,7 @@ export const NOTIFICATION = {
                 CATEGORY_REMOVED: 'Category removed',
             },
             BODY: {
-                WELCOME: 'Welcome to Tripdhara.',
+                WELCOME: 'Welcome to PahadiGo.',
                 PROFILE_CREATED: 'Your business profile has been created successfully.',
                 PROFILE_UPDATE: 'Your business profile has been updated successfully.',
                 PROFILE_DEACTIVATED: 'Your business profile has been deactivated.',

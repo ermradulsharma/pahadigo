@@ -1,7 +1,7 @@
 import PackageItemClientWrapper from './PackageItemClientWrapper.js';
 
 export const metadata = {
-    title: 'Package Node Configuration | Tripdhara Admin',
+    title: 'Package Node Configuration | PahadiGo Admin',
     description: 'Inspect and mutate inventory package node payload.'
 };
 

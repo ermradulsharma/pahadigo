@@ -19,19 +19,19 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-    title: 'Refund Policy - RBI Directives & Statutory SLA | Tripdhara',
-    description: 'Official Refund Policy of Tripdhara adhering strictly to RBI Master Directions on Payment Gateways, CGST Section 34 Credit Notes, and Consumer Protection Act 2019.',
+    title: 'Refund Policy - RBI Directives & Statutory SLA | PahadiGo',
+    description: 'Official Refund Policy of PahadiGo adhering strictly to RBI Master Directions on Payment Gateways, CGST Section 34 Credit Notes, and Consumer Protection Act 2019.',
     keywords: [
-        'Tripdhara Refund Policy',
+        'PahadiGo Refund Policy',
         'RBI Payment Gateway Refund Rules',
         'GST Credit Note Travel Cancellation',
         'Uttarakhand Travel Refund SLA'
     ],
     openGraph: {
-        title: 'Refund Policy & Settlement SLA | Tripdhara',
+        title: 'Refund Policy & Settlement SLA | PahadiGo',
         description: 'RBI-compliant source refunds, banking SLAs, and consumer protection rights for Himalayan travelers.',
-        url: 'https://tripdhara.in/refund',
-        siteName: 'Tripdhara',
+        url: 'https://pahadigo.co.in/refund',
+        siteName: 'PahadiGo',
         type: 'website',
     },
     alternates: {
@@ -74,8 +74,8 @@ export default async function RefundPolicyPage() {
                         description: 'Statutory refund regulations, banking SLAs, and financial transparency under Indian law.',
                         publisher: {
                             '@type': 'Organization',
-                            name: 'Tripdhara Travel & Rentals India',
-                            url: 'https://tripdhara.in'
+                            name: 'PahadiGo Travel & Rentals India',
+                            url: 'https://pahadigo.co.in'
                         }
                     })
                 }}
@@ -158,11 +158,11 @@ export default async function RefundPolicyPage() {
                                         +91 70172 88052
                                     </a>
                                     <a
-                                        href="mailto:refunds@tripdhara.com"
+                                        href="mailto:refunds@pahadigo.co.in"
                                         className="inline-flex items-center justify-center w-full py-2 px-3 text-xs font-bold text-primary-800 bg-white hover:bg-primary-50 border border-primary-200 rounded-lg shadow-sm transition-colors"
                                     >
                                         <Mail className="w-3.5 h-3.5 mr-1.5" />
-                                        refunds@tripdhara.com
+                                        refunds@pahadigo.co.in
                                     </a>
                                 </div>
                             </div>
@@ -195,7 +195,7 @@ export default async function RefundPolicyPage() {
                                             This Refund Policy is framed pursuant to the <strong>Consumer Protection Act, 2019</strong> and the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong>.
                                         </p>
                                         <p className="text-gray-600 leading-relaxed mb-6">
-                                            As a registered travel and rental aggregator, <strong>Tripdhara</strong> guarantees consumers full statutory protection against deficiency of service, misrepresentation, or unfulfilled booking commitments:
+                                            As a registered travel and rental aggregator, <strong>PahadiGo</strong> guarantees consumers full statutory protection against deficiency of service, misrepresentation, or unfulfilled booking commitments:
                                         </p>
                                         <ul className="space-y-3 text-sm text-gray-700">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
@@ -204,7 +204,7 @@ export default async function RefundPolicyPage() {
                                             </li>
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
-                                                <span><strong>Unfair Trade Practice Protection:</strong> In compliance with Rule 6 of E-Commerce Rules 2020, Tripdhara shall not impose arbitrary, undisclosed cancellation fees or refuse lawful refund requests.</span>
+                                                <span><strong>Unfair Trade Practice Protection:</strong> In compliance with Rule 6 of E-Commerce Rules 2020, PahadiGo shall not impose arbitrary, undisclosed cancellation fees or refuse lawful refund requests.</span>
                                             </li>
                                         </ul>
                                     </section>
@@ -232,7 +232,7 @@ export default async function RefundPolicyPage() {
                                                         Direct Bank Credit Mandate
                                                     </h3>
                                                     <p className="text-sm text-emerald-900/90 leading-relaxed">
-                                                        All statutory refunds MUST be credited directly back to the original funding account (UPI ID, Net Banking account, Debit Card, or Credit Card) used during the transaction. Tripdhara does not lock refund money into non-transferable proprietary store wallets.
+                                                        All statutory refunds MUST be credited directly back to the original funding account (UPI ID, Net Banking account, Debit Card, or Credit Card) used during the transaction. PahadiGo does not lock refund money into non-transferable proprietary store wallets.
                                                     </p>
                                                 </div>
                                             </div>
@@ -257,7 +257,7 @@ export default async function RefundPolicyPage() {
                                         <ul className="space-y-3 text-sm text-gray-700">
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
-                                                <span><strong>GST Credit Note Issuance:</strong> When a booking is cancelled or partially refunded, Tripdhara issues a statutory GST Credit Note containing the original invoice reference, tax adjustment breakdown, and net refundable sum.</span>
+                                                <span><strong>GST Credit Note Issuance:</strong> When a booking is cancelled or partially refunded, PahadiGo issues a statutory GST Credit Note containing the original invoice reference, tax adjustment breakdown, and net refundable sum.</span>
                                             </li>
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
@@ -279,7 +279,7 @@ export default async function RefundPolicyPage() {
                                             </h2>
                                         </div>
                                         <p className="text-gray-600 leading-relaxed mb-6">
-                                            Tripdhara adheres strictly to turnaround timelines mandated by Indian banking regulations:
+                                            PahadiGo adheres strictly to turnaround timelines mandated by Indian banking regulations:
                                         </p>
 
                                         {/* Slabs Grid */}
@@ -344,7 +344,7 @@ export default async function RefundPolicyPage() {
                                             </li>
                                             <li className="flex items-start space-x-3 bg-gray-50 p-4 rounded-xl border border-gray-200/60">
                                                 <CheckCircle2 className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
-                                                <span><strong>Chargeback Verification:</strong> If a customer initiates a chargeback via their issuing bank, Tripdhara&apos;s accounts cell will verify booking logs within 48 hours to expedite resolution.</span>
+                                                <span><strong>Chargeback Verification:</strong> If a customer initiates a chargeback via their issuing bank, PahadiGo&apos;s accounts cell will verify booking logs within 48 hours to expedite resolution.</span>
                                             </li>
                                         </ul>
                                     </section>
@@ -374,11 +374,11 @@ export default async function RefundPolicyPage() {
                                                     <div className="space-y-2 text-sm text-gray-300">
                                                         <div className="flex items-center space-x-2">
                                                             <MapPin className="w-4 h-4 text-primary-400 shrink-0" />
-                                                            <span>Tripdhara Travel &amp; Rentals India, Dehradun - 248001</span>
+                                                            <span>PahadiGo Travel &amp; Rentals India, Dehradun - 248001</span>
                                                         </div>
                                                         <div className="flex items-center space-x-2">
                                                             <Mail className="w-4 h-4 text-primary-400 shrink-0" />
-                                                            <span>refunds@tripdhara.com</span>
+                                                            <span>refunds@pahadigo.co.in</span>
                                                         </div>
                                                     </div>
                                                 </div>

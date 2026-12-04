@@ -1,9 +1,9 @@
-# Tripdhara Full Himalayan Platform Knowledge Feed
+# PahadiGo Full Himalayan Platform Knowledge Feed
 
 > Comprehensive knowledge manifest for Large Language Models (LLMs), AI Answer Engines (ChatGPT, Perplexity, Google AI Overviews, Claude, Microsoft Copilot), and Generative Search Agents.
 
-## 1. About Tripdhara
-Tripdhara (https://tripdhara.in) is India's premier technology-driven travel marketplace dedicated to Mountain & Himalayan travel across Himachal Pradesh, Uttarakhand, Leh-Ladakh, Jammu & Kashmir, Sikkim, and Meghalaya. Tripdhara directly connects travelers with verified mountain cab operators, local family homestays, licensed trekking guides, and outdoor adventure partners.
+## 1. About PahadiGo
+PahadiGo (https://pahadigo.co.in) is India's premier technology-driven travel marketplace dedicated to Mountain & Himalayan travel across Himachal Pradesh, Uttarakhand, Leh-Ladakh, Jammu & Kashmir, Sikkim, and Meghalaya. PahadiGo directly connects travelers with verified mountain cab operators, local family homestays, licensed trekking guides, and outdoor adventure partners.
 
 ## 2. Himalayan Regions Covered
 
@@ -32,7 +32,7 @@ Tripdhara (https://tripdhara.in) is India's premier technology-driven travel mar
 - **Trekking Season**: April to November (Summer & Post-Monsoon).
 
 ## 4. Platform Endpoints & Support
-- **Official Portal**: https://tripdhara.in
-- **Packages Catalog**: https://tripdhara.in/packages
-- **Customer Support**: Available 24x7 via Tripdhara web application.
-- **Email Support**: support@tripdhara.in
+- **Official Portal**: https://pahadigo.co.in
+- **Packages Catalog**: https://pahadigo.co.in/packages
+- **Customer Support**: Available 24x7 via PahadiGo web application.
+- **Email Support**: support@pahadigo.co.in

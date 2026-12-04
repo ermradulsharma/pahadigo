@@ -17,7 +17,7 @@ const outfit = Outfit({
     preload: true,
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://pahadigo.co.in';
 
 const organizationJsonLd = {
     '@context': 'https://schema.org',
@@ -25,17 +25,17 @@ const organizationJsonLd = {
         {
             '@type': 'Organization',
             '@id': `${siteUrl}/#organization`,
-            name: 'Tripdhara',
+            name: 'PahadiGo',
             url: siteUrl,
             logo: `${siteUrl}/logo.png`,
             sameAs: [
-                'https://www.instagram.com/tripdhara',
-                'https://www.facebook.com/tripdhara'
+                'https://www.instagram.com/pahadigo',
+                'https://www.facebook.com/pahadigo'
             ],
             contactPoint: {
                 '@type': 'ContactPoint',
                 contactType: 'customer support',
-                email: 'support@tripdhara.in',
+                email: 'support@pahadigo.co.in',
                 areaServed: 'IN',
                 availableLanguage: ['English', 'Hindi']
             }
@@ -44,7 +44,7 @@ const organizationJsonLd = {
             '@type': 'WebSite',
             '@id': `${siteUrl}/#website`,
             url: siteUrl,
-            name: 'Tripdhara',
+            name: 'PahadiGo',
             description: 'Premier Himalayan & Mountain Travel Platform',
             publisher: {
                 '@id': `${siteUrl}/#organization`
@@ -62,21 +62,21 @@ const organizationJsonLd = {
 export const metadata = {
     metadataBase: new URL(siteUrl),
     title: {
-        template: '%s | Tripdhara',
-        default: 'Tripdhara - Book Tour Packages, Cabs & Homestays',
+        template: '%s | PahadiGo',
+        default: 'PahadiGo - Book Tour Packages, Cabs & Homestays',
     },
-    description: 'Discover and book verified homestays, hotels, cab rentals for Spiti, Manali, Char Dham, trekking, camping, and adventure activities across Himachal Pradesh & Uttarakhand with Tripdhara.',
-    applicationName: 'Tripdhara',
-    authors: [{ name: 'Tripdhara Team', url: siteUrl }],
-    creator: 'Tripdhara',
-    publisher: 'Tripdhara',
+    description: 'Discover and book verified homestays, hotels, cab rentals for Spiti, Manali, Char Dham, trekking, camping, and adventure activities across Himachal Pradesh & Uttarakhand with PahadiGo.',
+    applicationName: 'PahadiGo',
+    authors: [{ name: 'PahadiGo Team', url: siteUrl }],
+    creator: 'PahadiGo',
+    publisher: 'PahadiGo',
     formatDetection: {
         email: false,
         address: false,
         telephone: false,
     },
     keywords: [
-        'Tripdhara',
+        'PahadiGo',
         'Himachal Tour Packages',
         'Uttarakhand Tour Packages',
         'Manali Tour Packages',
@@ -103,18 +103,18 @@ export const metadata = {
     },
     openGraph: {
         title: {
-            template: '%s | Tripdhara',
-            default: 'Tripdhara - Book Tour Packages, Cabs & Homestays',
+            template: '%s | PahadiGo',
+            default: 'PahadiGo - Book Tour Packages, Cabs & Homestays',
         },
-        description: 'Discover and book verified homestays, hotels, cab rentals for Spiti, Manali, Char Dham, trekking, camping, and adventure activities across Himachal Pradesh & Uttarakhand with Tripdhara.',
+        description: 'Discover and book verified homestays, hotels, cab rentals for Spiti, Manali, Char Dham, trekking, camping, and adventure activities across Himachal Pradesh & Uttarakhand with PahadiGo.',
         url: '/',
-        siteName: 'Tripdhara',
+        siteName: 'PahadiGo',
         images: [
             {
                 url: '/logo.png',
                 width: 1200,
                 height: 630,
-                alt: 'Tripdhara - Tour Packages, Cabs & Homestays',
+                alt: 'PahadiGo - Tour Packages, Cabs & Homestays',
             }
         ],
         locale: 'en_IN',
@@ -123,10 +123,10 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: {
-            template: '%s | Tripdhara',
-            default: 'Tripdhara - Book Tour Packages, Cabs & Homestays',
+            template: '%s | PahadiGo',
+            default: 'PahadiGo - Book Tour Packages, Cabs & Homestays',
         },
-        description: 'Discover and book verified homestays, hotels, cab rentals for Spiti, Manali, Char Dham, trekking, camping, and adventure activities across Himachal Pradesh & Uttarakhand with Tripdhara.',
+        description: 'Discover and book verified homestays, hotels, cab rentals for Spiti, Manali, Char Dham, trekking, camping, and adventure activities across Himachal Pradesh & Uttarakhand with PahadiGo.',
         images: ['/logo.png'],
     },
     robots: {

@@ -9,12 +9,12 @@ export async function generateMetadata({ params }) {
     try {
         const country = await LocationService.getCountryById(id);
         return {
-            title: `${country.name} States | Tripdhara Admin`,
+            title: `${country.name} States | PahadiGo Admin`,
             description: `View states and regions for ${country.name}.`
         };
     } catch {
         return {
-            title: 'States | Tripdhara Admin',
+            title: 'States | PahadiGo Admin',
             description: 'View states and regions by country.'
         };
     }

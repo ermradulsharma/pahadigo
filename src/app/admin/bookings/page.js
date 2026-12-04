@@ -2,7 +2,7 @@ import BookingService from '@/core/Services/Admin/BookingService.js';
 import BookingsClientWrapper from './BookingsClientWrapper.js';
 
 export const metadata = {
-    title: 'Bookings | Tripdhara Admin',
+    title: 'Bookings | PahadiGo Admin',
     description: 'Manage platform reservations and refunds.'
 };
 

@@ -496,7 +496,7 @@ export default function TravellersClientWrapper() {
                     emptyText="No travellers found matching your search criteria."
                     searchable={false}
                     itemsPerPage={12}
-                    exportFilename="tripdhara_travellers_directory"
+                    exportFilename="pahadigo_travellers_directory"
                 />
             </main>
 
