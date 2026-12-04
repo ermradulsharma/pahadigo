@@ -74,7 +74,7 @@
         "dev": "next dev",
         "lint": "eslint .",
         "start": "next start",
-        "test": "node --no-warnings --experimental-vm-modules --expose-gc --max-old-space-size=6144 node_modules/jest/bin/jest.js --runInBand --forceExit",
+        "test": "node --no-warnings --experimental-vm-modules --expose-gc --max-old-space-size=4096 node_modules/jest/bin/jest.js --maxWorkers=2 --forceExit",
         "clean": "del *.txt && del *.log",
         "seed": "node src/core/Database/Seeders/ResetAndSeed.js"
     },
@@ -90,7 +90,7 @@
         "country-state-city": "^3.2.1",
         "find-my-way": "^9.10.2",
         "firebase-admin": "^14.5.1",
-        "framer-motion": "^14.14.0",
+        "framer-motion": "^15.0.0",
         "google-auth-library": "^11.3.4",
         "js-cookie": "^3.0.8",
         "jsonwebtoken": "^9.0.3",

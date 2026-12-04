@@ -4,6 +4,9 @@ const customJestConfig = {
     globalSetup: './tests/globalSetup.js',
     globalTeardown: './tests/globalTeardown.js',
     testTimeout: 120000,
+    maxWorkers: 2,
+    workerIdleMemoryLimit: '512MB',
+    coverageProvider: 'v8',
     collectCoverageFrom: [
         'src/core/**/*.js',
         'src/app/api/**/*.js',

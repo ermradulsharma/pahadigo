@@ -24,11 +24,18 @@ beforeAll(async () => {
       return;
   }
 
+  // Isolate each Jest worker to its own database so parallel workers never collide
+  const workerId = process.env.JEST_WORKER_ID || '1';
+  const workerUri = uri.replace(
+    /^(mongodb(?:\+srv)?:\/\/[^/?]+)(?:\/[^?]*)?(.*)$/,
+    `$1/pahadigo_test_w${workerId}$2`
+  );
+
   // Ensure we are not using the real DB
-  process.env.MONGODB_URI = uri;
+  process.env.MONGODB_URI = workerUri;
 
   if (mongoose.connection.readyState === 0) {
-      await mongoose.connect(uri);
+      await mongoose.connect(workerUri);
   }
 });
 
