@@ -41,7 +41,7 @@ const resetAndSeed = async () => {
         await seedCancellationPolicies();
         await seedBlogs();
 
-        console.info('[ResetAndSeed] All seeders completed successfully.');
+        // console.info('[ResetAndSeed] All seeders completed successfully.');
         process.exit(0);
     } catch (error) {
         console.error('[ResetAndSeed] Seeding failed:', error);
