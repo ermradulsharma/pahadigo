@@ -4,9 +4,9 @@ describe('Model/Schema: BasePackageSchema.js', () => {
     it('should export valid schema components', () => {
         expect(BasePackageSchema.BasePackageFields).toBeDefined();
         expect(BasePackageSchema.AccommodationPolicies).toBeDefined();
-        expect(BasePackageSchema.AccommodationPolicies.cancellationPolicyId).toBeDefined();
-        expect(BasePackageSchema.ActivityPolicies.cancellationPolicyId).toBeDefined();
-        expect(BasePackageSchema.TransportPolicy.cancellationPolicyId).toBeDefined();
+        expect(BasePackageSchema.AccommodationPolicies.cancellationPolicy).toBeDefined();
+        expect(BasePackageSchema.ActivityPolicies.cancellationPolicy).toBeDefined();
+        expect(BasePackageSchema.TransportPolicy.cancellationPolicy).toBeDefined();
         expect(BasePackageSchema.BasePackageOptions).toBeDefined();
     });
 });

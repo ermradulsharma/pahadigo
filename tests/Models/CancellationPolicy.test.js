@@ -101,20 +101,28 @@ describe('Industry Standard: CancellationPolicy Data Structure', () => {
                 title: 'Mountain View Cottage',
                 slug: 'mountain-view-cottage',
                 policies: {
-                    cancellationPolicyId: flexible._id,
-                    cancellationPolicy: 'Free cancellation up to 24 hours before check-in'
+                    cancellationPolicy: [{
+                        id: flexible._id,
+                        name: flexible.name,
+                        slug: flexible.slug
+                    }],
+                    customCancellationPolicy: 'Free cancellation up to 24 hours before check-in'
                 }
             }],
             trekking: [{
                 title: 'Kedarkantha Trek',
                 slug: 'kedarkantha-trek',
                 policies: {
-                    cancellationPolicyId: strict._id
+                    cancellationPolicy: [{
+                        id: strict._id,
+                        name: strict.name,
+                        slug: strict.slug
+                    }]
                 }
             }]
         });
 
-        expect(pkg.homestay[0].policies.cancellationPolicyId.toString()).toBe(flexible._id.toString());
-        expect(pkg.trekking[0].policies.cancellationPolicyId.toString()).toBe(strict._id.toString());
+        expect(pkg.homestay[0].policies.cancellationPolicy[0].id.toString()).toBe(flexible._id.toString());
+        expect(pkg.trekking[0].policies.cancellationPolicy[0].id.toString()).toBe(strict._id.toString());
     });
 });

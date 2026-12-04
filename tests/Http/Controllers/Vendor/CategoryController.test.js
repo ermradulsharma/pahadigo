@@ -20,7 +20,22 @@ jest.unstable_mockModule('@/core/Models/User', () => ({
 }));
 
 jest.unstable_mockModule('@/core/Helpers/userProfileHelper', () => ({
-    userAuthResponse: jest.fn().mockResolvedValue({ id: 'u1', email: 'u1@test.com' })
+    userAuthResponse: jest.fn().mockResolvedValue({ id: 'u1', email: 'u1@test.com' }),
+    userPayload: jest.fn((u) => u),
+    userPayloadMini: jest.fn((u) => u),
+    userDetailsPayload: jest.fn((u) => u),
+    userProfileById: jest.fn(),
+    userBusinessProfileById: jest.fn(),
+    userBusinessPayload: jest.fn((u) => u),
+    default: {
+        userAuthResponse: jest.fn().mockResolvedValue({ id: 'u1', email: 'u1@test.com' }),
+        userPayload: jest.fn((u) => u),
+        userPayloadMini: jest.fn((u) => u),
+        userDetailsPayload: jest.fn((u) => u),
+        userProfileById: jest.fn(),
+        userBusinessProfileById: jest.fn(),
+        userBusinessPayload: jest.fn((u) => u),
+    }
 }));
 
 jest.unstable_mockModule('@/events/CategoryEvents', () => ({
