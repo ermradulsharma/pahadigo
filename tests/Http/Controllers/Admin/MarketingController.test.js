@@ -1,6 +1,5 @@
 import MarketingController from '@/controllers/Admin/MarketingController';
 import { createMockReq } from '../../../Helpers/testUtils.js';
-import { HTTP_STATUS } from '@/constants/index.js';
 import { jest } from '@jest/globals';
 
 describe('Industry Standard: MarketingController API Controller', () => {

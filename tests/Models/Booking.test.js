@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import Booking from '@/models/Booking';
 import { cleanDatabase, generateId } from '../Helpers/testUtils.js';
 import { BOOKING_STATUS, PAYMENT_STATUS } from '@/constants';

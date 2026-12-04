@@ -1,6 +1,5 @@
 import TravellerController from '@/controllers/Traveller/TravellerController';
 import { createMockReq } from '../../../Helpers/testUtils.js';
-import { HTTP_STATUS } from '@/constants/index.js';
 import { jest } from '@jest/globals';
 
 describe('Industry Standard: TravellerController API Controller', () => {

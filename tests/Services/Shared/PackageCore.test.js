@@ -57,8 +57,7 @@ const {
     getReviewsLookupStage,
     getVendorProfileLookupStages,
     getPackageItemProjectionStage,
-    getItemDetailsPayload,
-    default: PackageCoreDefault
+    getItemDetailsPayload
 } = await import('@/core/Services/Shared/PackageCore.js');
 
 describe('Industry Standard: PackageCore Shared Service', () => {

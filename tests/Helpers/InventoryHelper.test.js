@@ -1,4 +1,4 @@
-import { formatInventoryItem, normalizeAvailability, calculateEffectivePrice, determineDayStatus } from '@/core/Helpers/InventoryHelper.js';
+import { normalizeAvailability, calculateEffectivePrice, determineDayStatus } from '@/core/Helpers/InventoryHelper.js';
 
 describe('InventoryHelper', () => {
     describe('normalizeAvailability', () => {

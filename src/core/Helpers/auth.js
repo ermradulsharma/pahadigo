@@ -1,7 +1,6 @@
 
 
 
-
 /**
  * Authentication Response Transformer (Backend)
  * Standardizes the complete Authentication & Identity response structure

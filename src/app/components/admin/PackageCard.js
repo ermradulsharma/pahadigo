@@ -11,7 +11,6 @@ export const getPrice = (pkg) => {
 };
 
 
-
 export default function PackageCard({ pkg, onToggleStatus, inspectHref, category }) {
     const [loading, setLoading] = useState(false);
     const active = pkg.isActive;

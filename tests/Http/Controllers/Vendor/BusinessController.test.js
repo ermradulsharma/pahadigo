@@ -36,9 +36,7 @@ jest.unstable_mockModule('@/core/Events/BusinessEvents.js', () => ({
 
 const { default: BusinessController } = await import('@/core/Http/Controllers/Vendor/BusinessController.js');
 const { default: BusinessService } = await import('@/core/Services/Vendor/BusinessService.js');
-const { getBusinessByUserId, getBusinessById } = await import('@/core/Helpers/queryHelpers.js');
 const { userBusinessProfileById } = await import('@/core/Helpers/userProfileHelper.js');
-const { uploadToCloudinary, handleFormDataImageUpload } = await import('@/core/Helpers/cloudinary.js');
 const { default: BusinessEvents } = await import('@/events/BusinessEvents.js');
 const { HTTP_STATUS } = await import('@/core/Constants/index.js');
 const { createMockReq } = await import('../../../Helpers/testUtils.js');

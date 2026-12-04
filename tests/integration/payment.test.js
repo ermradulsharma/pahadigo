@@ -56,7 +56,7 @@ describe('Integration: Financial Webhooks', () => {
             payload: { payment: { entity: { id: 'pay_123', amount: 1000 } } }
         };
 
-        const { status, data } = await invokeApi(POST, 'payment/webhook', { 
+        const { data } = await invokeApi(POST, 'payment/webhook', {
             method: 'POST',
             body: payload,
             headers: {

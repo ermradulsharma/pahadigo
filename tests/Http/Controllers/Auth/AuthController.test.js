@@ -56,7 +56,7 @@ describe('Industry Standard: AuthController API Controller', () => {
             AdminAuthService.authenticateWithPassword.mockResolvedValue({ user: { _id: 'a1' }, token: 'tk' });
 
             const response = await AuthController.authenticate(req);
-            const data = await response.json();
+            await response.json();
 
             expect(response.status).toBe(200);
             expect(AdminAuthService.authenticateWithPassword).toHaveBeenCalled();

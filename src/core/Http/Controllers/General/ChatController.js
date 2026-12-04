@@ -132,10 +132,6 @@ class ChatController {
             const conversation = await getConversationById(conversationId, '', ['traveller', 'vendor', 'admin', { path: 'bookingId', select: 'bookingCode' }]);
 
 
-
-
-
-
             if (!conversation) {
                 return errorResponse(HTTP_STATUS.NOT_FOUND, 'Conversation not found.');
             }
@@ -162,9 +158,6 @@ class ChatController {
             }
 
             const messages = await getChatMessagesBy(query, '', 'sender', { createdAt: -1 }, { limit });
-
-
-
 
 
             messages.reverse();

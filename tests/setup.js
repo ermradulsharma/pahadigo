@@ -35,7 +35,7 @@ beforeAll(async () => {
 afterAll(async () => {
   try {
     await mongoose.disconnect();
-  } catch (err) {
+  } catch {
     // ignore
   }
   if (typeof global.gc === 'function') {

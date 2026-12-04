@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import Package from '@/core/Models/Package.js';
 import Vendor from '@/core/Models/Vendor.js';
 import User from '@/core/Models/User.js';
@@ -10,7 +9,6 @@ import { VERIFICATION_STATUS } from '@/core/Constants/index.js';
 describe('Integration Test: Package Visibility & Category Verification', () => {
     let vendorUser;
     let vendorProfile;
-    let packageId;
 
     beforeEach(async () => {
         // 0. Setup Category

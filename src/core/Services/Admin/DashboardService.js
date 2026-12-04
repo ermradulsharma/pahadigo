@@ -290,9 +290,6 @@ class DashboardService {
         const recentLogs = await getAuditLogsBy({}, '', { path: 'userId', select: 'name' }, { createdAt: -1 }, { limit: 6 });
 
 
-
-
-
         const systemActivity = recentLogs.map(log => ({
             time: new Date(log.createdAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
             type: log.target.toLowerCase(),
@@ -456,13 +453,7 @@ class DashboardService {
         const topSearches = await getSearchLogsBy({}, 'query count lastSearched resultsCount', null, { count: -1 }, { limit: 10 });
 
 
-
-
-
         const zeroResultSearches = await getSearchLogsBy({ resultsCount: 0 }, 'query count lastSearched', null, { count: -1 }, { limit: 5 });
-
-
-
 
 
         return { topSearches, zeroResultSearches };

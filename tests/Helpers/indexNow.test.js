@@ -10,8 +10,8 @@ describe('Industry Standard: IndexNow Helper', () => {
         process.env.INDEXNOW_KEY = 'test_indexnow_api_key';
         const loggerModule = await import('@/core/Lib/logger.js');
         logger = loggerModule.getLogger();
-        const module = await import('@/core/Helpers/indexNow.js');
-        notifyIndexNow = module.notifyIndexNow;
+        const indexNowModule = await import('@/core/Helpers/indexNow.js');
+        notifyIndexNow = indexNowModule.notifyIndexNow;
     });
 
     beforeEach(() => {

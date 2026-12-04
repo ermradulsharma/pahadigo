@@ -27,7 +27,6 @@ const createPopulateMock = (val) => {
 const { default: ChatController } = await import('@/core/Http/Controllers/General/ChatController.js');
 const { default: Conversation } = await import('@/core/Models/Conversation.js');
 const { default: ChatMessage } = await import('@/core/Models/ChatMessage.js');
-const { default: User } = await import('@/core/Models/User.js');
 const { PushNotificationService } = await import('@/core/Services/PushNotificationService.js');
 const { HTTP_STATUS } = await import('@/core/Constants/index.js');
 const queryHelpers = await import('@/core/Helpers/queryHelpers.js');
@@ -241,9 +240,6 @@ describe('ChatController (Root/General)', () => {
             jest.spyOn(Conversation, 'findById').mockResolvedValue(mockConvo);
             jest.spyOn(ChatMessage, 'create').mockResolvedValue({ _id: 'msg1', message: 'hi' });
             queryHelpers.getUserById.mockResolvedValue({ fcmToken: 'token123', name: 'John' });
-
-
-
 
 
             const response = await ChatController.sendMessage(mockReq, { params: { id: 'convo123' } });

@@ -1,6 +1,5 @@
 import { jest } from '@jest/globals';
 import mongoose from 'mongoose';
-import AppError from '@/core/Helpers/AppError.js';
 import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 
 const mockNotificationService = {

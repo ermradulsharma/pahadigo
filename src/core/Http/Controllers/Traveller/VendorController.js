@@ -25,7 +25,6 @@ class VendorController extends Controller {
     }
 
 
-
 }
 
 const vendorController = new VendorController();

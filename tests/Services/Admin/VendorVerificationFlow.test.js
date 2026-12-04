@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import { jest } from '@jest/globals';
 
 // 1. Mock External dependencies

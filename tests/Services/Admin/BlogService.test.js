@@ -138,7 +138,7 @@ describe('BlogService', () => {
             mockFindById.mockReturnValue(chainableMock(blogMock));
             mockFindOne.mockReturnValue(chainableMock(null));
 
-            const result = await BlogService.updateBlog('b1', { title: 'New Title' }, 'user1');
+            await BlogService.updateBlog('b1', { title: 'New Title' }, 'user1');
             expect(blogMock.slug).toBe('new-title');
             expect(CacheService.delete).toHaveBeenCalledWith('blogs_list_recent');
             expect(CacheService.delete).toHaveBeenCalledWith('blog_b1');

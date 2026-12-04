@@ -1,4 +1,3 @@
-import CategoryController from '@/controllers/General/CategoryController';
 import CategoryService from '@/core/Services/General/CategoryService.js';
 import { createMockReq } from '../../../Helpers/testUtils.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/constants/index.js';

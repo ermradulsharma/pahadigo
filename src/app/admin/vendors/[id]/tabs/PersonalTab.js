@@ -114,7 +114,6 @@ export default function PersonalTab({ vendor, setVendor, id, activeTab, setActiv
   };
 
 
-
   if (!vendor) return (
     <div className="min-h-[80vh] flex items-center justify-center p-8">
       <div className="text-center max-w-md bg-[#111116] border border-rose-500/20 shadow-[0_0_30px_rgba(244,63,94,0.1)] rounded-xl p-8">

@@ -468,7 +468,6 @@ export default function SupportClientWrapper({ initialInquiries, initialDisputes
                   </div>
 
 
-
                   {/* Admin Context */}
                   {selectedItem.adminNotes && (
                     <div>

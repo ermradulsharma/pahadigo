@@ -42,7 +42,6 @@ const { default: LocationService } = await import('@/core/Services/Admin/Locatio
 const { default: Country } = await import('@/core/Models/Country.js');
 const { default: State } = await import('@/core/Models/State.js');
 const { default: CacheService } = await import('@/core/Services/CacheService.js');
-const { default: AppError } = await import('@/core/Helpers/AppError.js');
 
 describe('Admin LocationService', () => {
     beforeEach(() => {
@@ -178,7 +177,7 @@ describe('Admin LocationService', () => {
     describe('listStates', () => {
         it('should return from cache if available', async () => {
             CacheService.get.mockResolvedValue([{ name: 'Cached State' }]);
-            const result = await LocationService.listStates('c1');
+            await LocationService.listStates('c1');
             expect(result[0].name).toBe('Cached State');
         });
 
@@ -187,7 +186,7 @@ describe('Admin LocationService', () => {
             const mockDbResult = [{ name: 'State A' }];
             State.find.mockReturnValue(createFluentQuery(mockDbResult));
             
-            const result = await LocationService.listStates('c1');
+            await LocationService.listStates('c1');
             
             expect(State.find).toHaveBeenCalledWith({ country: 'c1' });
             expect(CacheService.set).toHaveBeenCalledWith('admin:locations:states:c1', mockDbResult, 300);

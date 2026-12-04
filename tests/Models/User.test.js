@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import User from '@/models/User';
 import { cleanDatabase } from '../Helpers/testUtils.js';
 import { USER_ROLES, STATUS } from '@/constants';

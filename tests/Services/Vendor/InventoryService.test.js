@@ -25,7 +25,7 @@ jest.unstable_mockModule('@/models/index.js', () => mockModels);
 jest.unstable_mockModule('@/core/Models/index.js', () => mockModels);
 
 const { default: InventoryService } = await import('@/services/Vendor/InventoryService.js');
-const { Inventory, Package, Booking } = await import('@/models/index.js');
+const { Inventory } = await import('@/models/index.js');
 
 describe('Industry Standard: Vendor InventoryService Logic', () => {
     beforeEach(() => {

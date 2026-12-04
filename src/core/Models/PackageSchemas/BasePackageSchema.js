@@ -2,9 +2,6 @@ import mongoose from 'mongoose';
 import { DEFAULTS, DISCOUNT_TYPES, PACKAGE } from '../../Constants/index.js';
 
 
-
-
-
 const optionalPriceDecimal = { type: Number, default: DEFAULTS.COUNTS.ZERO, min: DEFAULTS.COUNTS.ZERO, get: (v) => Math.round(v * 100) / 100, set: (v) => Math.round(v * 100) / 100 };
 const priceDecimalRequired = { type: Number, required: DEFAULTS.TRUE, default: DEFAULTS.COUNTS.ZERO, min: DEFAULTS.COUNTS.ZERO, get: (v) => Math.round(v * 100) / 100, set: (v) => Math.round(v * 100) / 100 };
 

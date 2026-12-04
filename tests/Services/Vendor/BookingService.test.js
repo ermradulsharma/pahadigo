@@ -19,7 +19,6 @@ jest.unstable_mockModule('@/services/General/NotificationService.js', () => ({
 
 const { default: BookingService } = await import('@/services/Vendor/BookingService.js');
 const { default: Booking } = await import('@/models/Booking.js');
-const { default: Package } = await import('@/models/Package.js');
 const { default: NotificationService } = await import('@/services/General/NotificationService.js');
 
 describe('Industry Standard: Vendor BookingService Logic', () => {

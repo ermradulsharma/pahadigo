@@ -10,7 +10,7 @@ class MockRequest {
         if (!options.jsonBody && typeof options.body === 'string') {
             try {
                 this._json = JSON.parse(options.body);
-            } catch (e) {
+            } catch {
                 this._json = {};
             }
         }
@@ -66,7 +66,7 @@ export async function invokeApi(handler, pathOrOptions = {}, maybeOptions = {}) 
     let data = null;
     try {
         data = await response.json();
-    } catch (e) {
+    } catch {
         // response might be empty or stream
     }
 

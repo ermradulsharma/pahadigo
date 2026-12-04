@@ -127,7 +127,7 @@ describe('Industry Standard: NotificationController API Controller', () => {
             mockNotificationService.dismissNotification.mockResolvedValue({ unreadCount: 0 });
 
             const response = await NotificationController.dismiss(req, { id: 'n1' });
-            const data = await response.json();
+            await response.json();
 
             expect(response.status).toBe(200);
             expect(mockNotificationService.dismissNotification).toHaveBeenCalledWith('n1', 'user123');

@@ -1,4 +1,3 @@
-import LocationController from '@/controllers/General/LocationController';
 import LocationService from '@/core/Services/General/LocationService.js';
 import { createMockReq } from '../../../Helpers/testUtils.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/constants/index.js';

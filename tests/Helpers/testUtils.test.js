@@ -1,4 +1,3 @@
-import { jest } from '@jest/globals';
 import { generateId, createMockReq } from './testUtils.js';
 
 describe('Test Utilities', () => {

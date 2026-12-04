@@ -23,13 +23,9 @@ import Vendor from '@/core/Models/Vendor.js';
 import VendorClosure from '@/core/Models/VendorClosure.js';
 import MasterService from '@/core/Services/MasterService.js';
 import { getManyBy, getCategoriesBy, getVendorDocumentsBy, getCategoryBySlug } from '@/core/Helpers/queryHelpers.js';
-
-import {  VERIFICATION_STATUS } from '@/core/Constants/index.js';
-
+import { VERIFICATION_STATUS } from '@/core/Constants/index.js';
 import { normalizeCoordinates, calculateDistanceKm } from '@/core/Services/Shared/PackageCore.js';
-
 import { escapeRegex } from '@/core/Helpers/security.js';
-
 import { paginateItems, buildEmptyResult, schemaKey } from './shared.js';
 
 // =============================================================================
@@ -408,19 +404,6 @@ export async function getBrowsePackages(options = {}) {
             finalResult[slug] = paginateItems(list, options);
         }
     }
-
-    // 3.4 Bounded Cache Eviction & Storage
-    // browseCache.set(cacheKey, { data: finalResult, time: Date.now() });
-    // if (browseCache.size > 200) {
-    //     const expireBefore = Date.now() - BROWSE_CACHE_TTL_MS;
-    //     for (const [k, v] of browseCache.entries()) {
-    //         if (v.time < expireBefore) browseCache.delete(k);
-    //     }
-    //     while (browseCache.size > 200) {
-    //         const oldestKey = browseCache.keys().next().value;
-    //         browseCache.delete(oldestKey);
-    //     }
-    // }
 
     return finalResult;
 }

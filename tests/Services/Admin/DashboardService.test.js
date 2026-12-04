@@ -1,5 +1,4 @@
 import { jest } from '@jest/globals';
-import os from 'os';
 import mongoose from 'mongoose';
 
 const mockDbStats = jest.fn();

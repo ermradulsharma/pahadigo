@@ -4,7 +4,7 @@ import ProfileController from '@/core/Http/Controllers/Vendor/ProfileController.
 import User from '@/core/Models/User.js';
 import Vendor from '@/core/Models/Vendor.js';
 import { BaseAuthService } from '@/core/Services/Auth/index.js';
-import { HTTP_STATUS, RESPONSE_MESSAGES, STATUS } from '@/core/Constants/index.js';
+import { HTTP_STATUS, STATUS } from '@/core/Constants/index.js';
 import { createMockReq } from '../../../Helpers/testUtils.js';
 
 describe('Vendor ProfileController', () => {
@@ -60,7 +60,6 @@ describe('Vendor ProfileController', () => {
             jest.spyOn(Vendor, 'findOne').mockReturnValue(createFluentQuery(null));
 
             const response = await ProfileController.toggleAccountStatus(mockReq);
-            const body = await response.json();
 
             expect(response.status).toBe(HTTP_STATUS.OK);
             expect(mockUser.status).toBe(STATUS.INACTIVE);
@@ -90,7 +89,6 @@ describe('Vendor ProfileController', () => {
             const findAndUpdateSpy = jest.spyOn(BaseAuthService, 'updateUserProfile').mockResolvedValue(mockUser);
 
             const response = await ProfileController.updateProfile(mockReq);
-            const body = await response.json();
 
             expect(response.status).toBe(HTTP_STATUS.OK);
             expect(findAndUpdateSpy).toHaveBeenCalledWith(

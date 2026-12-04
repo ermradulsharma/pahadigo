@@ -2,7 +2,6 @@ import { jest } from '@jest/globals';
 import { createFluentQuery } from '../../utils/mockHelpers.js';
 import InventoryService from '@/services/General/InventoryService.js';
 import { Inventory, Package, Booking } from '@/models/index.js';
-import * as InventoryHelper from '@/helpers/InventoryHelper.js';
 
 describe('General InventoryService', () => {
     beforeEach(() => {

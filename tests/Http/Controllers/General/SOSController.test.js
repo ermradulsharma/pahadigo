@@ -57,7 +57,6 @@ describe('SOSController (Root)', () => {
         mockReq.jsonBody = { emergencyContacts: [] };
 
         const response = await SOSController.updateEmergencyContacts(mockReq);
-        const body = await response.json();
 
         expect(response.status).toBe(HTTP_STATUS.UNAUTHORIZED);
     });

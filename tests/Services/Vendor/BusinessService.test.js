@@ -71,7 +71,6 @@ jest.unstable_mockModule('@/core/Helpers/geoUtils.js', () => ({
 const { default: BusinessService } = await import('@/core/Services/Vendor/BusinessService.js');
 const { default: Vendor } = await import('@/core/Models/Vendor.js');
 const { default: Category } = await import('@/core/Models/Category.js');
-const { default: User } = await import('@/core/Models/User.js');
 const { default: Booking } = await import('@/core/Models/Booking.js');
 const { default: Dispute } = await import('@/core/Models/Dispute.js');
 const { default: Review } = await import('@/core/Models/Review.js');

@@ -29,7 +29,7 @@ describe('Integration: Booking & Concurrency', () => {
             guestDetails: []
         };
 
-        const { status, data } = await invokeApi(POST, 'packages/fake_item_id/book', { 
+        const { status } = await invokeApi(POST, 'packages/fake_item_id/book', {
             method: 'POST',
             body: bookingPayload,
             headers: {

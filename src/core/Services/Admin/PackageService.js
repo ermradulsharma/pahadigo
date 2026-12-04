@@ -29,7 +29,6 @@ class PackageService {
         const packages = await getPackagesBy({}, '', { path: 'vendor', select: 'name email businessName ownerName phone' });
 
 
-
         const services = [];
         const EXCLUDED_KEYS = ['_id', 'vendor', 'business', 'createdAt', 'updatedAt', '__v'];
         

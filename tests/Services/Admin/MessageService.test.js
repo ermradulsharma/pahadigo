@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import { jest } from '@jest/globals';
 
 const { default: MessageService } = await import('@/core/Services/Admin/MessageService.js');
 const { default: Message } = await import('@/core/Models/Message.js');

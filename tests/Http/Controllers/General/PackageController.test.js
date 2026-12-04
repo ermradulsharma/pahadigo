@@ -75,7 +75,7 @@ describe('Industry Standard: PackageController API Controller', () => {
                         };
                     }
                     return PackageController.success(HTTP_STATUS.OK, 'Packages fetched successfully', resData);
-                } catch (err) {
+                } catch {
                     return PackageController.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, 'Server error');
                 }
             });
