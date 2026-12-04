@@ -2,7 +2,7 @@ import User from '@/core/Models/User.js';
 import EmergencyAlert from '@/core/Models/EmergencyAlert.js';
 import NotificationService from '@/core/Services/General/NotificationService.js';
 import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
-import { AppError } from '@/core/Errors/AppError.js';
+import AppError from '@/core/Errors/AppError.js';
 import { getUserById, updateById } from '@/core/Helpers/queryHelpers.js';
 
 /**

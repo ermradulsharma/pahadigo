@@ -1,3 +1,5 @@
+import { getLogger } from '@/core/Lib/logger.js';
+
 /**
  * IndexNow Protocol Helper
  * Notifies search engines (Bing, Yandex, Seznam) instantly when URLs are created or updated.
@@ -5,8 +7,12 @@
 export async function notifyIndexNow(urls = []) {
     if (!urls || urls.length === 0) return { success: false, message: 'No URLs provided' };
 
-    const host = 'pahadigo.co.in';
-    const key = process.env.INDEXNOW_KEY || 'pahadigo-indexnow-key-2026';
+    const host = 'tripdhara.in';
+    const key = process.env.INDEXNOW_KEY;
+    if (!key) {
+        getLogger().warn('[IndexNow] INDEXNOW_KEY environment variable is not configured. Skipping submission.');
+        return { success: false, message: 'INDEXNOW_KEY not configured' };
+    }
     const keyLocation = `https://${host}/${key}.txt`;
 
     const payload = {
@@ -31,6 +37,7 @@ export async function notifyIndexNow(urls = []) {
             urls: payload.urlList
         };
     } catch (error) {
+        getLogger().error({ err: error }, '[IndexNow] Notification error');
         return { success: false, error: error?.message || String(error) };
     }
 }

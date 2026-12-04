@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import api from '@/core/Api/index.js';
+import { calculateCancellationRefund } from '@/core/Helpers/Booking/cancellationRefund.js';
 import { useToast } from '@/components/ui/ToastContext.js';
 import CyberTable from '@/components/admin/CyberTable.js';
 import { Calendar, Search, CreditCard, Mail, ExternalLink, Undo2, Eye, Download } from 'lucide-react';
@@ -162,6 +163,20 @@ export default function BookingsClientWrapper({ initialBookings, initialTotalMet
                                     <div className="flex justify-between text-rose-400"><span>Discounts</span><span>-₹{((b.pricing?.discount || 0) + (b.pricing?.couponAmount || 0)).toLocaleString()}</span></div>
                                     <div className="flex justify-between text-slate-400"><span>Tax ({b.pricing?.taxRate}%)</span><span className="text-white">₹{(b.pricing?.tax || 0).toLocaleString()}</span></div>
                                     <div className="border-t border-white/10 pt-2 mt-2 flex justify-between text-emerald-400 font-bold text-xs"><span>Total</span><span>₹{(b.pricing?.total || 0).toLocaleString()}</span></div>
+                                    <div className="border-t border-white/5 pt-2 mt-2 space-y-1">
+                                        <div className="flex justify-between text-amber-300 text-[10px]">
+                                            <span>Policy</span>
+                                            <span>{b.cancellationPolicy?.name || 'Standard Tier'}</span>
+                                        </div>
+                                        <div className="flex justify-between text-slate-400 text-[10px]">
+                                            <span>Platform Fee</span>
+                                            <span>{b.cancellationPolicy?.isPlatformFeeRefundable ? 'Refundable' : 'Non-Refundable'}</span>
+                                        </div>
+                                        <div className="flex justify-between text-cyan-300 text-[10px]">
+                                            <span>Eligible Refund</span>
+                                            <span>₹{calculateCancellationRefund(b).toLocaleString()}</span>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div className="absolute right-full top-1/2 -translate-y-1/2 border-[6px] border-transparent border-r-[#0a0a0c]"></div>
                             </div>
@@ -213,7 +228,7 @@ export default function BookingsClientWrapper({ initialBookings, initialTotalMet
                         <Download className="w-3 h-3" />
                     </button>
                     {['paid', 'refund_pending'].includes(b.paymentStatus) && b.paymentStatus !== 'refunded' && (
-                        <button onClick={() => handleRefund(b._id, b.pricing?.total)} disabled={processingRefund === b._id} className="p-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 hover:border-rose-500/40 rounded-none transition-all disabled:opacity-30" title="Initiate Termination Sequence">
+                        <button onClick={() => handleRefund(b._id, calculateCancellationRefund(b) || b.pricing?.total)} disabled={processingRefund === b._id} className="p-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 hover:border-rose-500/40 rounded-none transition-all disabled:opacity-30" title="Initiate Termination Sequence">
                             <Undo2 className={`w-3 h-3 ${processingRefund === b._id ? 'animate-spin' : ''}`} />
                         </button>
                     )}

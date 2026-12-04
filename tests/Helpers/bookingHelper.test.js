@@ -124,4 +124,81 @@ describe('bookingHelper Utility Tests', () => {
         expect(bookingPayload(null)).toBeNull();
         expect(bookingPayload(undefined)).toBeNull();
     });
+
+    describe('Policy-Driven Refund with GST & Non-Refundable Platform Charge', () => {
+        const now = new Date('2026-10-01T00:00:00Z').getTime();
+        const moderatePolicy = {
+            name: 'Moderate',
+            slug: 'moderate',
+            type: 'moderate',
+            isRefundable: true,
+            isPlatformFeeRefundable: false,
+            rules: [
+                { hoursBeforeStart: 360, refundPercentage: 95 },
+                { hoursBeforeStart: 168, refundPercentage: 75 },
+                { hoursBeforeStart: 72, refundPercentage: 50 },
+                { hoursBeforeStart: 48, refundPercentage: 25 },
+                { hoursBeforeStart: 24, refundPercentage: 10 },
+                { hoursBeforeStart: 0, refundPercentage: 0 }
+            ]
+        };
+
+        it('should calculate refund on base + proportional GST while excluding non-refundable serviceFee', () => {
+            // 4 days (96h) before start -> matches 72h slab (50%)
+            // total = 12390 (base 10000 + tax 1800 + serviceFee 590) -> eligiblePool = 11800 -> 50% = 5900
+            const booking = {
+                status: 'confirmed',
+                paymentStatus: 'paid',
+                startDate: new Date('2026-10-05T00:00:00Z'),
+                pricing: { subTotal: 10000, tax: 1800, serviceFee: 590, total: 12390 },
+                cancellationPolicy: moderatePolicy
+            };
+
+            expect(calculateCancellationRefund(booking, now)).toBe(5900);
+        });
+
+        it('should include serviceFee when policy marks isPlatformFeeRefundable: true', () => {
+            const booking = {
+                status: 'confirmed',
+                paymentStatus: 'paid',
+                startDate: new Date('2026-10-05T00:00:00Z'),
+                pricing: { subTotal: 10000, tax: 1800, serviceFee: 590, total: 12390 },
+                cancellationPolicy: { ...moderatePolicy, isPlatformFeeRefundable: true }
+            };
+
+            expect(calculateCancellationRefund(booking, now)).toBe(6195);
+        });
+
+        it('should refund 100% of totalPaid when forceFullRefund is true (e.g., vendor/weather fault)', () => {
+            const booking = {
+                status: 'confirmed',
+                paymentStatus: 'paid',
+                startDate: new Date('2026-10-01T12:00:00Z'),
+                pricing: { subTotal: 10000, tax: 1800, serviceFee: 590, total: 12390 },
+                cancellationPolicy: { ...moderatePolicy, isRefundable: false }
+            };
+
+            expect(calculateCancellationRefund(booking, now, { forceFullRefund: true })).toBe(12390);
+        });
+
+        it('should return 0 for non-refundable policy or after trip start', () => {
+            const nonRefundableBooking = {
+                status: 'confirmed',
+                paymentStatus: 'paid',
+                startDate: new Date('2026-10-20T00:00:00Z'),
+                pricing: { subTotal: 10000, tax: 1800, serviceFee: 590, total: 12390 },
+                cancellationPolicy: { name: 'Non-Refundable', isRefundable: false, rules: [] }
+            };
+            expect(calculateCancellationRefund(nonRefundableBooking, now)).toBe(0);
+
+            const startedBooking = {
+                status: 'confirmed',
+                paymentStatus: 'paid',
+                startDate: new Date('2026-09-30T00:00:00Z'),
+                pricing: { subTotal: 10000, tax: 1800, serviceFee: 590, total: 12390 },
+                cancellationPolicy: moderatePolicy
+            };
+            expect(calculateCancellationRefund(startedBooking, now)).toBe(0);
+        });
+    });
 });

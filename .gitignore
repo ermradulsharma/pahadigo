@@ -43,7 +43,7 @@ yarn-error.log*
 .vercel
 
 # audit
-pahadigo.co.in-audit/
+tripdhara.in-audit/
 
 # typescript
 *.tsbuildinfo
@@ -52,6 +52,7 @@ next-env.d.ts
 # Test Logs
 test_output.txt
 *_test_*.txt
+!public/*.txt
 
 # IDEs
 .vscode/
@@ -67,6 +68,7 @@ test_output.txt
 # .postman/
 .agent/
 *.txt
+!public/*.txt
 .vercel
 .env*
 /logs/

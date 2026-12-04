@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import { ShieldCheck, AlertTriangle, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -157,15 +158,22 @@ export function ProgressItem({ label, percent, color }) {
 }
 
 export function DocumentSection({ title, docs: rawDocs, field, onVerify, onOCR, verifying, onPreview, compact, ocr, priority }) {
+    const [rejectState, setRejectState] = useState({ open: false, idx: null, reason: '' });
     const docs = (Array.isArray(rawDocs) ? rawDocs : (rawDocs ? [rawDocs] : [])).filter(doc => doc && doc.url);
     if (docs.length === 0) return null;
+    const gridColsClass =
+        docs.length >= 3
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+            : docs.length === 2
+              ? 'grid-cols-1 sm:grid-cols-2'
+              : 'grid-cols-1';
     return (
         <div className="space-y-4">
             <div className="flex items-center justify-between px-2">
                 <h4 className="text-[10px] font-bold font-mono text-cyan-500 uppercase tracking-[0.3em] drop-shadow-[0_0_5px_rgba(34,211,238,0.3)]">{title}</h4>
                 <div className="h-px flex-1 bg-gradient-to-r from-cyan-500/20 to-transparent ml-4"></div>
             </div>
-            <div className={`grid grid-cols-1 sm:grid-cols-${docs.length} lg:grid-cols-${docs.length} gap-5`}>
+            <div className={`grid ${gridColsClass} gap-5`}>
                 {docs.map((doc, idx) => (
                     <div key={idx} className="group relative bg-[#111116] border border-white/10 rounded-xl overflow-hidden transition-all duration-500 hover:border-indigo-500/50 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)] flex flex-col">
                         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:20px_20px] bg-fixed opacity-10 pointer-events-none transition-opacity group-hover:opacity-20 z-0"></div>
@@ -173,9 +181,9 @@ export function DocumentSection({ title, docs: rawDocs, field, onVerify, onOCR, 
                         {/* Status Float */}
                         <div className="absolute top-3 right-3 z-20"> <StatusBadge status={doc.status} /> </div>
 
-                        {/* SaaS Ultra Image Preview */}
+                        {/* Image Preview */}
                         <div className="relative h-48 w-full bg-black overflow-hidden cursor-zoom-in group-hover:block z-10" onClick={() => onPreview(doc.url)}>
-                            <Image src={doc.url?.replace(/\.pdf$/i, '.jpg')} alt={title} fill className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1 opacity-80 group-hover:opacity-100 mix-blend-screen" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" priority={priority} />
+                            <Image src={doc.url?.replace(/\.pdf$/i, '.jpg')} alt={title} fill className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-85 group-hover:opacity-100" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" priority={priority} loading={priority ? 'eager' : 'lazy'} />
 
                             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30 opacity-70"></div>
 
@@ -191,11 +199,11 @@ export function DocumentSection({ title, docs: rawDocs, field, onVerify, onOCR, 
                         <div className="p-5 flex-1 flex flex-col relative z-20 bg-black/40 border-t border-white/10">
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex flex-col">
-                                    <span className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-[0.2em] leading-none mb-1">Hash Reference</span>
-                                    <span className="text-[11px] font-mono text-cyan-100/70 tracking-widest pl-1 border-l-2 border-indigo-500/50">#{doc.url?.split('/').pop().slice(-8) || 'N/A'}</span>
+                                    <span className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-[0.2em] leading-none mb-1">Document Ref</span>
+                                    <span className="text-[11px] font-mono text-cyan-100/70 tracking-widest pl-1 border-l-2 border-indigo-500/50">#{doc.url?.split('/').pop()?.slice(-8) || 'N/A'}</span>
                                 </div>
-                                {doc.status !== 'verified' && doc.status !== 'approved' && ocr && (
-                                    <button disabled={verifying === `${field}-${idx}`} onClick={() => onOCR(field, idx)} className="h-8 px-3.5 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 text-[9px] font-mono font-bold uppercase tracking-[0.2em] hover:bg-indigo-500/20 hover:text-indigo-300 hover:shadow-[0_0_10px_rgba(99,102,241,0.2)] transition-all flex items-center gap-2">
+                                {doc.status !== 'verified' && doc.status !== 'approved' && ocr && onOCR && (
+                                    <button type="button" disabled={verifying === `${field}-${idx}`} onClick={() => onOCR(field, idx)} className="h-8 px-3.5 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 text-[9px] font-mono font-bold uppercase tracking-[0.2em] hover:bg-indigo-500/20 hover:text-indigo-300 hover:shadow-[0_0_10px_rgba(99,102,241,0.2)] transition-all flex items-center gap-2 cursor-pointer">
                                         {verifying === `${field}-${idx}` ? (
                                             <div className="w-2.5 h-2.5 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin"></div>
                                         ) : (
@@ -209,9 +217,9 @@ export function DocumentSection({ title, docs: rawDocs, field, onVerify, onOCR, 
                             {doc.ocrData?.identifiedId && (
                                 <div className="bg-black/80 rounded-lg p-3 border border-emerald-500/20 mb-4 shadow-[0_0_15px_rgba(16,185,129,0.05)]">
                                     <div className="flex items-center justify-between mb-1">
-                                        <span className="text-[8px] font-mono font-bold text-slate-400 uppercase tracking-widest">Identified Identity</span>
+                                        <span className="text-[8px] font-mono font-bold text-slate-400 uppercase tracking-widest">Extracted ID</span>
                                         <span className="text-[8px] font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1 drop-shadow-[0_0_3px_rgba(16,185,129,0.8)]">
-                                            <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span> MATCH LINKED
+                                            <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span> MATCHED
                                         </span>
                                     </div>
                                     <div className="text-[12px] font-bold text-cyan-50 font-mono tracking-widest">{doc.ocrData.identifiedId}</div>
@@ -220,34 +228,94 @@ export function DocumentSection({ title, docs: rawDocs, field, onVerify, onOCR, 
 
                             {doc.reason && (
                                 <div className="bg-rose-500/5 border border-rose-500/20 rounded-lg p-3 mb-4 shadow-[0_0_15px_rgba(244,63,94,0.05)]">
-                                    <div className="text-[8px] font-mono font-bold text-rose-500 uppercase tracking-widest mb-1.5 flex items-center gap-1.5"><AlertTriangle className="w-3 h-3" /> System Fault Directive</div>
+                                    <div className="text-[8px] font-mono font-bold text-rose-500 uppercase tracking-widest mb-1.5 flex items-center gap-1.5"><AlertTriangle className="w-3 h-3" /> Rejection Reason</div>
                                     <div className="text-xs text-rose-300 font-mono leading-relaxed">{doc.reason}</div>
                                 </div>
                             )}
 
                             <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/5 mt-auto">
                                 {doc.status !== 'verified' && doc.status !== 'approved' && (
-                                    <button onClick={() => onVerify(field, 'verified', null, idx)} className="h-9 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-bold uppercase tracking-[0.2em] hover:bg-emerald-500/20 hover:text-emerald-300 transition-all shadow-[0_0_10px_rgba(16,185,129,0.1)]">ACCEPT</button>
+                                    <button type="button" onClick={() => onVerify(field, 'verified', null, idx)} className="h-9 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-bold uppercase tracking-[0.2em] hover:bg-emerald-500/20 hover:text-emerald-300 transition-all shadow-[0_0_10px_rgba(16,185,129,0.1)] cursor-pointer">APPROVE</button>
                                 )}
                                 {doc.status !== 'rejected' && (
-                                    <button onClick={() => { const r = prompt('Directive fault reason?'); if (r) onVerify(field, 'rejected', r, idx); }} className="h-9 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[10px] font-mono font-bold uppercase tracking-[0.2em] hover:bg-rose-500/20 hover:text-rose-300 transition-all shadow-[0_0_10px_rgba(244,63,94,0.1)]">DENY</button>
+                                    <button type="button" onClick={() => setRejectState({ open: true, idx, reason: '' })} className="h-9 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[10px] font-mono font-bold uppercase tracking-[0.2em] hover:bg-rose-500/20 hover:text-rose-300 transition-all shadow-[0_0_10px_rgba(244,63,94,0.1)] cursor-pointer">REJECT</button>
                                 )}
                             </div>
                         </div>
                     </div>
                 ))}
             </div>
+
+            {rejectState.open && (
+                <div
+                    className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150"
+                    onClick={() => setRejectState({ open: false, idx: null, reason: '' })}
+                >
+                    <div
+                        className="bg-[#111116] border border-white/10 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-center justify-between">
+                            <h3 className="text-sm font-mono font-bold text-white uppercase tracking-wider">Reject {title}</h3>
+                            <button
+                                type="button"
+                                onClick={() => setRejectState({ open: false, idx: null, reason: '' })}
+                                className="p-1 text-slate-400 hover:text-white rounded-lg cursor-pointer"
+                            >
+                                <X size={18} />
+                            </button>
+                        </div>
+                        <div>
+                            <label className="block text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">
+                                Rejection Reason (Required)
+                            </label>
+                            <textarea
+                                rows={3}
+                                value={rejectState.reason}
+                                onChange={(e) => setRejectState((prev) => ({ ...prev, reason: e.target.value }))}
+                                placeholder="e.g. Document is blurry or expired..."
+                                className="w-full bg-black/50 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-rose-500/60"
+                            />
+                        </div>
+                        <div className="flex justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setRejectState({ open: false, idx: null, reason: '' })}
+                                className="px-4 py-2 bg-white/5 hover:bg-white/10 text-slate-300 rounded-lg text-xs font-mono cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                disabled={!rejectState.reason.trim()}
+                                onClick={() => {
+                                    const reason = rejectState.reason.trim();
+                                    const targetIdx = rejectState.idx;
+                                    setRejectState({ open: false, idx: null, reason: '' });
+                                    onVerify(field, 'rejected', reason, targetIdx);
+                                }}
+                                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white rounded-lg text-xs font-mono font-bold cursor-pointer"
+                            >
+                                Confirm Rejection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
 
 export function MainPanelCard({ title, icon: Icon, colorClass = "text-indigo-400", description, children }) {
     return (
-        <div className="bg-[#111116] rounded-xl border border-white/10 p-8 shadow-[0_0_30px_rgba(0,0,0,0.5)] relative overflow-hidden">
+        <div className="bg-[#111116] rounded-xl border border-white/10 p-6 sm:p-8 shadow-[0_0_30px_rgba(0,0,0,0.5)] relative overflow-hidden">
             <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:20px_20px] bg-fixed opacity-10 pointer-events-none rounded-xl"></div>
             <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent"></div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-6 p-3 bg-white/[0.02] border border-white/5 rounded-lg relative z-10">
-                <h3 className={`text-[10px] font-mono font-bold ${colorClass} uppercase tracking-[0.2em] relative z-20 flex items-center gap-2`}>{Icon && <Icon className="w-3.5 h-3.5" />}{title}</h3>
+                <div>
+                    <h3 className={`text-[10px] font-mono font-bold ${colorClass} uppercase tracking-[0.2em] relative z-20 flex items-center gap-2`}>{Icon && <Icon className="w-3.5 h-3.5" />}{title}</h3>
+                    {description && <p className="text-[11px] text-slate-500 font-mono mt-1">{description}</p>}
+                </div>
             </div>
             <div className="relative z-10">{children}</div>
         </div>
@@ -255,37 +323,44 @@ export function MainPanelCard({ title, icon: Icon, colorClass = "text-indigo-400
 }
 
 export function VendorHeader({ vendor, onBack, id, activeTab, setActiveTab, actions, disableTabs = false }) {
-    // if (!vendor) return null;
+    const isApproved = Boolean(vendor?.vendorProfile?.isApproved ?? vendor?.isApproved);
+    const displayName =
+        vendor?.vendorProfile?.businessName ||
+        vendor?.businessName ||
+        vendor?.name ||
+        vendor?.ownerName ||
+        'Vendor Profile';
+
     return (
-        <header className="sticky top-0 z-40 bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/10">
-            <div className="max-w-[1600px] mx-auto px-8 py-4">
-                <div className="flex items-center justify-between gap-6">
-                    <div className="flex items-center gap-6">
-                        <button onClick={onBack} className="p-2.5 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/10 group cursor-pointer">
+        <header className="sticky top-0 z-40 bg-[#0a0a0f]/85 backdrop-blur-xl border-b border-white/10">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+                        <button type="button" onClick={onBack} className="p-2.5 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/10 group cursor-pointer shrink-0">
                             <svg className="w-5 h-5 text-slate-400 group-hover:text-cyan-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                             </svg>
                         </button>
 
-                        <div className="space-y-1">
-                            <div className="flex items-center gap-2 text-[9px] font-mono font-bold text-slate-500 uppercase tracking-[0.2em]">
-                                <Link href="/admin/vendors" className="hover:text-cyan-400 transition-colors">Infrastructure</Link>
-                                <span className="text-slate-800">/</span>
-                                <span className="text-indigo-400">Node Analysis</span>
-                                {vendor?.isApproved && (
-                                    <span className="flex items-center gap-1 text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 ml-4 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
-                                        <div className="w-1 h-1 bg-emerald-400 rounded-full animate-pulse"></div>
-                                        Verified Sector
+                        <div className="space-y-1 min-w-0">
+                            <div className="flex flex-wrap items-center gap-2 text-[9px] font-mono font-bold text-slate-500 uppercase tracking-[0.2em]">
+                                <Link href="/admin/vendors" className="hover:text-cyan-400 transition-colors">Vendors</Link>
+                                <span className="text-slate-700">/</span>
+                                <span className="text-indigo-400">Vendor Details</span>
+                                {isApproved && (
+                                    <span className="flex items-center gap-1 text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 ml-2 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                                        <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                                        Approved
                                     </span>
                                 )}
                             </div>
-                            <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-                                {vendor?.vendorProfile?.businessName || vendor?.businessName || 'Sector Unknown'}
+                            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight truncate">
+                                {displayName}
                             </h1>
                         </div>
                     </div>
 
-                    {actions && <div className="flex items-center gap-3 shrink-0">{actions}</div>}
+                    {actions && <div className="flex flex-wrap items-center gap-3 shrink-0">{actions}</div>}
                 </div>
             </div>
             {!disableTabs && <VendorTabs activeTab={activeTab} setActiveTab={setActiveTab} />}

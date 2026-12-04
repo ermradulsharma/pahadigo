@@ -12,9 +12,7 @@ import { getBusinessById } from './queryHelpers.js';
  */
 export function closurePayload(closure) {
     if (!closure) return null;
-    if (Array.isArray(closure)) {
-        return closure.map(c => closurePayload(c)).filter(Boolean);
-    }
+    if (Array.isArray(closure)) return closure.map(c => closurePayload(c)).filter(Boolean);
     const closureId = closure._id || closure.id;
     if (!closureId) return null;
     return {
@@ -23,7 +21,7 @@ export function closurePayload(closure) {
         startDate: dateFormat(closure.startDate),
         endDate: dateFormat(closure.endDate),
         reason: closure.reason || null,
-        isActive: closure.isActive !== undefined ? Boolean(closure.isActive) : true
+        isActive: Boolean(closure.isActive)
     };
 }
 

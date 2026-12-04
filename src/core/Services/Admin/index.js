@@ -1,5 +1,6 @@
 import AuditService from '@/core/Services/Admin/AuditService.js';
 import BookingService from '@/core/Services/Admin/BookingService.js';
+import CancellationPolicyService from '@/core/Services/Admin/CancellationPolicyService.js';
 import CategoryDocumentService from '@/core/Services/Admin/CategoryDocumentService.js';
 import CategoryService from '@/core/Services/Admin/CategoryService.js';
 import DashboardService from '@/core/Services/Admin/DashboardService.js';
@@ -16,6 +17,7 @@ import VendorService from '@/core/Services/Admin/VendorService.js';
 export {
   AuditService,
   BookingService,
+  CancellationPolicyService,
   CategoryDocumentService,
   CategoryService,
   DashboardService,
@@ -33,6 +35,7 @@ export {
 export default {
   audit: AuditService,
   booking: BookingService,
+  cancellationPolicy: CancellationPolicyService,
   categoryDocument: CategoryDocumentService,
   category: CategoryService,
   dashboard: DashboardService,

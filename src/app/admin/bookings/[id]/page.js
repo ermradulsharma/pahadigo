@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useCallback, use } from 'react';
 import api from '@/core/Api/index.js';
+import { calculateCancellationRefund } from '@/core/Helpers/Booking/cancellationRefund.js';
 import { useToast } from '@/components/ui/ToastContext.js';
 import {
   ArrowLeft, Calendar, User, ShieldCheck, CreditCard,
@@ -128,7 +129,7 @@ export default function BookingDetailPage({ params }) {
 
             {['paid', 'refund_pending'].includes(booking.paymentStatus) && booking.status !== 'cancelled' && (
               <button
-                onClick={() => handleRefund(booking.pricing.total)}
+                onClick={() => handleRefund(calculateCancellationRefund(booking) || booking.pricing.total)}
                 disabled={processingRefund}
                 className="px-4 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 rounded-none text-[10px] font-mono uppercase tracking-widest transition-all h-full"
               >
@@ -262,14 +263,41 @@ export default function BookingDetailPage({ params }) {
                 {[
                   { label: 'Subtotal Net', val: booking.pricing.subTotal },
                   { label: 'Platform Fee', val: booking.pricing.serviceFee, color: 'text-indigo-400' },
-                  { label: 'Taxation Module', val: booking.pricing.tax },
-                  { label: 'Coupon Discount', val: -(booking.pricing.discount || 0 + booking.pricing.couponAmount || 0), color: 'text-rose-400' }
+                  { label: `Taxation (${booking.pricing.taxRate || 0}% GST)`, val: booking.pricing.tax },
+                  { label: 'Coupon Discount', val: -((booking.pricing.discount || 0) + (booking.pricing.couponAmount || 0)), color: 'text-rose-400' }
                 ].map((item, i) => (
                   <div key={i} className="flex justify-between items-center text-[11px] font-mono uppercase tracking-[0.1em]">
                     <span className="text-slate-500">{item.label}</span>
-                    <span className={item.color || 'text-slate-200'}>{item.val > 0 && item.color !== 'text-rose-400' ? '+' : ''}₹{Math.abs(item.val).toLocaleString()}</span>
+                    <span className={item.color || 'text-slate-200'}>{item.val > 0 && item.color !== 'text-rose-400' ? '+' : ''}₹{Math.abs(item.val || 0).toLocaleString()}</span>
                   </div>
                 ))}
+              </div>
+
+              <div className="p-3 bg-black/40 border border-white/5 space-y-2">
+                <div className="flex justify-between items-center text-[10px] font-mono uppercase tracking-widest">
+                  <span className="text-slate-500">Cancellation Policy</span>
+                  <span className="text-amber-300 font-bold">{booking.cancellationPolicy?.name || 'Standard Tier'}</span>
+                </div>
+                <div className="flex justify-between items-center text-[10px] font-mono">
+                  <span className="text-slate-500">Platform Charge</span>
+                  <span className={booking.cancellationPolicy?.isPlatformFeeRefundable ? 'text-emerald-400' : 'text-amber-400'}>
+                    {booking.cancellationPolicy?.isPlatformFeeRefundable ? 'Refundable' : 'Non-Refundable'}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center text-[10px] font-mono">
+                  <span className="text-slate-500">Tax Refund Rule</span>
+                  <span className="text-slate-300">Base + Proportional GST</span>
+                </div>
+                <div className="flex justify-between items-center text-[11px] font-mono border-t border-white/5 pt-2">
+                  <span className="text-slate-400">Policy Eligible Refund</span>
+                  <span className="text-cyan-300 font-bold">₹{calculateCancellationRefund(booking).toLocaleString()}</span>
+                </div>
+                {booking.pricing?.refundAmount > 0 && (
+                  <div className="flex justify-between items-center text-[11px] font-mono text-emerald-400">
+                    <span>Refunded ({booking.pricing?.refundStatus})</span>
+                    <span>₹{booking.pricing.refundAmount.toLocaleString()}</span>
+                  </div>
+                )}
               </div>
 
               <div className="pt-6 space-y-4">

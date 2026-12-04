@@ -7,17 +7,13 @@ export function schemaKey(name) {
 export function sortItems(pipeline, sort, options = {}) {
     const { priceField = "items.pricing.sellingPrice", idField = "items._id", ratingField = "ratingStats.average" } = options;
     if (sort === 'price_asc' || sort === 'price_desc') {
-        pipeline.push({
-            $sort: { [priceField]: sort === 'price_asc' ? 1 : -1 }
-        });
+        pipeline.push({ $sort: { [priceField]: sort === 'price_asc' ? 1 : -1 } });
     } else if (sort === 'oldest' || sort === 'newest') {
-        pipeline.push({
-            $sort: { [idField]: sort === 'oldest' ? 1 : -1 }
-        });
+        pipeline.push({ $sort: { [idField]: sort === 'oldest' ? 1 : -1 } });
     } else if (sort === 'rating_asc' || sort === 'rating_desc') {
-        pipeline.push({
-            $sort: { [ratingField]: sort === 'rating_asc' ? 1 : -1 }
-        });
+        pipeline.push({ $sort: { [ratingField]: sort === 'rating_asc' ? 1 : -1 } });
+    } else {
+        pipeline.push({ $sort: { [idField]: -1 } });
     }
 }
 

@@ -1,11 +1,11 @@
 {
     "name": "tripdhara",
-    "version": "4.0.0",
+    "version": "1.2.0",
     "description": "Tripdhara - A modern travel and booking platform built with Next.js",
     "author": "Er. Mradul Sharma",
     "private": true,
     "type": "module",
-    "repository": "https://github.com/ermradulsharma/pahadigo",
+    "repository": "https://github.com/tripdhara/tripdhara-web",
     "keywords": [
         "Tripdhara",
         "Himachal Pradesh Tourism",
@@ -64,10 +64,10 @@
     "sponsor": {
         "url": "https://github.com/sponsors/ermradulsharma"
     },
-    "homepage": "https://tripdhara.com",
+    "homepage": "https://tripdhara.in",
     "previewUrl": "https://tripdhara.vercel.app",
     "bugs": {
-        "url": "https://github.com/ermradulsharma/pahadigo/issues"
+        "url": "https://github.com/tripdhara/tripdhara-web/issues"
     },
     "scripts": {
         "build": "next build",
@@ -76,55 +76,56 @@
         "start": "next start",
         "test": "node --no-warnings --experimental-vm-modules --expose-gc node_modules/jest/bin/jest.js --runInBand --forceExit",
         "clean": "del *.txt && del *.log",
-        "seed": "node src/core/Database/Seeders/ResetAndSeed.js",
-        "seed:mass": "node src/core/Database/Seeders/MassSeeder.js"
+        "seed": "node src/core/Database/Seeders/ResetAndSeed.js"
     },
     "dependencies": {
-        "@react-pdf/renderer": "^4.9.0",
-        "@upstash/qstash": "^2.12.1",
-        "@upstash/ratelimit": "^2.2.0",
-        "@upstash/redis": "^1.40.0",
+        "@aws-sdk/client-s3": "^3.1184.0",
+        "@aws-sdk/s3-request-presigner": "^3.1184.0",
+        "@react-pdf/renderer": "^4.9.2",
+        "@upstash/qstash": "^2.13.0",
+        "@upstash/ratelimit": "^2.2.4",
+        "@upstash/redis": "^1.41.1",
         "bcryptjs": "^3.0.3",
         "cloudinary": "^2.11.0",
         "country-state-city": "^3.2.1",
-        "find-my-way": "^9.10.0",
-        "firebase-admin": "^14.5.0",
-        "framer-motion": "^14.9.0",
-        "google-auth-library": "^11.3.2",
+        "find-my-way": "^9.10.2",
+        "firebase-admin": "^14.5.1",
+        "framer-motion": "^14.14.0",
+        "google-auth-library": "^11.3.4",
         "js-cookie": "^3.0.8",
         "jsonwebtoken": "^9.0.3",
-        "lucide-react": "^1.66.0",
-        "mongoose": "^9.11.4",
-        "next": "^16.4.3",
-        "nodemailer": "^10.3.1",
+        "lucide-react": "^1.87.0",
+        "mongoose": "^9.13.2",
+        "next": "^16.5.0",
+        "nodemailer": "^10.6.3",
         "pino": "^10.4.0",
         "pino-pretty": "^13.2.0",
         "razorpay": "^2.9.8",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "react-simple-wysiwyg": "^3.4.1",
-        "recharts": "^3.10.1",
-        "redis": "^6.3.1",
-        "sharp": "^0.35.5",
+        "recharts": "^3.11.3",
+        "redis": "^6.4.0",
+        "sharp": "^0.35.6",
         "tesseract.js": "^7.0.0",
         "zod": "^4.6.7"
     },
     "devDependencies": {
         "@faker-js/faker": "^10.6.0",
         "@jest/globals": "^30.5.2",
-        "@tailwindcss/postcss": "^4.3.3",
+        "@tailwindcss/postcss": "^4.3.5",
         "@types/jest": "^30.0.0",
-        "@types/node": "^26.6.6",
+        "@types/node": "^26.6.11",
         "chalk": "^6.0.1",
-        "eslint": "^10.14.0",
-        "eslint-config-next": "^16.4.3",
+        "eslint": "^10.16.0",
+        "eslint-config-next": "^16.5.0",
         "jest": "^30.5.2",
-        "mongodb-memory-server": "^11.3.0",
-        "postcss": "^8.5.32",
-        "tailwindcss": "^4.3.3"
+        "mongodb-memory-server": "^11.4.0",
+        "postcss": "^8.5.34",
+        "tailwindcss": "^4.3.5"
     },
     "engines": {
-        "node": ">=18.17.0",
+        "node": "26.x || 27.x",
         "npm": ">=9.0.0"
     },
     "overrides": {
@@ -146,7 +147,7 @@
     },
     "allowScripts": {
         "@firebase/util@1.15.3": true,
-        "mongodb-memory-server@11.2.0": true,
+        "mongodb-memory-server@11.4.0": true,
         "sharp@0.34.5": true,
         "sharp@0.35.4": true,
         "protobufjs@7.6.5": true,

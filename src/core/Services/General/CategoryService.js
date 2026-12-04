@@ -9,7 +9,7 @@ import AppError from '@/core/Errors/AppError.js';
 class CategoryService {
 
     async getAllCategories() {
-        return await getCategoriesBy({ isActive: true }, '', null, { sequence: 1 });
+        return await getCategoriesBy({ isActive: true }, 'name slug isActive');
     }
 
     async getCategoryById(id) {

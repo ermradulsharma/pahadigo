@@ -1,5 +1,5 @@
 export default function robots() {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://pahadigo.co.in';
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://tripdhara.in';
 
     return {
         rules: [
@@ -10,28 +10,33 @@ export default function robots() {
             },
             {
                 userAgent: 'GPTBot',
-                allow: ['/', '/packages', '/destinations', '/faq', '/blog', '/llms.txt', '/llms-full.txt', '/api/v1/raw-markdown'],
-                disallow: ['/admin/'],
+                allow: ['/', '/packages', '/faq', '/llms.txt', '/llms-full.txt', '/api/v1/raw-markdown'],
+                disallow: ['/admin/', '/checkout/'],
             },
             {
                 userAgent: 'ChatGPT-User',
                 allow: '/',
+                disallow: ['/admin/', '/checkout/'],
             },
             {
                 userAgent: 'PerplexityBot',
                 allow: '/',
+                disallow: ['/admin/', '/checkout/'],
             },
             {
                 userAgent: 'Google-Extended',
                 allow: '/',
+                disallow: ['/admin/', '/checkout/'],
             },
             {
                 userAgent: 'ClaudeBot',
                 allow: '/',
+                disallow: ['/admin/', '/checkout/'],
             },
             {
                 userAgent: 'Bytespider',
                 allow: '/',
+                disallow: ['/admin/', '/checkout/'],
             },
         ],
         sitemap: `${baseUrl}/sitemap.xml`,

@@ -1,22 +1,14 @@
-import VendorService from '@/core/Services/Admin/VendorService.js';
 import VendorsClientWrapper from './VendorsClientWrapper.js';
 
 export const metadata = {
-    title: 'Vendor Network | PahadiGo Admin',
-    description: 'Manage supply chain nodes and vendor clearances.'
+    title: 'Vendors | Tripdhara Admin',
+    description: 'Manage registered travel partners, KYC approvals, and vendor profiles.'
 };
 
-export default async function VendorsPage() {
-    // 1. Fetch data directly via Service (Server-side)
-    const rawVendors = await VendorService.getAllVendors();
-    
-    // 2. Serialize to safely pass to Client Component
-    const initialVendors = JSON.parse(JSON.stringify(rawVendors));
-
-    // 3. Render pure UI Shell
+export default function VendorsPage() {
     return (
         <main>
-            <VendorsClientWrapper initialVendors={initialVendors} />
+            <VendorsClientWrapper />
         </main>
     );
 }

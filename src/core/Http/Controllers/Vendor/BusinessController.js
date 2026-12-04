@@ -5,8 +5,9 @@ import { handleFormDataImageUpload } from '@/core/Helpers/cloudinary.js';
 import { businessAuthResponse, businessDetailsFormat } from '@/core/Helpers/businessHelper.js';
 import { userBusinessProfileById } from '@/core/Helpers/userProfileHelper.js';
 import Controller from '@/core/Controllers/Controller.js';
-import VendorEvents from '@/core/Events/VendorEvents.js';
+import BusinessEvents from '@/events/BusinessEvents.js';
 import { NOTIFICATION } from '@/core/Constants/notification.js';
+import { getLogger } from '@/core/Lib/logger';
 
 /**
  * BusinessController (Vendor Role) - Specialized management of
@@ -27,10 +28,12 @@ class BusinessController extends Controller {
     // GET /vendor/business/profile
     async getProfile(req) {
         try {
-            const user = await userBusinessProfileById(req.user.id);
+            const userId = this.ensureAuth(req);
+            const user = await userBusinessProfileById(userId);
             if (!user) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.USER.NOT_FOUND);
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.FETCHED, user);
         } catch (error) {
+            getLogger().error({ err: error }, 'Get Business Profile Error');
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -38,15 +41,15 @@ class BusinessController extends Controller {
     // POST /vendor/business/profile/create
     async createProfile(req) {
         try {
-            const userId = req.user.id;
-            const existingProfile = await getBusinessByUserId(userId);
-            if (existingProfile) return this.error(HTTP_STATUS.ALREADY_EXIST, RESPONSE_MESSAGES.VENDOR.PROFILE_ALREADY_EXISTS);
-
-            const body = await this._prepareProfileBody(req);
+            const userId = this.ensureAuth(req);
+            const body = req.payload;
+            // const existingProfile = await getBusinessByUserId(userId);
+            // if (existingProfile) return this.error(HTTP_STATUS.ALREADY_EXIST, RESPONSE_MESSAGES.VENDOR.PROFILE_ALREADY_EXISTS);
             const result = await BusinessService.syncBusinessProfile(userId, body);
-            if (result.email) VendorEvents.emitAsync(NOTIFICATION.KEY.BUSINESS.PROFILE_CREATED, { identifier: result.email, details: result });
+            if (result.email) await BusinessEvents.emitAsync(NOTIFICATION.KEY.BUSINESS.PROFILE_CREATED, { identifier: result.email, details: result });
             return this.success(HTTP_STATUS.CREATED, RESPONSE_MESSAGES.VENDOR.PROFILE_INITIATED, result);
         } catch (error) {
+            getLogger().error({ err: error }, 'Create Business Profile Error');
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -54,43 +57,48 @@ class BusinessController extends Controller {
     // PATCH /vendor/business/profile/update/:id
     async updateProfile(req) {
         try {
-            const body = await this._prepareProfileBody(req);
-            const result = await BusinessService.syncBusinessProfile(req.user.id, body);
+            const body = req.payload;
+            const userId = this.ensureAuth(req);
+            const result = await BusinessService.syncBusinessProfile(userId, body);
             if (!result) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.VENDOR.NOT_FOUND);
-            if (result.email) VendorEvents.emitAsync(NOTIFICATION.KEY.BUSINESS.PROFILE_UPDATED, { identifier: result.email, details: result });
+            if (result.email) await BusinessEvents.emitAsync(NOTIFICATION.KEY.BUSINESS.PROFILE_UPDATED, { identifier: result.email, details: result });
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.PROFILE_UPDATED, result);
         } catch (error) {
+            getLogger().error({ err: error }, 'Update Business Profile Error');
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
 
     // PATCH /vendor/business/profile/deactivate/:id
     // PATCH /vendor/business/profile/activate/:id
-
     async updateBusinessProfileStatus(req, { params }) {
         try {
+            const userId = this.ensureAuth(req);
             const { status } = req.payload;
             if (![STATUS.ACTIVE, STATUS.INACTIVE].includes(status)) return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.VENDOR.INVALID_STATUS);
-            const result = await BusinessService.updateBusinessStatus(req.user.id, params.id, status);
+            const result = await BusinessService.updateBusinessStatus(userId, params?.id, status);
+            if (!result) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.VENDOR.NOT_FOUND);
             const statusType = result?.businessProfile?.status === STATUS.ACTIVE ? NOTIFICATION.KEY.BUSINESS.PROFILE_ACTIVATED : NOTIFICATION.KEY.BUSINESS.PROFILE_DEACTIVATED;
-            if (statusType) {
-                VendorEvents.emitAsync(statusType, { identifier: result.email, details: result });
+            if (statusType && result.email) {
+                await BusinessEvents.emitAsync(statusType, { identifier: result.email, details: result });
             }
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.STATUS_UPDATED);
         } catch (error) {
+            getLogger().error({ err: error }, 'Update Business Profile Status Error');
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
 
-
     // DELETE /vendor/business/profile/delete/:id
     async deleteProfile(req, { params }) {
         try {
-            const result = await BusinessService.removeBusinessProfile(req.user.id, params?.id);
+            const userId = this.ensureAuth(req);
+            const result = await BusinessService.removeBusinessProfile(userId, params?.id);
             if (!result) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.VENDOR.NOT_FOUND);
-            if (result.email) VendorEvents.emitAsync(NOTIFICATION.KEY.BUSINESS.PROFILE_DELETED, { identifier: result.email, details: result });
+            if (result.email) await BusinessEvents.emitAsync(NOTIFICATION.KEY.BUSINESS.PROFILE_DELETED, { identifier: result.email, details: result });
             return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.PROFILE_DELETED);
         } catch (error) {
+            getLogger().error({ err: error }, 'Delete Business Profile Status Error');
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }
@@ -98,13 +106,17 @@ class BusinessController extends Controller {
     // PATCH /vendor/business/profile/status/:id
     async updateOperatingStatus(req, { params }) {
         try {
-            const isOperating = req.payload?.isOperating === true || req.payload?.isOperating === 'true';
-            const user = await BusinessService.toggleOperatingStatus(req.user.id, isOperating, params?.id);
-            if (!user) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.VENDOR.NOT_FOUND);
+            const body = req.payload;
+            const businessId = params.id;
+            const userId = this.ensureAuth(req);
+            const isOperating = body.isOperating === true || body.isOperating === 'true';
+            const result = await BusinessService.toggleOperatingStatus(userId, isOperating, businessId);
+            if (!result) return this.error(HTTP_STATUS.NOT_FOUND, RESPONSE_MESSAGES.VENDOR.NOT_FOUND);
 
-            if (user.email) VendorEvents.emit(NOTIFICATION.KEY.VENDOR.OPERATING_STATUS_UPDATED, { identifier: user.email, businessName: user.businessDetails?.businessName, isOperating });
-            return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.OPERATING_STATUS_UPDATED, user);
+            if (result.email) await BusinessEvents.emitAsync(NOTIFICATION.KEY.BUSINESS.OPERATING_STATUS_UPDATED, { identifier: result.email, details: result });
+            return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.VENDOR.OPERATING_STATUS_UPDATED);
         } catch (error) {
+            getLogger().error({ err: error }, 'Update Business Profile Operational Status Error');
             return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
         }
     }

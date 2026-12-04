@@ -9,7 +9,8 @@ const queryFnNames = [
     'getCategoryBy', 'getCategoryById', 'getCategoryBySlug', 'countCategoriesBy', 'getCategoryDocumentsBy',
     'getCategoryDocumentBy', 'getCategoryDocumentById', 'getReviewsBy', 'getReviewBy', 'getReviewById',
     'countReviewsBy', 'getReviewsByItemId', 'getNotificationBy', 'getNotificationById', 'getNotificationsBy',
-    'countNotificationsBy', 'getPolicyBy', 'getPolicyById', 'getPoliciesBy', 'getBlogBy', 'getBlogById', 'getBlogsBy',
+    'countNotificationsBy', 'getPolicyBy', 'getPolicyById', 'getPoliciesBy', 'getCancellationPolicyBy',
+    'getCancellationPolicyById', 'getCancellationPoliciesBy', 'countCancellationPoliciesBy', 'getBlogBy', 'getBlogById', 'getBlogsBy',
     'countBlogsBy', 'getCountryBy', 'getCountryById', 'getCountriesBy', 'getStateBy', 'getStateById', 'getStatesBy',
     'getInventoryBy', 'getInventoryById', 'getInventoriesBy', 'getSettingBy', 'getSettingById', 'getSettingsBy',
     'getDisputeBy', 'getDisputeById', 'getDisputesBy', 'countDisputesBy', 'getDisputeMessageBy', 'getDisputeMessagesBy',
@@ -37,7 +38,7 @@ export const createMockQueryHelpers = (overrides = {}) => {
 };
 
 const modelNames = [
-    'AuditLog', 'Banner', 'Blog', 'Booking', 'Category', 'CategoryDocument',
+    'AuditLog', 'Banner', 'Blog', 'Booking', 'CancellationPolicy', 'Category', 'CategoryDocument',
     'ChatMessage', 'Conversation', 'Country', 'Coupon', 'Dispute', 'EmergencyAlert',
     'Inquiry', 'Inventory', 'Message', 'Notification', 'Package', 'Policy',
     'RateLimit', 'Review', 'SearchLog', 'Setting', 'State', 'User',
@@ -154,5 +155,6 @@ export const createMockCacheService = (overrides = {}) => ({
     get: jest.fn().mockResolvedValue(null),
     set: jest.fn().mockResolvedValue(true),
     del: jest.fn().mockResolvedValue(true),
+    deletePattern: jest.fn().mockResolvedValue(true),
     ...overrides
 });

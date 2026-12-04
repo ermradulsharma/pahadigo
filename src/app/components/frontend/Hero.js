@@ -17,11 +17,11 @@ export default function Hero() {
     return (
         <section className="relative h-screen min-h-[850px] flex items-center justify-center overflow-hidden">
             <motion.div style={{ y: heroY, opacity: opacity }} className="absolute inset-0 z-0">
-                <Image src="/img/background.png" alt="Himalayas Hero Background" fill sizes="100vw" className="object-cover object-[center_30%] scale-105" priority />
+                <Image src="/img/background.png" alt="Himalayas Hero Background" fill sizes="100vw" className="object-cover object-[center_30%] scale-105" priority loading="eager" />
                 <div className="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/40 to-white z-10" />
             </motion.div>
             <div className="relative z-20 max-w-7xl mx-auto px-4 w-full flex flex-col items-center text-center mt-10">
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold tracking-[0.2em] uppercase mb-8 shadow-2xl flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-secondary-400 animate-pulse shadow-[0_0_10px_rgba(250,204,21,0.8)]"></span>Discover PahadiGo</motion.div>
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold tracking-[0.2em] uppercase mb-8 shadow-2xl flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-secondary-400 animate-pulse shadow-[0_0_10px_rgba(250,204,21,0.8)]"></span>Discover Tripdhara</motion.div>
                 <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="text-5xl md:text-7xl lg:text-[5.5rem] font-black text-white mb-6 tracking-tight leading-[1.05] drop-shadow-2xl">Experience The Mountains <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-secondary-300 to-white">Like Never Before</span></motion.h1>
                 <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="text-lg md:text-2xl text-gray-200 max-w-3xl font-medium mb-16 drop-shadow-md">Book exclusive treks, luxury homestays, and thrilling expeditions across the Himalayas, handpicked by local experts.</motion.p>
                 <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6 }} className="w-full max-w-5xl bg-white/10 backdrop-blur-2xl border border-white/20 p-2 md:p-3 rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.3)] flex flex-col md:flex-row gap-2 relative z-30">
@@ -44,10 +44,10 @@ export default function Hero() {
                 <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, duration: 0.8, type: "spring" }} className="absolute top-1/3 right-4 xl:-right-10 hidden lg:flex items-center gap-4 bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-2xl">
                     <div className="flex -space-x-3">
                         <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden bg-gray-200">
-                            <Image src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="User" width={48} height={48} className="w-full h-full object-cover" />
+                            <Image src="/img/logo.png" alt="User" width={48} height={48} className="w-full h-full object-cover" />
                         </div>
                         <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden bg-gray-200">
-                            <Image src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=100&auto=format&fit=crop" alt="User" width={48} height={48} className="w-full h-full object-cover" />
+                            <Image src="/img/features.png" alt="User" width={48} height={48} className="w-full h-full object-cover" />
                         </div>
                         <div className="w-12 h-12 rounded-full border-2 border-white overflow-hidden bg-primary-600 flex items-center justify-center text-white text-xs font-bold shadow-inner">9k+</div>
                     </div>

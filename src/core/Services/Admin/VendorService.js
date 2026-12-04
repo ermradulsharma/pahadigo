@@ -22,14 +22,18 @@ import mongoose from 'mongoose';
  */
 class VendorService {
     
-    // Helper to invalidate vendor caches
-    async invalidateVendorCaches(vendorId = null) {
-        await CacheService.del('admin:vendors:all');
-        await CacheService.del('admin:dashboard:stats');
+    // Helper to invalidate vendor caches across both User ID and Vendor Profile ID
+    async invalidateVendorCaches(vendorId = null, userId = null) {
+        const keys = new Set(['admin:vendors:all', 'admin:dashboard:stats']);
         if (vendorId) {
-            await CacheService.del(`admin:vendors:${vendorId}`);
-            await CacheService.del(`user:profile:${vendorId}`);
+            keys.add(`admin:vendors:${vendorId}`);
+            keys.add(`user:profile:${vendorId}`);
         }
+        if (userId) {
+            keys.add(`admin:vendors:${userId}`);
+            keys.add(`user:profile:${userId}`);
+        }
+        await Promise.all(Array.from(keys).map((key) => CacheService.del(key)));
     }
 
     async getAllVendors() {
@@ -38,7 +42,13 @@ class VendorService {
         if (cached) return cached;
 
         const vendors = await User.aggregate([
-            { $match: { role: USER_ROLES.VENDOR } },
+            {
+                $match: {
+                    role: USER_ROLES.VENDOR,
+                    deletedAt: null,
+                    status: { $ne: STATUS.DELETED }
+                }
+            },
             { $sort: { createdAt: -1 } },
             {
                 $lookup: {
@@ -55,11 +65,22 @@ class VendorService {
                     name: 1,
                     email: 1,
                     phone: 1,
+                    status: 1,
+                    isVerified: 1,
+                    isVendorVerified: 1,
+                    vendorProfileId: '$profile._id',
+                    profileType: '$profile.profileType',
                     ownerName: { $ifNull: ["$profile.ownerName", "$name"] },
                     businessName: { $ifNull: ["$profile.businessName", "N/A"] },
+                    businessNumber: '$profile.businessNumber',
                     businessRegistration: { $ifNull: ["$profile.businessRegistration", "N/A"] },
                     gstNumber: { $ifNull: ["$profile.gstNumber", "N/A"] },
                     isApproved: { $ifNull: ["$profile.isApproved", false] },
+                    isOperating: { $ifNull: ["$profile.isOperating", false] },
+                    profileStatus: '$profile.status',
+                    trustBadge: { $ifNull: ["$profile.trustBadge", "none"] },
+                    city: '$profile.address.city',
+                    state: '$profile.address.state',
                     hasProfile: { $cond: [{ $ifNull: ["$profile", false] }, true, false] },
                     createdAt: 1
                 }
@@ -77,8 +98,14 @@ class VendorService {
         const cached = await CacheService.get(cacheKey);
         if (cached) return cached;
 
+        let userId = id;
+        const vendorDoc = await Vendor.findById(id).select('user').lean();
+        if (vendorDoc && vendorDoc.user) {
+            userId = vendorDoc.user;
+        }
+
         const results = await User.aggregate([
-            { $match: { _id: new mongoose.Types.ObjectId(id) } },
+            { $match: { _id: new mongoose.Types.ObjectId(userId) } },
             {
                 $lookup: {
                     from: 'vendors',
@@ -104,7 +131,7 @@ class VendorService {
                         {
                             $match: {
                                 $expr: {
-                                    $and: [
+                                    $or: [
                                         { $eq: ['$vendor', '$$vendorId'] },
                                         { $eq: ['$user', '$$userId'] }
                                     ]
@@ -115,11 +142,27 @@ class VendorService {
                     as: 'VendorPackage'
                 }
             },
-            { $unwind: { path: '$VendorPackage', preserveNullAndEmptyArrays: true } }
+            { $unwind: { path: '$VendorPackage', preserveNullAndEmptyArrays: true } },
+            {
+                $project: {
+                    password: 0,
+                    otp: 0,
+                    otpExpires: 0,
+                    __v: 0
+                }
+            }
         ]);
 
         const vendor = results[0] || null;
-        if (vendor) await CacheService.set(cacheKey, vendor, 1800);
+        if (vendor) {
+            vendor.categoryDocuments = vendor.vendorDocuments || [];
+            await CacheService.set(cacheKey, vendor, 1800);
+            if (vendorDoc) {
+                await CacheService.set(`admin:vendors:${userId}`, vendor, 1800);
+            } else if (vendor.vendorProfile?._id) {
+                await CacheService.set(`admin:vendors:${vendor.vendorProfile._id}`, vendor, 1800);
+            }
+        }
         return vendor;
     }
 
@@ -192,8 +235,16 @@ class VendorService {
                 throw new AppError(RESPONSE_MESSAGES.VENDOR.NOT_FOUND, HTTP_STATUS.NOT_FOUND);
             }
 
-            const userFields = ['name', 'phone', 'status', 'isVerified', 'isVendorVerified'];
-            const vendorFields = ['ownerName', 'businessName', 'address', 'bankDetails', 'documents', 'isApproved', 'isOperating', 'trustBadge'];
+            const userFields = [
+                'name', 'phone', 'status', 'isVerified', 'isVendorVerified',
+                'gender', 'dateOfBirth', 'designation', 'bio', 'website',
+                'socialLinks', 'emergencyContacts', 'expertise', 'bloodGroup', 'medicalConditions'
+            ];
+            const vendorFields = [
+                'ownerName', 'businessName', 'businessNumber', 'businessRegistration', 'gstNumber',
+                'personalNumber', 'personalPanCard', 'personalAbout', 'businessAbout',
+                'address', 'bankDetails', 'documents', 'isApproved', 'isOperating', 'trustBadge'
+            ];
 
             const userData = {};
             const vendorUpdateData = {};
@@ -212,7 +263,11 @@ class VendorService {
                 await Vendor.findByIdAndUpdate(vendor._id, { $set: vendorUpdateData }, { session, returnDocument: 'after', lean: true });
             }
 
-            if (user && Object.keys(userData).length > 0) {
+            if (user && (Object.keys(userData).length > 0 || data.preferences || data.userAddress)) {
+                if (data.userAddress) {
+                    userData.address = { ...(user.address || {}), ...data.userAddress };
+                    mapToGeoJSON(userData.address, 'location');
+                }
                 if (data.preferences) {
                     const existing = user.preferences || {};
                     userData.preferences = { ...existing, ...data.preferences };
@@ -225,11 +280,12 @@ class VendorService {
             }
 
             result = await getUserById(user?._id || id, '', 'vendorProfile', { session, lean: true });
+            result = { result, vendorId: vendor?._id || null, userId: user?._id || null };
         });
 
         session.endSession();
-        await this.invalidateVendorCaches(id);
-        return result;
+        await this.invalidateVendorCaches(result?.vendorId || id, result?.userId || id);
+        return result?.result || null;
     }
 
     async updateVendorStatus(vendorId, status, req = null) {
@@ -263,7 +319,7 @@ class VendorService {
         // Perform side-effects outside transaction
         await BusinessService.calculateTrustBadge(result.vendorId);
         if (isApproved) NotificationService.notifyVendorApproval(result.vendorId, true);
-        await this.invalidateVendorCaches(result.vendorId);
+        await this.invalidateVendorCaches(result.vendorId, result.userId);
 
         return await getUserById(result.userId, '', 'vendorProfile');
     }
@@ -271,11 +327,15 @@ class VendorService {
     async deleteVendor(id, deletedBy = null) {
         const now = new Date();
         const session = await mongoose.startSession();
+        let resolvedVendorId = id;
+        let resolvedUserId = id;
 
         await session.withTransaction(async () => {
             let vendor = await getBusinessById(id, '', null, { session, lean: true });
             let vendorIdToClean = id;
             if (vendor) {
+                resolvedVendorId = vendor._id;
+                resolvedUserId = vendor.user;
                 await User.findByIdAndUpdate(vendor.user, {
                     status: STATUS.DELETED,
                     deletedAt: now,
@@ -286,6 +346,7 @@ class VendorService {
             } else {
                 const user = await getUserById(id, '', null, { session, lean: true });
                 if (user) {
+                    resolvedUserId = user._id;
                     await User.findByIdAndUpdate(id, {
                         status: STATUS.DELETED,
                         deletedAt: now,
@@ -295,6 +356,7 @@ class VendorService {
                     const vendorProfile = await getBusinessBy({ user: id }, '', null, { session, lean: true });
                     if (vendorProfile) {
                         vendorIdToClean = vendorProfile._id;
+                        resolvedVendorId = vendorProfile._id;
                         await Vendor.findByIdAndUpdate(vendorProfile._id, { isApproved: false }, { session });
                     }
                 }
@@ -311,7 +373,7 @@ class VendorService {
         });
 
         session.endSession();
-        await this.invalidateVendorCaches(id);
+        await this.invalidateVendorCaches(resolvedVendorId, resolvedUserId);
         return true;
     }
 
@@ -336,7 +398,7 @@ class VendorService {
         session.endSession();
 
         NotificationService.notifyDocumentVerification(doc.vendor, "A Category Specific Document", status === 'approved' || status === 'verified');
-        await this.invalidateVendorCaches(doc.vendor);
+        await this.invalidateVendorCaches(doc.vendor, doc.user);
         return doc;
     }
 
@@ -348,6 +410,7 @@ class VendorService {
         const { vendorId, documentField, index, sync = false } = data;
         
         let vendor = await getBusinessById(vendorId, '', null, { lean: true });
+        if (!vendor) vendor = await getBusinessBy({ user: vendorId }, '', null, { lean: true });
         if (!vendor) throw new AppError(RESPONSE_MESSAGES.VENDOR.NOT_FOUND, HTTP_STATUS.NOT_FOUND);
 
         let doc = null;
@@ -368,12 +431,13 @@ class VendorService {
             ? `documents.${documentField}.${index}.status`
             : `documents.${documentField}.status`;
 
-        await Vendor.findByIdAndUpdate(vendorId, { $set: { [updatePath]: 'processing' } });
+        await Vendor.findByIdAndUpdate(vendor._id, { $set: { [updatePath]: 'processing' } });
+        await this.invalidateVendorCaches(vendor._id, vendor.user);
 
-        await enqueueOCRVerification(vendorId, documentField, index, req?.user?.id);
+        await enqueueOCRVerification(vendor._id, documentField, index, req?.user?.id);
 
         return {
-            vendorId,
+            vendorId: vendor._id,
             documentField,
             index,
             status: 'processing',
@@ -386,7 +450,10 @@ class VendorService {
         let identityData = null;
         
         let vendor = await getBusinessById(vendorId, '', null, { lean: false });
+        if (!vendor) vendor = await getBusinessBy({ user: vendorId }, '', null, { lean: false });
         if (!vendor) throw new AppError(RESPONSE_MESSAGES.VENDOR.NOT_FOUND, HTTP_STATUS.NOT_FOUND);
+
+        const resolvedVendorId = vendor._id;
 
         let doc = null;
         if (Array.isArray(vendor.documents[documentField])) {
@@ -410,7 +477,7 @@ class VendorService {
         const session = await mongoose.startSession();
         await session.withTransaction(async () => {
             identityData = {
-                vendor: vendorId,
+                vendor: resolvedVendorId,
                 docType: ocrResult.idType,
                 idNumber: ocrResult.identifiedId || "UNKNOWN",
                 name: ocrResult.name,
@@ -419,12 +486,12 @@ class VendorService {
             };
 
             await VerifiedIdentity.findOneAndUpdate(
-                { vendor: vendorId, docType: ocrResult.idType },
+                { vendor: resolvedVendorId, docType: ocrResult.idType },
                 identityData,
                 { upsert: true, session }
             );
 
-            let vendorToUpdate = await getBusinessById(vendorId, '', null, { session, lean: false });
+            let vendorToUpdate = await getBusinessById(resolvedVendorId, '', null, { session, lean: false });
             
             if (Array.isArray(vendorToUpdate.documents[documentField])) {
                 vendorToUpdate.documents[documentField][index].status = 'verified';
@@ -441,13 +508,13 @@ class VendorService {
             
             await User.findByIdAndUpdate(vendorToUpdate.user, { status: STATUS.ACTIVE }, { session });
 
-            if (req && req.user) await AuditService.logAction(req.user.id, 'OCR_VERIFY', 'DOCUMENT', vendorId, { docType: ocrResult.idType }, req);
+            if (req && req.user) await AuditService.logAction(req.user.id, 'OCR_VERIFY', 'DOCUMENT', resolvedVendorId, { docType: ocrResult.idType }, req);
         });
 
         session.endSession();
 
-        await BusinessService.calculateTrustBadge(vendorId);
-        await this.invalidateVendorCaches(vendorId);
+        await BusinessService.calculateTrustBadge(resolvedVendorId);
+        await this.invalidateVendorCaches(resolvedVendorId, vendor.user);
 
         return identityData;
     }
@@ -455,11 +522,16 @@ class VendorService {
     async verifyManualDocument(data, req = null) {
         const { vendorId, documentField, status, reason, index } = data;
         const session = await mongoose.startSession();
+        let resolvedVendorId = vendorId;
+        let resolvedUserId = null;
         
         await session.withTransaction(async () => {
             let vendor = await getBusinessById(vendorId, '', null, { session, lean: false });
             if (!vendor) vendor = await getBusinessBy({ user: vendorId }, '', null, { session, lean: false });
             if (!vendor) throw new AppError(RESPONSE_MESSAGES.VENDOR.NOT_FOUND, HTTP_STATUS.NOT_FOUND);
+
+            resolvedVendorId = vendor._id;
+            resolvedUserId = vendor.user;
             
             const pathParts = documentField.includes('.') ? documentField.split('.') : ['documents', documentField];
             let parent = vendor;
@@ -496,9 +568,9 @@ class VendorService {
 
         session.endSession();
 
-        NotificationService.notifyDocumentVerification(vendorId, documentField, status === 'verified' || status === 'approved');
-        await BusinessService.calculateTrustBadge(vendorId);
-        await this.invalidateVendorCaches(vendorId);
+        NotificationService.notifyDocumentVerification(resolvedVendorId, documentField, status === 'verified' || status === 'approved');
+        await BusinessService.calculateTrustBadge(resolvedVendorId);
+        await this.invalidateVendorCaches(resolvedVendorId, resolvedUserId);
 
         return true;
     }

@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 import Notification from "@/core/Models/Notification.js";
-import { getNotificationsBy } from "@/core/Helpers/queryHelpers.js";
 import AppError from "../AppError.js";
 
 export async function getNotifications(options = {}) {
@@ -21,11 +20,14 @@ export async function getNotifications(options = {}) {
                             $project: {
                                 _id: 0,
                                 id: '$_id',
+                                referenceId: 1,
+                                referenceType: 1,
                                 title: 1,
                                 message: 1,
                                 imageUrl: 1,
                                 isRead: 1,
-                                createdAt: 1
+                                createdAt: 1,
+                                type: 1
                             }
                         }
                     ],

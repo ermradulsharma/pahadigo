@@ -1,9 +1,6 @@
-import mongoose from "mongoose";
 import CategoryDocument from '../../Models/CategoryDocument.js';
-import Category from '../../Models/Category.js';
 import { DEFAULTS } from '../../Constants/index.js';
 import { CATEGORY_SLUGS } from '../../Constants/categories.js';
-import connectDB from "../../Config/db.js";
 
 const slugify = (text) => {
   return text.toString().toLowerCase()
@@ -138,6 +135,28 @@ const DATA = [
       "Driver Hill Area Driving Certificate",
       "Medical Emergency Plan",
       "Yatra Registration Proof"
+    ],
+    isActive: DEFAULTS.TRUE
+  },
+  {
+    category_slug: CATEGORY_SLUGS.SKIING,
+    documents: [
+      "Adventure Sports License",
+      "Ski Instructor Certification",
+      "Equipment Safety Check Certificate",
+      "Insurance Coverage Document",
+      "Emergency Evacuation Plan"
+    ],
+    isActive: DEFAULTS.TRUE
+  },
+  {
+    category_slug: CATEGORY_SLUGS.PARAGLIDING,
+    documents: [
+      "Adventure Sports License",
+      "Pilot Tandem License",
+      "Glider Airworthiness & Equipment Certificate",
+      "Takeoff & Landing Site Permission",
+      "Insurance Coverage Document"
     ],
     isActive: DEFAULTS.TRUE
   }

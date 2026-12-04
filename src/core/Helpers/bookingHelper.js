@@ -1,47 +1,8 @@
-import { BOOKING_STATUS, PAYMENT_STATUS } from '../Constants/index.js';
+import { BOOKING_STATUS } from '../Constants/index.js';
 import { businessPayload, getBusinessDetailsForBooking, userPayload } from './index.js';
+import { calculateCancellationRefund } from './Booking/cancellationRefund.js';
 
-/**
- * Booking Payload & Cancellation Policy Helpers
- */
-
-/**
- * Calculates real-time refundable amount for a booking based on tiered cancellation policy.
- * - Only paid bookings are eligible for refund.
- * - > 7 days (168 hours) before start date: 100% refund
- * - 48 hours to 7 days before start date: 50% refund
- * - < 48 hours before start date (or already started): 0% refund
- * @param {Object} b - Lean or raw Booking object
- * @param {number|Date} [now=Date.now()] - Current timestamp for deterministic evaluation
- * @returns {number} Real-time refundable amount (0 if unpaid or non-refundable)
- */
-export const calculateCancellationRefund = (b, now = Date.now()) => {
-    if (!b) return 0;
-
-    const isPaid = b.paymentStatus === PAYMENT_STATUS.PAID || b.paymentStatus === 'paid';
-    if (!isPaid) return 0;
-
-    if (!b.startDate) return 0;
-
-    const tripStartTime = new Date(b.startDate).getTime();
-    if (isNaN(tripStartTime)) return 0;
-
-    const currentTimestamp = typeof now === 'number' ? now : new Date(now).getTime();
-    const msUntilTrip = tripStartTime - currentTimestamp;
-    const hoursUntilTrip = msUntilTrip / (1000 * 60 * 60);
-
-    let refundPercentage = 0;
-    if (hoursUntilTrip > 7 * 24) {
-        refundPercentage = 1.0;
-    } else if (hoursUntilTrip >= 48) {
-        refundPercentage = 0.5;
-    } else {
-        refundPercentage = 0.0;
-    }
-
-    const totalPaid = Number(b.pricing?.total) || 0;
-    return Math.round(totalPaid * refundPercentage);
-};
+export { calculateCancellationRefund };
 
 /**
  * Formats a booking document into standard clean API response payload.

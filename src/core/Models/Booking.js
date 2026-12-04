@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { DEFAULTS, PAYMENT_GATEWAYS, BOOKING_STATUS, PAYMENT_STATUS, REFUND_STATUS, PAYOUT_STATUS } from '../Constants/index.js';
 
 const BookingSchema = new mongoose.Schema({
-    bookingCode: { type: String, unique: DEFAULTS.TRUE, index: DEFAULTS.TRUE },
+    bookingCode: { type: String, unique: DEFAULTS.TRUE },
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: DEFAULTS.TRUE, index: DEFAULTS.TRUE },
     vendor: { type: mongoose.Schema.Types.ObjectId, ref: 'Vendor', required: DEFAULTS.TRUE, index: DEFAULTS.TRUE },
     package: { type: mongoose.Schema.Types.ObjectId, ref: 'VendorPackage', required: DEFAULTS.TRUE, index: DEFAULTS.TRUE },
@@ -99,6 +99,22 @@ const BookingSchema = new mongoose.Schema({
         cancelledBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: DEFAULTS.NULL },
         cancelledAt: { type: Date, default: DEFAULTS.NULL },
         role: { type: String, default: DEFAULTS.NULL }
+    },
+
+    // Immutable snapshot of the item's cancellation policy at booking time
+    cancellationPolicy: {
+        policyId: { type: mongoose.Schema.Types.ObjectId, ref: 'CancellationPolicy', default: DEFAULTS.NULL },
+        name: { type: String, default: DEFAULTS.NULL },
+        slug: { type: String, default: DEFAULTS.NULL },
+        type: { type: String, default: DEFAULTS.NULL },
+        isRefundable: { type: Boolean, default: DEFAULTS.TRUE },
+        isPlatformFeeRefundable: { type: Boolean, default: DEFAULTS.FALSE },
+        rules: [{
+            hoursBeforeStart: { type: Number, min: 0 },
+            refundPercentage: { type: Number, min: 0, max: 100 },
+            deductionFee: { type: Number, min: 0, default: 0 },
+            label: { type: String, default: DEFAULTS.NULL }
+        }]
     }
 }, {
     timestamps: DEFAULTS.TRUE,
@@ -106,7 +122,7 @@ const BookingSchema = new mongoose.Schema({
     toObject: { virtuals: DEFAULTS.TRUE, getters: DEFAULTS.TRUE }
 });
 
-BookingSchema.index({ 'item.itemId': 1 });
+// Compound index covers queries on item.itemId alone, or with status and dates
 BookingSchema.index({ 'item.itemId': 1, status: 1, startDate: 1, endDate: 1 });
 BookingSchema.index({ createdAt: -1 });
 

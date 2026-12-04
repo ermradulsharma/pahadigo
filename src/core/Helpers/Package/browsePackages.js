@@ -1,7 +1,7 @@
 /**
  * @file browsePackages.js
  * @module core/Helpers/browsePackages
- * @description High-performance public browsing, filtering, and discovery engine for PahadiGo packages.
+ * @description High-performance public browsing, filtering, and discovery engine for Tripdhara packages.
  *
  * Fulfills all core business and compliance rules:
  * 1. Vendor Basic Status  : active: true, isOperating: true, isApproved: true, deletedAt: null
@@ -30,6 +30,7 @@ import { STATUS, VERIFICATION_STATUS, VENDOR_PROFILE_TYPES } from '@/core/Consta
 import { getLocationPoint } from '@/core/Helpers/addressHelper.js';
 import { normalizeCoordinates, calculateDistanceKm } from '@/core/Services/Shared/PackageCore.js';
 import { formatPackageItem } from '@/core/Helpers/search.js';
+import { escapeRegex } from '@/core/Helpers/security.js';
 import { packageItemResponse } from './packageResponse.js';
 import { paginateItems, buildEmptyResult, schemaKey } from './shared.js';
 
@@ -116,7 +117,7 @@ function getBrowseCacheKey(q) {
  * @returns {Promise<Object>} Formatted result object with items, ratings, wishlist flags, and pagination
  */
 export async function getBrowsePackages(options = {}) {
-    const { userId, page = 1, limit = 10, minPrice = 0, maxPrice = null, format, sort = '', query = '', category = '', lat = null, lng = null, radius = null, address = '' } = options;
+    const { userId, page = 1, limit = 10, minPrice = 0, maxPrice = null, format, sort = 'newest', query = '', category = '', lat = null, lng = null, radius = null, address = '' } = options;
 
     let isFlat = false;
     if (format === 'flat') isFlat = true;
@@ -216,7 +217,7 @@ export async function getBrowsePackages(options = {}) {
 
     // 1.5 Address / Location Pre-Filter: Dual match on vendor business address and package location
     if (address && typeof address === 'string' && address.trim()) {
-        const addrRegex = new RegExp(address.trim(), 'i');
+        const addrRegex = new RegExp(escapeRegex(address.trim()), 'i');
 
         // Priority 1: Match directly on vendor registered business address
         const vendorAddressQuery = {
@@ -298,7 +299,7 @@ export async function getBrowsePackages(options = {}) {
 
     // 2.2 Text / Keyword Search (across item title, description, address, city)
     if (query && typeof query === 'string' && query.trim()) {
-        const qRegex = new RegExp(query.trim(), 'i');
+        const qRegex = new RegExp(escapeRegex(query.trim()), 'i');
         pipeline.push({
             $match: {
                 $or: [

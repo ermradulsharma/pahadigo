@@ -1,5 +1,6 @@
 import AdminAuthService from '@/core/Services/Auth/Admin/AuthService.js';
 import UserAuthService from '@/core/Services/Auth/User/AuthService.js';
+import UserProfileService from '@/core/Services/Auth/User/ProfileService.js';
 import BaseAuthService from '@/core/Services/Auth/BaseAuthService.js';
 
 /**
@@ -9,11 +10,13 @@ import BaseAuthService from '@/core/Services/Auth/BaseAuthService.js';
 export {
   AdminAuthService,
   UserAuthService,
+  UserProfileService,
   BaseAuthService
 };
 
 export default {
   admin: AdminAuthService,
   user: UserAuthService,
+  userProfile: UserProfileService,
   base: BaseAuthService
 };

@@ -34,12 +34,25 @@ export const uploadToCloudinary = async (file, folder = 'general') => {
 
         const base64Image = `data:${mimeType};base64,${buffer.toString('base64')}`;
         
+        const brandFolder = process.env.CLOUDINARY_FOLDER || 'tripdhara';
+        const uploadPreset = process.env.CLOUDINARY_UPLOAD_PRESET;
+
+        const cleanFolder = String(folder || 'general')
+            .split('/')
+            .map(seg => seg.trim().replace(/[^a-zA-Z0-9_-]/g, ''))
+            .filter(seg => seg && seg !== '.' && seg !== '..')
+            .join('/') || 'general';
+        const uploadOptions = { 
+            folder: `${brandFolder}/${cleanFolder}`, 
+            resource_type: 'auto' 
+        };
+
+        if (uploadPreset) {
+            uploadOptions.upload_preset = uploadPreset;
+        }
+
         const uploadResponse = await withRetry(async () => {
-            return await cloudinary.uploader.upload(base64Image, { 
-                folder: `pahadigo/${folder}`, 
-                upload_preset: 'pahadigo_uploads', 
-                resource_type: 'auto' 
-            });
+            return await cloudinary.uploader.upload(base64Image, uploadOptions);
         }, { maxRetries: 3, baseDelayMs: 1000 });
 
         return { url: uploadResponse.secure_url, publicId: uploadResponse.public_id };

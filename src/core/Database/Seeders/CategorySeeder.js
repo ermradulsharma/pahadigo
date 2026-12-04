@@ -33,9 +33,15 @@ export const seedCategories = async () => {
                 results.existing++;
             }
         } catch (error) {
+            console.error(`[CategorySeeder] Failed to seed ${cat.name}:`, error);
             results.errors.push({ name: cat.name, error: error.message });
         }
     }
+
+    if (results.errors.length > 0) {
+        throw new Error(`CategorySeeder failed for: ${results.errors.map(e => e.name).join(', ')}`);
+    }
+
     return results;
 };
 

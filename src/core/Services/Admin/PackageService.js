@@ -5,6 +5,7 @@ import AppError from '@/core/Helpers/AppError.js';
 import CacheService from '@/core/Services/CacheService.js';
 import mongoose from 'mongoose';
 import { getPackagesBy, getPackageBy } from '@/core/Helpers/queryHelpers.js';
+import { clearBrowseCache } from '@/core/Helpers/Package/testBrowsePackages.js';
 
 /**
  * PackageService (Admin Role)
@@ -13,7 +14,10 @@ import { getPackagesBy, getPackageBy } from '@/core/Helpers/queryHelpers.js';
 class PackageService {
 
     async invalidatePackageCaches(vendorId = null, serviceId = null) {
+        clearBrowseCache();
         await CacheService.del('admin:packages:all');
+        await CacheService.deletePattern('admin:packages:*');
+        await CacheService.deletePattern('packages:*');
         if (vendorId) await CacheService.del(`admin:packages:vendor:${vendorId}`);
         if (serviceId) await CacheService.del(`admin:packages:item:${serviceId}`);
     }
@@ -86,17 +90,30 @@ class PackageService {
 
             if (!pkg) throw new AppError(RESPONSE_MESSAGES.PACKAGE.NOT_FOUND, HTTP_STATUS.NOT_FOUND);
 
-            const list = pkg[serviceType];
-            if (!list) throw new AppError(`Invalid service type: ${serviceType}`, HTTP_STATUS.BAD_REQUEST);
+            let targetType = serviceType;
+            const categoryFields = Object.keys(Package.schema.paths)
+                .filter(p => !p.includes('.') && Array.isArray(Package.schema.paths[p].options?.type));
+
+            if (!targetType || !Array.isArray(pkg[targetType]) || !pkg[targetType].some(s => s._id?.toString() === serviceId)) {
+                for (const key of categoryFields) {
+                    if (Array.isArray(pkg[key]) && pkg[key].some(s => s._id?.toString() === serviceId)) {
+                        targetType = key;
+                        break;
+                    }
+                }
+            }
+
+            const list = pkg[targetType];
+            if (!list) throw new AppError(`Invalid service type: ${serviceType || 'unknown'}`, HTTP_STATUS.BAD_REQUEST);
 
             const idx = list.findIndex(s => s._id.toString() === serviceId);
             if (idx === -1) throw new AppError(RESPONSE_MESSAGES.ITEM.NOT_FOUND, HTTP_STATUS.NOT_FOUND);
 
-            pkg[serviceType][idx].isActive = status;
-            pkg.markModified(serviceType);
+            pkg[targetType][idx].isActive = status;
+            pkg.markModified(targetType);
             await pkg.save({ session });
             
-            updatedItem = pkg[serviceType][idx];
+            updatedItem = pkg[targetType][idx];
         });
 
         session.endSession();
@@ -153,16 +170,14 @@ class PackageService {
             const categoryFields = Object.keys(Package.schema.paths)
                 .filter(p => !p.includes('.') && Array.isArray(Package.schema.paths[p].options.type));
 
-            const pkg = await getPackageBy({
+            const pkg = await Package.findOne({
                 $or: categoryFields.map(key => ({ [`${key}._id`]: oid }))
             }).session(session);
 
             if (!pkg) throw new AppError(RESPONSE_MESSAGES.ITEM.NOT_FOUND, HTTP_STATUS.NOT_FOUND);
 
-            const EXCLUDED_KEYS = ['_id', 'vendor', 'business', 'createdAt', 'updatedAt', '__v'];
-            for (const key of Object.keys(pkg.toObject())) {
-                if (EXCLUDED_KEYS.includes(key)) continue;
-                const item = pkg[key]?.id(oid);
+            for (const key of categoryFields) {
+                const item = pkg[key].id(oid);
                 if (item) {
                     Object.assign(item, data);
                     pkg.markModified(key);
@@ -218,7 +233,7 @@ class PackageService {
         if (cached) return cached;
 
         const packages = await getPackagesBy({
-            $or: [{ vendor: vendorId }, { business: vendorId }]
+            $or: [{ vendor: vendorId }, { business: vendorId }, { user: vendorId }]
         }, '', { path: 'vendor', select: 'name email' });
 
         const services = [];

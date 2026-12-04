@@ -1,21 +1,24 @@
 import ClientAbout from './ClientAbout.js';
 
 export const metadata = {
-    title: 'About Us - Empowering Himalayan Travel & Local Tourism',
-    description: 'Learn about PahadiGo, our mission to empower local Himalayan communities, host verified homestays, licensed cab drivers, and authentic trekking experiences across Himachal Pradesh.',
+    title: 'About Tripdhara - Premier Himalayan Tour & Travel Platform',
+    description: 'Tripdhara is a premier Himalayan Tour and Travel Company headquartered in Rishikesh & Dehradun, Uttarakhand. Empowering local homestays, trekking guides, river rafting, and adventure operators across the Himalayas.',
     keywords: [
-        'About PahadiGo',
-        'Himachal Travel Platform',
-        'Himalayan Tourism Marketplace',
+        'About Tripdhara',
+        'Tripdhara Tour and Travel Company',
+        'Himalayan Travel Platform',
         'Er. Mradul Sharma',
-        'PahadiGo Mission',
-        'Local Himachal Vendors'
+        'Uttarakhand Tour Packages',
+        'Himachal Homestays',
+        'Rishikesh Rafting & Bungee',
+        'Chardham Yatra Packages',
+        'Kedarkantha Trekking'
     ],
     openGraph: {
-        title: 'About Us | PahadiGo - Empowering Himalayan Travel',
-        description: 'Empowering local Himalayan hosts, verified cab drivers, and outdoor guides with technology.',
-        url: 'https://pahadigo.co.in/about',
-        siteName: 'PahadiGo',
+        title: 'About Tripdhara | Premier Himalayan Tour & Travel Platform',
+        description: 'Organizing Himalayan travel by bridging global explorers with verified local hosts, homestays, and adventure leaders.',
+        url: 'https://tripdhara.in/about',
+        siteName: 'Tripdhara',
         type: 'website',
     },
     alternates: {
@@ -24,5 +27,57 @@ export const metadata = {
 };
 
 export default function AboutPage() {
-    return <ClientAbout />;
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tripdhara.in';
+
+    const aboutJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'AboutPage',
+                '@id': `${siteUrl}/about#webpage`,
+                url: `${siteUrl}/about`,
+                name: 'About Tripdhara',
+                description: 'Overview of Tripdhara, our vision, mission, 9 core services, and leadership in Himalayan tourism.',
+                isPartOf: {
+                    '@type': 'WebSite',
+                    '@id': `${siteUrl}/#website`,
+                    name: 'Tripdhara',
+                    url: siteUrl
+                }
+            },
+            {
+                '@type': 'TravelAgency',
+                '@id': `${siteUrl}/#organization`,
+                name: 'Tripdhara',
+                url: siteUrl,
+                logo: `${siteUrl}/logo.png`,
+                founder: {
+                    '@type': 'Person',
+                    name: 'Er. Mradul Sharma',
+                    jobTitle: 'Founder & Lead Architect'
+                },
+                address: {
+                    '@type': 'PostalAddress',
+                    addressLocality: 'Rishikesh / Dehradun',
+                    addressRegion: 'Uttarakhand',
+                    addressCountry: 'IN'
+                },
+                telephone: '+91-7017288052',
+                email: 'contact@tripdhara.com',
+                sameAs: [
+                    'https://tripdhara.in'
+                ]
+            }
+        ]
+    };
+
+    return (
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+            />
+            <ClientAbout />
+        </>
+    );
 }

@@ -1,4 +1,5 @@
 import Setting from '@/core/Models/Setting.js';
+import dbConnect from '@/core/Config/db.js';
 import { clearAppConfigCache } from '@/core/Lib/appConfig.js';
 import AppError from '@/core/Helpers/AppError.js';
 import { getSettingBy } from '@/core/Helpers/queryHelpers.js';
@@ -8,34 +9,36 @@ import { getSettingBy } from '@/core/Helpers/queryHelpers.js';
  * Administration of global application configurations and system-level parameters.
  */
 class SettingsService {
-  async getSettings() {
-    let setting = await getSettingBy();
-    if (!setting) {
-      const newSetting = await Setting.create({});
-      setting = newSetting.toObject();
-    }
-    return setting;
-  }
-
-  async updateSettings(data) {
-    let setting = await Setting.findOne();
-    if (!setting) {
-      setting = new Setting(data);
-    } else {
-      setting.set(data);
+    async getSettings() {
+        await dbConnect();
+        let setting = await Setting.findOne({});
+        if (!setting) {
+            const newSetting = await Setting.create({});
+            setting = newSetting.toObject();
+        }
+        return setting;
     }
 
-    await setting.save();
+    async updateSettings(data) {
+        await dbConnect();
+        let setting = await Setting.findOne();
+        if (!setting) {
+            setting = new Setting(data);
+        } else {
+            setting.set(data);
+        }
 
-    // Ensure cache is refreshed
-    try {
-      clearAppConfigCache();
-    } catch (e) {
-      // Log failure but don't fail request
+        await setting.save();
+
+        // Ensure cache is refreshed
+        try {
+            clearAppConfigCache();
+        } catch (e) {
+            // Log failure but don't fail request
+        }
+
+        return setting.toObject();
     }
-
-    return setting.toObject();
-  }
 }
 
 export default new SettingsService();

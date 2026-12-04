@@ -42,7 +42,7 @@ export const getAppConfig = async (forceReal = DEFAULTS.FALSE) => {
                 upstash_url: SYSTEM_ENV.UPSTASH_REDIS_REST_URL || DEFAULTS.NULL,
                 upstash_token: SYSTEM_ENV.UPSTASH_REDIS_REST_TOKEN || DEFAULTS.NULL,
                 upstash_tcp_url: SYSTEM_ENV.UPSTASH_REDIS_URL || DEFAULTS.NULL,
-                standard_url: SYSTEM_ENV.PAHADIGO_REDIS_URL || DEFAULTS.NULL,
+                standard_url: SYSTEM_ENV.TRIPDHARA_REDIS_URL || SYSTEM_ENV.PAHADIGO_REDIS_URL || DEFAULTS.NULL,
             },
             api_url: APP_DETAILS.API_URL,
             debug_mode: isDebugString,
@@ -82,7 +82,7 @@ export const getAppConfig = async (forceReal = DEFAULTS.FALSE) => {
             secrets: {
                 social_pass: APP_SECRETS.SOCIAL_PASS,
                 other_account_pass: APP_SECRETS.OTHER_ACCOUNT_PASS,
-                master_otp: APP_SECRETS.MASTER_OTP || '888888',
+                master_otp: APP_SECRETS.MASTER_OTP || null,
                 cron_secret: process.env.CRON_SECRET || DEFAULTS.NULL
             }
         };
@@ -129,7 +129,7 @@ export const getAppConfig = async (forceReal = DEFAULTS.FALSE) => {
                 upstash_url: dbSettings.upstash_redis_rest_url || SYSTEM_ENV.UPSTASH_REDIS_REST_URL || DEFAULTS.NULL,
                 upstash_token: dbSettings.upstash_redis_rest_token || SYSTEM_ENV.UPSTASH_REDIS_REST_TOKEN || DEFAULTS.NULL,
                 upstash_tcp_url: dbSettings.upstash_redis_url || SYSTEM_ENV.UPSTASH_REDIS_URL || DEFAULTS.NULL,
-                standard_url: dbSettings.pahadigo_redis_url || SYSTEM_ENV.PAHADIGO_REDIS_URL || DEFAULTS.NULL,
+                standard_url: dbSettings.tripdhara_redis_url || dbSettings.pahadigo_redis_url || SYSTEM_ENV.TRIPDHARA_REDIS_URL || SYSTEM_ENV.PAHADIGO_REDIS_URL || DEFAULTS.NULL,
             },
             api_url: dbSettings.api_url || APP_DETAILS.API_URL,
             debug_mode: dbSettings.debug_mode ?? isDebugString,
@@ -211,7 +211,7 @@ export const getAppConfig = async (forceReal = DEFAULTS.FALSE) => {
                 upstash_url: SYSTEM_ENV.UPSTASH_REDIS_REST_URL || DEFAULTS.NULL,
                 upstash_token: SYSTEM_ENV.UPSTASH_REDIS_REST_TOKEN || DEFAULTS.NULL,
                 upstash_tcp_url: SYSTEM_ENV.UPSTASH_REDIS_URL || DEFAULTS.NULL,
-                standard_url: SYSTEM_ENV.PAHADIGO_REDIS_URL || DEFAULTS.NULL,
+                standard_url: SYSTEM_ENV.TRIPDHARA_REDIS_URL || SYSTEM_ENV.PAHADIGO_REDIS_URL || DEFAULTS.NULL,
             },
             api_url: APP_DETAILS.API_URL,
             debug_mode: isDebugString,

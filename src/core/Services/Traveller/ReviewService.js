@@ -1,7 +1,7 @@
 import Review from '@/core/Models/Review.js';
 import Booking from '@/core/Models/Booking.js';
 import BusinessService from '@/core/Services/Vendor/BusinessService.js';
-import { AppError } from '@/core/Errors/AppError.js';
+import AppError from '@/core/Errors/AppError.js';
 import { getManyBy, getBookingBy, getReviewBy, deleteById } from '@/core/Helpers/queryHelpers.js';
 import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 

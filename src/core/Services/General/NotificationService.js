@@ -12,6 +12,7 @@ import { STATUS, SYSTEM_ENV } from '@/core/Constants/index.js';
 import Notification from '@/core/Models/Notification.js';
 import CacheService from '@/core/Services/CacheService.js';
 import { EventEmitter } from 'events';
+import NotificationDispatcher from '@/core/Helpers/Notifications/NotificationDispatcher';
 
 // In-memory event emitter for live real-time notification push (SSE)
 export const notificationEmitter = new EventEmitter();
@@ -42,7 +43,7 @@ class NotificationService {
             const notif = await Notification.create(payload);
             try {
                 await CacheService.del(`user:notifications:unread:${payload.recipient}`);
-            } catch {}
+            } catch { }
 
             // Broadcast real-time event to connected SSE clients
             try {
@@ -50,7 +51,7 @@ class NotificationService {
                     recipientId: payload.recipient.toString(),
                     notification: notif
                 });
-            } catch {}
+            } catch { }
 
             return notif;
         } catch (error) {
@@ -107,16 +108,14 @@ class NotificationService {
         const config = await getAppConfig();
         const transporter = await this._getTransporter(config);
 
-        const isGmail = Boolean(config.smtp?.host && config.smtp.host.toLowerCase().includes('gmail'));
-        const configuredFrom = config.smtp?.from_address || config.smtp?.from_email;
-        // For Gmail SMTP, sending address must match authenticated user to avoid 550 relay/auth rejection.
-        // Custom domain is retained in replyTo so user replies reach the official inbox.
-        const fromAddress = (isGmail && config.smtp?.user) ? config.smtp.user : (configuredFrom || config.smtp?.user);
-        const fromName = config.smtp?.from_name || 'Tripdhara';
-        const replyToAddress = configuredFrom || fromAddress;
+        //  configuration from .envSMTP
+        const fromAddress = config.smtp?.from_address || config.smtp?.user;
+        const fromName = config.smtp?.from_name;
+        const replyToAddress = config.smtp?.from_address;
 
-        const toRecipient = toName && typeof to === 'string' ? { name: toName, address: to } : to;
+        const toRecipient = toName ? { name: toName, address: to } : to;
         const fromRecipient = fromAddress ? { name: fromName, address: fromAddress } : fromName;
+        const replyRecipient = replyToAddress ? { name: fromName, address: replyToAddress } : fromName;
 
         const plainText = text || (html ? html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : undefined);
 
@@ -124,7 +123,7 @@ class NotificationService {
             return await transporter.sendMail({
                 from: fromRecipient,
                 to: toRecipient,
-                replyTo: replyToAddress ? { name: fromName, address: replyToAddress } : undefined,
+                replyTo: replyRecipient,
                 subject,
                 html,
                 ...(plainText && { text: plainText }),
@@ -133,6 +132,34 @@ class NotificationService {
         } catch (error) {
             throw error;
         }
+    }
+
+    async _dispatchNotification({ email, push, contextName = 'Notification' }) {
+        const tasks = [];
+        const taskNames = [];
+
+        // 1. Email Task
+        if (email && email.to && email.html) {
+            tasks.push(this._sendEmailHelper(email));
+            taskNames.push('Email');
+        }
+
+        // 2. Push Notification Task (Optional, only if FCM Token present)
+        if (push && push.fcmToken) {
+            tasks.push(this._sendPushNotificationPayload(push));
+            taskNames.push('PushNotification');
+        }
+
+        if (tasks.length === 0) return true;
+
+        // 3. Parallel Execution with Fail-Safe Logging
+        const results = await Promise.allSettled(tasks);
+
+        results.forEach((res, index) => {
+            if (res.status === 'rejected') getLogger().error({ err: res.reason, task: taskNames[index], email: email?.to }, `[NotificationService] ${contextName} subtask failed: ${taskNames[index]}`);
+        });
+
+        return true;
     }
 
     async _sendPushNotificationPayload(details) {
@@ -145,8 +172,9 @@ class NotificationService {
                     ...(details?.image && { image: details?.image }),
                 },
                 {
-                    type: details?.type,
-                    ...(details?.id && { id: details?.id }),
+                    referenceId: details?.id,
+                    referenceType: details?.type,
+                    role: details?.role
                 }
             );
         }
@@ -155,23 +183,6 @@ class NotificationService {
 
     async sendPushNotification(token, notification, data = {}) {
         return await PushNotificationService.sendToDevice(token, notification, data);
-    }
-
-    // =========================================================== //
-    //                                                             //
-    //                        USER NOTIFICATIONS                   //
-    //                                                             //
-    // =========================================================== //
-
-    async sendSecureCodeEmail(email, data) {
-        try {
-            const details = { OTP: data }
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.USER.OTP, details);
-            await this._sendEmailHelper({ to: email, subject: NOTIFICATION.SUBJECT.AUTH.OTP, html: html });
-            return true;
-        } catch (error) {
-            return false;
-        }
     }
 
     async sendSMS(phone, message) {
@@ -206,494 +217,218 @@ class NotificationService {
         }
     }
 
-    async sendAlertEmail(email, details, metadata = {}) {
-        try {
-            const config = await getAppConfig();
-            const baseUrl = config?.app?.url || 'https://tripdhara.com';
-            const securityUrl = `${baseUrl}/security`;
-            const revokeUrl = metadata.sessionId ? `${baseUrl}/auth/revoke-session?id=${metadata.sessionId}` : `${baseUrl}/security`;
-
-            const account = {
-                NAME: details.name,
-                ACCOUNT_IDENTIFIER: details.email,
-                ROLE: details.role,
-
-                AUTH_METHOD: metadata.authMethod,
-
-                // rawDevice
-                OS: metadata.rawDevice.os,
-                BROWSER: metadata.rawDevice.browser,
-                DEVICE_TYPE: metadata.rawDevice.deviceType,
-                DEVICE_NAME: metadata.rawDevice.deviceName,
-                SUMMARY: metadata.rawDevice.summary,
-
-                // appInfo
-                APP_VERSION: metadata.appInfo.appVersion,
-                PLATFORM: metadata.appInfo.platform,
-                DEVICE_ID: metadata.appInfo.deviceId,
-                CARRIER: metadata.appInfo.carrier,
-
-                // ip
-                IP_ADDRESS: metadata.ipAddress,
-                REAL_IP: metadata.realIp,
-                IP: metadata.ip,
-
-                // Device
-                DEVICE: metadata.device,
-
-                // location
-                LOCATION: metadata.location,
-
-                // cdn
-                DATACENTER: metadata.cdn.datacenter,
-                TIME: details.loginTime,
-                NEW_DEVICE_BADGE: Boolean(metadata.isNewDevice),
-                SECURITY_URL: securityUrl,
-                REVOKE_URL: revokeUrl
-            }
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.USER.ALERT, account);
-            await this._sendEmailHelper({ to: email, subject: NOTIFICATION.SUBJECT.AUTH.ALERT, html: html });
-            return true;
-        } catch (error) {
-            return false;
-        }
-    }
-
     async sendLoginAlertSMS(phone, details) {
-        const message = `PahadiGo Alert: Your account was logged in from ${details.device} (${details.location}) at ${details.loginTime}. If this wasn't you, please secure your account.`;
+        const message = `Tripdhara Alert: Your account was logged in from ${details.device} (${details.location}) at ${details.loginTime}. If this wasn't you, please secure your account.`;
         return await this.sendSMS(phone, message);
     }
 
-    async sendWelcomeEmail(email, details) {
+    async sendBookingNotification(bookingId, status) {
         try {
-            const config = await getAppConfig();
-            const exploreUrl = config?.app?.url ? `${config.app.url}/explore` : 'https://tripdhara.com/explore';
-            const account = {
-                NAME: details?.name || '',
-                ACCOUNT_IDENTIFIER: email || details?.email || '',
-                JOIN_DATE: details?.createdAt || '',
-                EXPLORE_URL: exploreUrl
-            }
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.USER.WELCOME, account);
-            await this._sendEmailHelper({ to: email, subject: NOTIFICATION.SUBJECT.AUTH.WELCOME, html: html });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error }, "[NotificationService] sendWelcomeEmail Error");
-            return false;
-        }
-    }
+            if (!bookingId) return false;
+            const [booking] = await Promise.all([
+                getBookingById(bookingId)
+            ]);
 
-    // ================================================================== //
-    //                                                                    //
-    //                   USER EVENTS EMAILS                               //
-    //                                                                    //
-    // ================================================================== //
+            const travellerId = booking.user;
+            const businessId = booking.vendor;
+            const packageId = booking.package;
 
-    async sendProfileUpdateEmail(email, details) {
-        try {
-            const defaultAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(details?.name)}&background=ffffff&color=2e7d32&size=128&bold=true`;
-            const account = {
-                USER_NAME: details?.name || '',
-                ACCOUNT_IDENTIFIER: details?.email ? details?.email : details?.phone || '',
-                PHONE: details?.phone || '',
-                EMAIL: details?.email || '',
-                UPDATE_TIME: details?.updatedAt || '',
-                PROFILE_IMAGE: details?.profileImage || defaultAvatar,
-                SECURITY_URL: 'https://tripdhara.com/security'
-            }
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.USER.PROFILE.UPDATED, account);
-            await this._sendEmailHelper({ to: email, subject: NOTIFICATION.SUBJECT.USER.PROFILE_UPDATE, html: html });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error }, "[NotificationService] sendProfileUpdateEmail Error");
-            return false;
-        }
-    }
+            const [traveller, business] = await Promise.all([
+                getUserById(travellerId, 'fcmToken'),
+                getBusinessById(businessId, 'user')
+            ]);
 
+            const vendorId = business.user;
+            const [vendor] = await Promise.all([
+                getUserById(vendorId, 'fcmToken')
+            ]);
 
-    // ================================================================== //
-    //                                                                    //
-    //                   BUSINESS Events Emails                           //
-    //                                                                    //
-    // ================================================================== //
-    async sendBusinessWelcomeEmail(email, details) {
-        try {
-            const businessProfile = details?.businessProfile || {};
-            const businessName = businessProfile?.businessName || 'Partner';
-
-            const accountDetails = {
-                // USER INFO
-                USER_NAME: details?.name || '',
-                FCM_TOKEN: details?.fcmToken,
-                ID: String(details?.id || ''),
-
-                // IMAGE INFO
-                IMAGE_URL: String(businessProfile?.profileImage || details?.profileImage || null),
-
-                // BUSINESS INFO
-                BUSINESS_NAME: businessName,
-                BUSINESS_OWNER_NAME: businessProfile?.ownerName || '',
-                BUSINESS_ADDRESS: businessProfile?.address || '',
-                BUSINESS_PHONE: businessProfile?.businessNumber || ''
+            const payload = {
+                userId: String(booking.user),
+                businessId: String(booking.vendor),
+                packageId: String(booking.package),
+                bookingId: String(booking._id),
+                bookingCode: booking.bookingCode,
+                itemDetails: {
+                    itemId: String(booking.item.itemId),
+                    itemType: booking.item.itemType,
+                    title: booking.item.title,
+                    image: booking.item.url
+                },
+                status: booking.status,
+                paymentStatus: booking.paymentStatus
             };
 
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.BUSINESS.WELCOME, accountDetails);
-            const tasks = [
-                this._sendEmailHelper({
-                    to: email,
-                    toName: accountDetails.BUSINESS_NAME,
-                    subject: NOTIFICATION.SUBJECT.BUSINESS.WELCOME,
-                    html: html
-                })
-            ];
+            // Direct extraction from verified booking document
+            const customerName = booking.traveller.name;
+            const itemTitle = booking.item.title;
+            const bookingCode = booking.bookingCode;
+            const bookingDate = formatIST(booking.startDate, { includeTime: false });
+            const totalAmount = `₹${booking.pricing.total.toLocaleString('en-IN')}`;
 
-            if (accountDetails.FCM_TOKEN) {
-                const payload = {
-                    fcmToken: accountDetails.FCM_TOKEN,
-                    id: accountDetails.ID,
-                    image: accountDetails.IMAGE_URL,
-                    title: NOTIFICATION.PUSH.BUSINESS.TITLE.WELCOME,
-                    body: NOTIFICATION.PUSH.BUSINESS.BODY.WELCOME,
-                    type: NOTIFICATION.PUSH.BUSINESS.TYPE.WELCOME
-                };
-                tasks.push(this._sendPushNotificationPayload(payload));
+            const { adults, children, units } = booking.occupancy;
+            const guestCount = children > 0 ? `${adults} Adults, ${children} Children (${units} Units)` : `${adults} Adults (${units} Units)`;
+
+            let travellerTitle = '';
+            let travellerBody = '';
+            let travellerType = `BOOKING_${status.toUpperCase()}`;
+
+            let vendorTitle = '';
+            let vendorBody = '';
+            let vendorType = `BOOKING_${status.toUpperCase()}`;
+
+            switch (status) {
+                case 'created':
+                    travellerTitle = 'Booking Initiated – Action Required';
+                    travellerBody = `Your booking for "${itemTitle}" (${guestCount}) has been initiated. Please complete the payment of ${totalAmount}.`;
+                    travellerType = 'BOOKING_INITIATED';
+
+                    vendorTitle = `New Booking Request #${bookingCode}`;
+                    vendorBody = `${customerName} has initiated a booking for "${itemTitle}" on ${bookingDate} for ${guestCount} (${totalAmount}). Awaiting payment.`;
+                    vendorType = 'BOOKING_INITIATED';
+                    break;
+
+                case 'confirmed':
+                    travellerTitle = 'Booking Confirmed!';
+                    travellerBody = `Your booking for "${itemTitle}" (${guestCount}) is confirmed for ${bookingDate}. Get ready for a wonderful adventure!`;
+                    travellerType = 'BOOKING_CONFIRMED';
+
+                    vendorTitle = `🎉 New Confirmed Order #${bookingCode}`;
+                    vendorBody = `New booking confirmed! ${customerName} booked "${itemTitle}" for ${bookingDate} (${guestCount}) with a total value of ${totalAmount}. Please prepare arrangements.`;
+                    vendorType = 'NEW_BOOKING';
+                    break;
+
+                case 'ongoing':
+                    travellerTitle = 'Trip Underway – Have Fun!';
+                    travellerBody = `Your trip for "${itemTitle}" (${guestCount}) has officially started. Wishing you a safe and thrilling experience!`;
+                    travellerType = 'BOOKING_ONGOING';
+
+                    vendorTitle = `Activity In Progress #${bookingCode}`;
+                    vendorBody = `${customerName} (${guestCount}) has checked in for "${itemTitle}". Please ensure all safety measures and services are delivered smoothly.`;
+                    vendorType = 'BOOKING_ONGOING';
+                    break;
+
+                case 'completed':
+                    travellerTitle = 'Trip Completed – Rate Your Experience';
+                    travellerBody = `We hope you and your group (${guestCount}) had an amazing time at "${itemTitle}"! Please take a moment to share your review.`;
+                    travellerType = 'BOOKING_COMPLETED';
+
+                    vendorTitle = `Booking Completed #${bookingCode}`;
+                    vendorBody = `Booking #${bookingCode} for "${itemTitle}" (${guestCount}) with ${customerName} has been marked completed. Payout will be processed as per schedule.`;
+                    vendorType = 'BOOKING_COMPLETED';
+                    break;
+
+                case 'cancelled':
+                    travellerTitle = `Booking Cancelled #${bookingCode}`;
+                    travellerBody = `Your booking for "${itemTitle}" (${guestCount}) has been cancelled. Any applicable refund of ${totalAmount} will be credited per policy.`;
+                    travellerType = 'BOOKING_CANCELLED';
+
+                    vendorTitle = `⚠️ Booking Cancelled #${bookingCode}`;
+                    vendorBody = `Booking #${bookingCode} for "${itemTitle}" on ${bookingDate} (${guestCount}) was cancelled by ${customerName}. Dates/slots have been restored to your inventory.`;
+                    vendorType = 'BOOKING_CANCELLED';
+                    break;
+
+                case 'otp_sent':
+                    travellerTitle = 'Check-in Verification OTP';
+                    travellerBody = `Your check-in OTP for "${itemTitle}" (${guestCount}) is ready. Please share this code with the operator upon arrival.`;
+                    travellerType = 'BOOKING_OTP_SENT';
+
+                    vendorTitle = `🔑 Verify Check-in OTP #${bookingCode}`;
+                    vendorBody = `Customer ${customerName} (${guestCount}) has arrived for "${itemTitle}". Please collect and verify their check-in OTP on your portal to begin.`;
+                    vendorType = 'BOOKING_OTP_SENT';
+                    break;
             }
 
-            const results = await Promise.allSettled(tasks);
+            // Dispatch in-app and push notifications to Traveller and Vendor in parallel
+            const pushDispatches = [];
 
-            results.forEach((res, index) => {
-                if (res.status === 'rejected') getLogger().error({ err: res.reason, task: index === 0 ? 'Email' : 'PushNotification', email }, '[NotificationService] sendVendorWelcomeEmail subtask failed');
-            });
+            if (travellerTitle && travellerBody && travellerId) {
+                // Save in-app notification to DB
+                this.createInAppNotification({
+                    recipient: travellerId,
+                    recipientRole: 'traveller',
+                    title: travellerTitle,
+                    message: travellerBody,
+                    type: `BOOKING_${status.toUpperCase()}`,
+                    category: 'booking',
+                    referenceId: booking._id,
+                    referenceModel: 'Booking',
+                    referenceType: `BOOKING_${status.toUpperCase()}`,
+                    priority: status === 'cancelled' ? 'high' : 'medium',
+                    actionUrl: `/traveller/bookings/${booking._id}`,
+                    data: dataPayload,
+                    groupKey: `booking_${booking._id}`,
+                    deliveryStatus: {
+                        inApp: true,
+                        push: {
+                            sent: Boolean(travellerUser && travellerUser.fcmToken),
+                            sentAt: (travellerUser && travellerUser.fcmToken) ? new Date() : null
+                        }
+                    }
+                });
 
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error, email }, '[NotificationService] sendVendorWelcomeEmail Error');
-            return false;
-        }
-    }
-
-    async sendBusinessProfileUpdateEmail(email, details) {
-        try {
-            const businessProfile = details?.businessProfile || {};
-            const businessName = businessProfile?.businessName || 'Partner';
-            const accountDetails = {
-                USER_NAME: details?.name,
-                FCM_TOKEN: details?.fcmToken,
-                IMAGE_URL: businessProfile?.profileImage || details?.profileImage || null,
-                ID: businessProfile?.id || details?.id || '',
-                BUSINESS_NAME: businessName,
-                BUSINESS_OWNER_NAME: businessProfile?.ownerName || '',
-                BUSINESS_ADDRESS: businessProfile?.address || '',
-                BUSINESS_PHONE: businessProfile?.businessNumber || ''
-            };
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.BUSINESS.PROFILE_UPDATE, accountDetails);
-            const tasks = [
-                this._sendEmailHelper({
-                    to: email,
-                    toName: accountDetails.BUSINESS_NAME,
-                    subject: NOTIFICATION.SUBJECT.BUSINESS.PROFILE_UPDATE,
-                    html: html
-                })
-            ];
-            if (accountDetails.FCM_TOKEN) {
-                const payload = {
-                    fcmToken: accountDetails.FCM_TOKEN,
-                    id: accountDetails.ID,
-                    image: accountDetails.IMAGE_URL,
-                    title: NOTIFICATION.PUSH.BUSINESS.TITLE.PROFILE_UPDATE,
-                    body: NOTIFICATION.PUSH.BUSINESS.BODY.PROFILE_UPDATE,
-                    type: NOTIFICATION.PUSH.BUSINESS.TYPE.PROFILE_UPDATE
-                };
-                tasks.push(this._sendPushNotificationPayload(payload));
+                getLogger().info({ travellerId, title: travellerTitle }, '[Push Notification INTENDED for Traveller]');
+                if (travellerUser && travellerUser.fcmToken) {
+                    getLogger().info({ fcmToken: travellerUser.fcmToken.substring(0, 15) }, '=> Enqueueing Push Notification to Traveller');
+                    pushDispatches.push(
+                        enqueuePushNotification(
+                            travellerUser.fcmToken,
+                            { title: travellerTitle, body: travellerBody },
+                            dataPayload
+                        )
+                    );
+                } else {
+                    getLogger().warn('=> Skipped sending Push Notification to Traveller: FCM Token not found in user profile');
+                }
             }
-            const results = await Promise.allSettled(tasks);
-            results.forEach((res, index) => {
-                if (res.status === 'rejected') getLogger().error({ err: res.reason, task: index === 0 ? 'Email' : 'PushNotification', email }, '[NotificationService] sendUpdateBusinessProfileEmail subtask failed');
-            });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error, email }, '[NotificationService] sendUpdateBusinessProfileEmail Error');
-            return false;
-        }
-    }
 
-    async sendBusinessOperationalStatusEmail(email, details) {
-        try {
-            const businessProfile = details?.businessProfile || {};
-            const businessName = businessProfile?.businessName || 'Partner';
-            const accountDetails = {
-                USER_NAME: details?.name,
-                FCM_TOKEN: details?.fcmToken,
-                IMAGE_URL: businessProfile?.profileImage || details?.profileImage || null,
-                ID: businessProfile?.id || details?.id || '',
-                BUSINESS_NAME: businessName,
-                BUSINESS_OWNER_NAME: businessProfile?.ownerName || '',
-                BUSINESS_ADDRESS: businessProfile?.address || '',
-                BUSINESS_PHONE: businessProfile?.businessNumber || '',
-                DEACTIVATION_DATE: businessProfile?.deletedAt,
-                STATUS: businessProfile?.status
-            };
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.BUSINESS.OPERATING_STATUS_UPDATED, accountDetails);
-            const tasks = [
-                this._sendEmailHelper({
-                    to: email,
-                    toName: accountDetails.BUSINESS_NAME,
-                    subject: NOTIFICATION.SUBJECT.BUSINESS.OPERATING_STATUS_UPDATED,
-                    html: html
-                })
-            ];
-            if (accountDetails.FCM_TOKEN) {
-                const payload = {
-                    fcmToken: accountDetails.FCM_TOKEN,
-                    id: accountDetails.ID,
-                    image: accountDetails.IMAGE_URL,
-                    title: NOTIFICATION.PUSH.BUSINESS.TITLE.OPERATING_STATUS_UPDATED,
-                    body: NOTIFICATION.PUSH.BUSINESS.BODY.OPERATING_STATUS_UPDATED,
-                    type: NOTIFICATION.PUSH.BUSINESS.TYPE.OPERATING_STATUS_UPDATED
-                };
-                tasks.push(this._sendPushNotificationPayload(payload));
+            if (vendorUserId && vendorTitle && vendorBody) {
+                // Save in-app notification to DB
+                this.createInAppNotification({
+                    recipient: vendorUserId,
+                    recipientRole: 'vendor',
+                    title: vendorTitle,
+                    message: vendorBody,
+                    type: `BOOKING_${status.toUpperCase()}`,
+                    category: 'booking',
+                    referenceId: booking._id,
+                    referenceModel: 'Booking',
+                    referenceType: `BOOKING_${status.toUpperCase()}`,
+                    priority: status === 'cancelled' ? 'high' : 'medium',
+                    actionUrl: `/vendor/bookings/${booking._id}`,
+                    data: dataPayload,
+                    groupKey: `booking_${booking._id}`,
+                    deliveryStatus: {
+                        inApp: true,
+                        push: {
+                            sent: Boolean(vendorUser && vendorUser.fcmToken),
+                            sentAt: (vendorUser && vendorUser.fcmToken) ? new Date() : null
+                        }
+                    }
+                });
+
+                getLogger().info({ vendorUserId, title: vendorTitle }, '[Push Notification INTENDED for Vendor]');
+                if (vendorUser && vendorUser.fcmToken) {
+                    getLogger().info({ fcmToken: vendorUser.fcmToken.substring(0, 15) }, '=> Enqueueing Push Notification to Vendor');
+                    pushDispatches.push(
+                        enqueuePushNotification(
+                            vendorUser.fcmToken,
+                            { title: vendorTitle, body: vendorBody },
+                            dataPayload
+                        )
+                    );
+                } else {
+                    getLogger().warn('=> Skipped sending Push Notification to Vendor: FCM Token not found in vendor profile');
+                }
             }
-            const results = await Promise.allSettled(tasks);
-            results.forEach((res, index) => {
-                if (res.status === 'rejected') getLogger().error({ err: res.reason, task: index === 0 ? 'Email' : 'PushNotification', email }, '[NotificationService] sendUpdateBusinessProfileEmail subtask failed');
-            });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error, email }, '[NotificationService] sendUpdateBusinessProfileEmail Error');
-            return false;
-        }
-        try {
-            const statusText = isOperating ? 'ONLINE / OPERATING' : 'OFFLINE / CLOSED';
-            const html = `<p>Dear <strong>${businessName}</strong>,</p><p>Your operational status on PahadiGo has been updated to <strong>${statusText}</strong>.</p>`;
-            await this._sendEmailHelper({ to: email, toName: businessName, subject: `Operating Status Updated (${statusText}) - PahadiGo`, html });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error }, "[NotificationService] sendVendorOperatingStatusUpdatedEmail Error");
-            return false;
-        }
-    }
 
-    async sendBusinessProfileDeletedEmail(email, details) {
-        try {
-            const businessProfile = details?.businessProfile || {};
-            const businessName = businessProfile?.businessName || 'Partner';
-            const accountDetails = {
-                USER_NAME: details?.name,
-                FCM_TOKEN: details?.fcmToken,
-                IMAGE_URL: businessProfile?.profileImage || details?.profileImage || null,
-                ID: businessProfile?.id || details?.id || '',
-                BUSINESS_NAME: businessName,
-                BUSINESS_OWNER_NAME: businessProfile?.ownerName || '',
-                BUSINESS_ADDRESS: businessProfile?.address || '',
-                BUSINESS_PHONE: businessProfile?.businessNumber || ''
-            };
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.BUSINESS.PROFILE_UPDATE, accountDetails);
-            const tasks = [
-                this._sendEmailHelper({
-                    to: email,
-                    toName: accountDetails.BUSINESS_NAME,
-                    subject: NOTIFICATION.SUBJECT.BUSINESS.PROFILE_UPDATE,
-                    html: html
-                })
-            ];
-            if (accountDetails.FCM_TOKEN) {
-                const payload = {
-                    fcmToken: accountDetails.FCM_TOKEN,
-                    id: accountDetails.ID,
-                    image: accountDetails.IMAGE_URL,
-                    title: NOTIFICATION.PUSH.BUSINESS.TITLE.PROFILE_UPDATE,
-                    body: NOTIFICATION.PUSH.BUSINESS.BODY.PROFILE_UPDATE,
-                    type: NOTIFICATION.PUSH.BUSINESS.TYPE.PROFILE_UPDATE
-                };
-                tasks.push(this._sendPushNotificationPayload(payload));
+            if (pushDispatches.length > 0) {
+                await Promise.allSettled(pushDispatches);
             }
-            const results = await Promise.allSettled(tasks);
-            results.forEach((res, index) => {
-                if (res.status === 'rejected') getLogger().error({ err: res.reason, task: index === 0 ? 'Email' : 'PushNotification', email }, '[NotificationService] sendUpdateBusinessProfileEmail subtask failed');
-            });
+
             return true;
         } catch (error) {
-            getLogger().error({ err: error, email }, '[NotificationService] sendUpdateBusinessProfileEmail Error');
-            return false;
-        }
-    }
-
-    async sendBusinessProfileDeactivatedEmail(email, details) {
-        try {
-            const businessProfile = details?.businessProfile || {};
-            const businessName = businessProfile?.businessName || 'Partner';
-            const accountDetails = {
-                USER_NAME: details?.name,
-                FCM_TOKEN: details?.fcmToken,
-                IMAGE_URL: businessProfile?.profileImage || details?.profileImage || null,
-                ID: businessProfile?.id || details?.id || '',
-                BUSINESS_NAME: businessName,
-                BUSINESS_OWNER_NAME: businessProfile?.ownerName || '',
-                BUSINESS_ADDRESS: businessProfile?.address || '',
-                BUSINESS_PHONE: businessProfile?.businessNumber || '',
-                DEACTIVATION_DATE: businessProfile?.updatedAt,
-                STATUS: businessProfile?.status
-            };
-            const html = await renderTemplate(NOTIFICATION.TEMPLATE.BUSINESS.PROFILE_DEACTIVATED, accountDetails);
-            const tasks = [
-                this._sendEmailHelper({
-                    to: email,
-                    toName: accountDetails.BUSINESS_NAME,
-                    subject: NOTIFICATION.SUBJECT.BUSINESS.PROFILE_DEACTIVATED,
-                    html: html
-                })
-            ];
-            if (accountDetails.FCM_TOKEN) {
-                const payload = {
-                    fcmToken: accountDetails.FCM_TOKEN,
-                    id: accountDetails.ID,
-                    image: accountDetails.IMAGE_URL,
-                    title: NOTIFICATION.PUSH.BUSINESS.TITLE.PROFILE_DEACTIVATED,
-                    body: NOTIFICATION.PUSH.BUSINESS.BODY.PROFILE_DEACTIVATED,
-                    type: NOTIFICATION.PUSH.BUSINESS.TYPE.PROFILE_DEACTIVATED
-                };
-                tasks.push(this._sendPushNotificationPayload(payload));
-            }
-            const results = await Promise.allSettled(tasks);
-            results.forEach((res, index) => {
-                if (res.status === 'rejected') getLogger().error({ err: res.reason, task: index === 0 ? 'Email' : 'PushNotification', email }, '[NotificationService] sendUpdateBusinessProfileEmail subtask failed');
-            });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error, email }, '[NotificationService] sendUpdateBusinessProfileEmail Error');
-            return false;
-        }
-    }
-
-    // Business's Bank Details Created/Updated
-    async sendBusinessBankDetailsCreatedEmail(email, details) {
-        try {
-            const businessProfile = details?.businessProfile || {};
-            const businessName = businessProfile?.businessName || 'Partner';
-
-            const accountDetails = {
-                // USER INFO
-                USER_NAME: details?.name || '',
-                FCM_TOKEN: details?.fcmToken,
-                ID: String(details?.id || ''),
-
-                // IMAGE INFO
-                IMAGE_URL: String(businessProfile?.profileImage || details?.profileImage || null),
-
-                // BUSINESS INFO
-                BUSINESS_NAME: businessName,
-                BUSINESS_OWNER_NAME: businessProfile?.ownerName || '',
-                BUSINESS_ADDRESS: businessProfile?.address || '',
-                BUSINESS_PHONE: businessProfile?.businessNumber || ''
-            };
-
-            const html = await renderTemplate('Emails/vendor/bank.html', accountDetails);
-            const tasks = [
-                this._sendEmailHelper({
-                    to: email,
-                    toName: accountDetails.BUSINESS_NAME,
-                    subject: NOTIFICATION.SUBJECT.BUSINESS.BANK_DETAILS_UPDATED,
-                    html: html
-                })
-            ];
-
-            if (accountDetails.FCM_TOKEN) {
-                const payload = {
-                    fcmToken: accountDetails.FCM_TOKEN,
-                    id: accountDetails.ID,
-                    image: accountDetails.IMAGE_URL,
-                    title: NOTIFICATION.PUSH.BUSINESS.TITLE.BANK_DETAILS_UPDATED,
-                    body: NOTIFICATION.PUSH.BUSINESS.BODY.BANK_DETAILS_UPDATED,
-                    type: NOTIFICATION.PUSH.BUSINESS.TYPE.BANK_DETAILS_UPDATED
-                };
-                tasks.push(this._sendPushNotificationPayload(payload));
-            }
-            const results = await Promise.allSettled(tasks);
-
-            results.forEach((res, index) => {
-                if (res.status === 'rejected') getLogger().error({ err: res.reason, task: index === 0 ? 'Email' : 'PushNotification', email }, '[NotificationService] sendBusinessBankDetailsUpdatedEmail subtask failed');
-            });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error }, "[NotificationService] sendBusinessBankDetailsUpdatedEmail Error");
-            return false;
-        }
-    }
-
-    async sendBusinessBankDetailsUpdatedEmail(email, details) {
-        try {
-            const businessProfile = details?.businessProfile || {};
-            const businessName = businessProfile?.businessName || 'Partner';
-
-            const accountDetails = {
-                // USER INFO
-                USER_NAME: details?.name || '',
-                FCM_TOKEN: details?.fcmToken,
-                ID: String(details?.id || ''),
-
-                // IMAGE INFO
-                IMAGE_URL: String(businessProfile?.profileImage || details?.profileImage || null),
-
-                // BUSINESS INFO
-                BUSINESS_NAME: businessName,
-                BUSINESS_OWNER_NAME: businessProfile?.ownerName || '',
-                BUSINESS_ADDRESS: businessProfile?.address || '',
-                BUSINESS_PHONE: businessProfile?.businessNumber || ''
-            };
-
-            const html = await renderTemplate('Emails/vendor/bank.html', accountDetails);
-            const tasks = [
-                this._sendEmailHelper({
-                    to: email,
-                    toName: accountDetails.BUSINESS_NAME,
-                    subject: NOTIFICATION.SUBJECT.BUSINESS.BANK_DETAILS_UPDATED,
-                    html: html
-                })
-            ];
-
-            if (accountDetails.FCM_TOKEN) {
-                const payload = {
-                    fcmToken: accountDetails.FCM_TOKEN,
-                    id: accountDetails.ID,
-                    image: accountDetails.IMAGE_URL,
-                    title: NOTIFICATION.PUSH.BUSINESS.TITLE.BANK_DETAILS_UPDATED,
-                    body: NOTIFICATION.PUSH.BUSINESS.BODY.BANK_DETAILS_UPDATED,
-                    type: NOTIFICATION.PUSH.BUSINESS.TYPE.BANK_DETAILS_UPDATED
-                };
-                tasks.push(this._sendPushNotificationPayload(payload));
-            }
-            const results = await Promise.allSettled(tasks);
-
-            results.forEach((res, index) => {
-                if (res.status === 'rejected') getLogger().error({ err: res.reason, task: index === 0 ? 'Email' : 'PushNotification', email }, '[NotificationService] sendBusinessBankDetailsUpdatedEmail subtask failed');
-            });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error }, "[NotificationService] sendBusinessBankDetailsUpdatedEmail Error");
-            return false;
-        }
-    }
-
-    // Business Document Uploaded
-    async sendBusinessDocumentsEmail(email, businessName) {
-        try {
-            const html = await renderTemplate('Emails/vendor/documents.html', { BUSINESS_NAME: businessName });
-            await this._sendEmailHelper({ to: email, toName: businessName, subject: `Documents Received - PahadiGo`, html: html });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error }, "[NotificationService] sendVendorDocumentsReceivedEmail Error");
-            return false;
-        }
-    }
-
-    // Business Document Updated 
-    async sendBusinessDocumentsUpdatedEmail(email, businessName) {
-        try {
-            const html = await renderTemplate('Emails/vendor/documents.html', { BUSINESS_NAME: businessName });
-            await this._sendEmailHelper({ to: email, toName: businessName, subject: `Documents Received - PahadiGo`, html: html });
-            return true;
-        } catch (error) {
-            getLogger().error({ err: error }, "[NotificationService] sendVendorDocumentsReceivedEmail Error");
+            getLogger().error({ err: error }, '[NotificationService] notifyBookingStatus Error');
             return false;
         }
     }
@@ -704,7 +439,7 @@ class NotificationService {
     async sendNewsletterWelcomeEmail(email) {
         try {
             const html = await renderTemplate('Emails/newsletter.html', {});
-            await this._sendEmailHelper({ to: email, subject: `Welcome to the PahadiGo Newsletter!`, html: html });
+            await this._sendEmailHelper({ to: email, subject: `Welcome to the Tripdhara Newsletter!`, html: html });
             return true;
         } catch (error) {
             getLogger().error({ err: error }, "[NotificationService] sendNewsletterWelcomeEmail Error");
@@ -797,6 +532,9 @@ class NotificationService {
                     message: travellerBody,
                     type: `BOOKING_${status.toUpperCase()}`,
                     category: 'booking',
+                    referenceId: booking._id,
+                    referenceModel: 'Booking',
+                    referenceType: `BOOKING_${status.toUpperCase()}`,
                     priority: status === 'cancelled' ? 'high' : 'medium',
                     actionUrl: `/traveller/bookings/${booking._id}`,
                     data: dataPayload,
@@ -834,6 +572,9 @@ class NotificationService {
                     message: vendorBody,
                     type: `BOOKING_${status.toUpperCase()}`,
                     category: 'booking',
+                    referenceId: booking._id,
+                    referenceModel: 'Booking',
+                    referenceType: `BOOKING_${status.toUpperCase()}`,
                     priority: status === 'cancelled' ? 'high' : 'medium',
                     actionUrl: `/vendor/bookings/${booking._id}`,
                     data: dataPayload,
@@ -889,7 +630,7 @@ class NotificationService {
             if (!user) return false;
             const userName = user.name || user.email || 'A user';
             const locationStr = alert?.location?.address ? alert.location.address : (alert?.location?.latitude && alert?.location?.longitude ? `Lat: ${alert.location.latitude}, Long: ${alert.location.longitude}` : 'Unknown Location');
-            const message = `EMERGENCY ALERT! ${userName} has triggered an SOS alert on PahadiGo. Location: ${locationStr}. Please check on them immediately.`;
+            const message = `EMERGENCY ALERT! ${userName} has triggered an SOS alert on Tripdhara. Location: ${locationStr}. Please check on them immediately.`;
             const contacts = Array.isArray(user.emergencyContacts) ? user.emergencyContacts : [];
 
             // Dispatch all SMS and push notifications concurrently
@@ -949,7 +690,7 @@ class NotificationService {
             await this._sendEmailHelper({
                 to: email,
                 subject: `Invoice for Booking ${booking.bookingCode}`,
-                html: `<p>Dear user,</p><p>Please find attached the invoice for your booking <strong>${booking.bookingCode}</strong>.</p><p>Thank you,<br/>PahadiGo Team</p>`,
+                html: `<p>Dear user,</p><p>Please find attached the invoice for your booking <strong>${booking.bookingCode}</strong>.</p><p>Thank you,<br/>Tripdhara Team</p>`,
                 attachments: [
                     {
                         filename: `Invoice_${booking.bookingCode}.pdf`,
@@ -1020,12 +761,12 @@ class NotificationService {
         try {
             const cached = await CacheService.get(cacheKey);
             if (cached !== null && cached !== undefined) return Number(cached);
-        } catch {}
+        } catch { }
 
         const count = await Notification.getUnreadCount(userId);
         try {
             await CacheService.set(cacheKey, count, 120);
-        } catch {}
+        } catch { }
         return count;
     }
 
@@ -1039,7 +780,7 @@ class NotificationService {
         await notification.markAsRead();
         try {
             await CacheService.del(`user:notifications:unread:${userId}`);
-        } catch {}
+        } catch { }
         const unreadCount = await this.getUnreadCount(userId);
         return { notification, unreadCount };
     }
@@ -1051,7 +792,7 @@ class NotificationService {
         await Notification.markAllAsRead(userId);
         try {
             await CacheService.del(`user:notifications:unread:${userId}`);
-        } catch {}
+        } catch { }
         return true;
     }
 
@@ -1065,7 +806,7 @@ class NotificationService {
         await notification.dismiss();
         try {
             await CacheService.del(`user:notifications:unread:${userId}`);
-        } catch {}
+        } catch { }
         const unreadCount = await this.getUnreadCount(userId);
         return { unreadCount };
     }
@@ -1077,7 +818,7 @@ class NotificationService {
         await Notification.clearAll(userId);
         try {
             await CacheService.del(`user:notifications:unread:${userId}`);
-        } catch {}
+        } catch { }
         return true;
     }
 
@@ -1095,6 +836,9 @@ class NotificationService {
             message: 'Your profile details have been updated successfully.',
             type: 'PROFILE_UPDATED',
             category: 'account',
+            referenceId: userId,
+            referenceModel: 'User',
+            referenceType: 'PROFILE_UPDATED',
             priority: 'low',
             actionUrl: user.role === 'admin' ? '/admin/profile' : (user.role === 'vendor' ? '/vendor/profile' : '/profile'),
             data: { updatedAt: new Date() },

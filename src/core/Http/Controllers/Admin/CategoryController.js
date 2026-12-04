@@ -51,9 +51,9 @@ class CategoryController extends Controller {
     try {
       const rawBody = await req.json();
       const { success, data, error } = validate(categorySchema, rawBody);
-      
+
       if (!success) {
-          throw new AppError(error, HTTP_STATUS.BAD_REQUEST);
+        throw new AppError(error, HTTP_STATUS.BAD_REQUEST);
       }
 
       const category = await CategoryService.createCategory(data);
@@ -69,17 +69,13 @@ class CategoryController extends Controller {
   async update(req, { params }) {
     try {
       if (!params.id) return this.error(HTTP_STATUS.BAD_REQUEST, RESPONSE_MESSAGES.VALIDATION.ID_REQUIRED);
-      
-      const rawBody = await req.json();
-      const { success, data, error } = validate(categoryUpdateSchema, rawBody);
-      
-      if (!success) {
-          throw new AppError(error, HTTP_STATUS.BAD_REQUEST);
-      }
-
+      const body = req.payload;
+      const { success, data, error } = validate(categoryUpdateSchema, body);
+      if (!success) throw new AppError(error, HTTP_STATUS.BAD_REQUEST);
       const category = await CategoryService.updateCategory(params.id, data);
       return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CATEGORY.UPDATED, { category });
     } catch (error) {
+      console.log(error);
       if (error instanceof AppError) return this.error(error.statusCode, error.message);
       return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, RESPONSE_MESSAGES.ERROR.SERVER_ERROR);
     }

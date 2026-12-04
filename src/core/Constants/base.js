@@ -1,3 +1,9 @@
+export const BRAND_ASSETS = {
+    LOGO: '/img/logo.png',
+    BACKGROUND: '/img/background.png',
+    DEFAULT_COVER: '/img/background.png'
+};
+
 export const APP_DETAILS = {
     APP_NAME: process.env.NEXT_PUBLIC_APP_NAME,
     APP_URL: process.env.NEXT_PUBLIC_APP_URL,
@@ -107,20 +113,14 @@ export const UPLOAD_PATHS = {
 };
 
 export const SEED_ACCOUNTS = {
-    SUPER_ADMIN: {
-        EMAIL: 'superadmin@pahadigo.co.in',
-        USERNAME: 'superadmin',
-        FIRST_NAME: 'Super',
-        LAST_NAME: 'Admin'
-    },
     ADMIN: {
-        EMAIL: 'admin@pahadigo.co.in',
+        EMAIL: 'admin@tripdhara.in',
         USERNAME: 'admin',
         FIRST_NAME: 'Admin',
         LAST_NAME: 'Account'
     },
     DEVELOPER: {
-        EMAIL: 'developers@pahadigo.co.in',
+        EMAIL: 'developers@tripdhara.in',
         USERNAME: 'developers',
         FIRST_NAME: 'Developer',
         LAST_NAME: 'Account'
@@ -170,5 +170,5 @@ export const SYSTEM_ENV = {
     UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
     UPSTASH_REDIS_URL: process.env.REDIS_URL,
 
-    PAHADIGO_REDIS_URL: process.env.PAHADIGO_REDIS_URL
+    TRIPDHARA_REDIS_URL: process.env.TRIPDHARA_REDIS_URL || process.env.PAHADIGO_REDIS_URL
 };

@@ -1,5 +1,5 @@
-import { APP_DETAILS, APP_SECRETS, APP_CONSTANTS, PAGINATION, HTTP_STATUS, FILE_UPLOAD, UPLOAD_PATHS, SEED_ACCOUNTS, THIRD_PARTY_APIS, SYSTEM_ENV } from './base.js';
-export { APP_DETAILS, APP_SECRETS, APP_CONSTANTS, PAGINATION, HTTP_STATUS, FILE_UPLOAD, UPLOAD_PATHS, SEED_ACCOUNTS, THIRD_PARTY_APIS, SYSTEM_ENV };
+import { BRAND_ASSETS, APP_DETAILS, APP_SECRETS, APP_CONSTANTS, PAGINATION, HTTP_STATUS, FILE_UPLOAD, UPLOAD_PATHS, SEED_ACCOUNTS, THIRD_PARTY_APIS, SYSTEM_ENV } from './base.js';
+export { BRAND_ASSETS, APP_DETAILS, APP_SECRETS, APP_CONSTANTS, PAGINATION, HTTP_STATUS, FILE_UPLOAD, UPLOAD_PATHS, SEED_ACCOUNTS, THIRD_PARTY_APIS, SYSTEM_ENV };
 import { PACKAGE as BASE_PACKAGE } from './Package/package.js';
 import { ACCOMMODATION } from './Package/accommodation.js';
 import { ACTIVITY } from './Package/activity.js';
@@ -198,6 +198,34 @@ export const NOTIFICATION_TYPES = {
     MESSAGE_RECEIVED: 'MESSAGE_RECEIVED'
 };
 
+export const NOTIFICATION_CATEGORIES = {
+    ACCOUNT: 'account',
+    AUTH: 'auth',
+    BOOKING: 'booking',
+    BUSINESS: 'business',
+    CATEGORY: 'category',
+    CHAT: 'chat',
+    DISPUTE: 'dispute',
+    GENERAL: 'general',
+    INQUIRY: 'inquiry',
+    MARKETING: 'marketing',
+    PACKAGE: 'package',
+    PAYMENT: 'payment',
+    REVIEW: 'review',
+    SECURITY: 'security',
+    SOS: 'sos',
+    SYSTEM: 'system',
+    USER: 'user',
+    VENDOR: 'vendor',
+};
+
+export const NOTIFICATION_PRIORITIES = {
+    LOW: 'low',
+    MEDIUM: 'medium',
+    HIGH: 'high',
+    URGENT: 'urgent'
+};
+
 
 
 // ============================================
@@ -259,6 +287,8 @@ const CONSTANTS = {
     DISCOUNT_TYPES,
     CURRENCIES,
     NOTIFICATION_TYPES,
+    NOTIFICATION_CATEGORIES,
+    NOTIFICATION_PRIORITIES,
     NOTIFICATION_MESSAGES,
     LANGUAGES,
     PACKAGE

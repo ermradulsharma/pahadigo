@@ -18,9 +18,18 @@ export const PointLocation = {
     }
 };
 
+const PackageCancellationPolicySchema = new mongoose.Schema({
+    id: { type: mongoose.Schema.Types.ObjectId, ref: 'CancellationPolicy', default: DEFAULTS.NULL },
+    name: { type: String, trim: DEFAULTS.TRUE, default: DEFAULTS.NULL },
+    slug: { type: String, trim: DEFAULTS.TRUE, default: DEFAULTS.NULL },
+    description: { type: String, trim: DEFAULTS.TRUE, default: DEFAULTS.NULL },
+    summary: { type: String, trim: DEFAULTS.TRUE, default: DEFAULTS.NULL }
+}, { _id: DEFAULTS.FALSE });
+
 // Policy:
 const CommonPolicies = {
-    cancellationPolicy: { type: String, default: DEFAULTS.NULL },
+    cancellationPolicy: { type: [PackageCancellationPolicySchema], default: DEFAULTS.NULL },
+    customCancellationPolicy: { type: String, default: DEFAULTS.NULL },
     instructions: { type: String, default: DEFAULTS.NULL }
 };
 
@@ -59,7 +68,7 @@ export const BasePackageFields = {
     slug: { type: String, trim: DEFAULTS.TRUE, default: DEFAULTS.NULL, required: DEFAULTS.TRUE },
     description: { type: String, default: DEFAULTS.NULL },
     isActive: { type: Boolean, default: DEFAULTS.TRUE },
-
+    deletedAt: { type: Date, default: null },
     availability: {
         total: { type: Number, default: DEFAULTS.COUNTS.ZERO },
         available: { type: Number, default: DEFAULTS.COUNTS.ZERO },
@@ -85,10 +94,7 @@ export const BasePackageFields = {
         }
     },
 
-    photos: [{
-        url: { type: String, default: DEFAULTS.NULL },
-        type: { type: String, default: DEFAULTS.NULL }
-    }],
+    photos: [{ url: { type: String, default: DEFAULTS.NULL } }],
 };
 
 export const AccommodationPricing = {

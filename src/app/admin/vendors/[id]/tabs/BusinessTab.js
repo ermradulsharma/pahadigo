@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '@/core/Api/index.js';
 import { DetailItem, MainPanelCard, VendorHeader, UnifiedStatusMenu, SidebarCard, StatusBadge, Modal } from '@/components/admin/VendorUIFragments.js';
-import { User, Layers, Building2, ShieldCheck, MapPin, Landmark, Check as CheckIcon } from 'lucide-react';
+import { User, Layers, Building2, ShieldCheck, MapPin, Landmark, X } from 'lucide-react';
 import { useToast } from '@/components/ui/ToastContext.js';
 
 const getInitialBusinessFormData = (vendor) => ({
@@ -32,27 +32,30 @@ const getInitialBusinessFormData = (vendor) => ({
     }
 });
 
-export default function BusinessTab({ vendor, setVendor, id, activeTab, setActiveTab, onRefresh }) {
+export default function BusinessTab({ vendor, userVendor, setVendor, id, activeTab, setActiveTab, onRefresh }) {
     const router = useRouter();
     const [showMapModal, setShowMapModal] = useState(false);
     const [showStatusMenu, setShowStatusMenu] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     const [saving, setSaving] = useState(false);
+    const [chequeRejectModal, setChequeRejectModal] = useState({ open: false, reason: '' });
     const toast = useToast();
     const [formData, setFormData] = useState(() => getInitialBusinessFormData(vendor));
     const [prevVendor, setPrevVendor] = useState(vendor);
-
     if (vendor !== prevVendor) {
         setPrevVendor(vendor);
         setFormData(getInitialBusinessFormData(vendor));
     }
 
+    const headerVendor = vendor?._id ? vendor : (userVendor || vendor);
+
     const performAction = async (actionData) => {
         setSaving(true);
         try {
             const data = await api.admin.vendors.update(id, actionData);
-            setVendor(data.data.vendor);
-            toast("Update successful", "success");
+            if (onRefresh) onRefresh();
+            else if (data?.data?.vendor) setVendor(data.data.vendor);
+            toast("Business status updated", "success");
         } catch (e) {
             toast(e.message || "Error communicating with server.", "error");
         } finally {
@@ -77,9 +80,10 @@ export default function BusinessTab({ vendor, setVendor, id, activeTab, setActiv
         setSaving(true);
         try {
             const data = await api.admin.vendors.update(id, formData);
-            setVendor(data.data.vendor);
+            if (onRefresh) onRefresh();
+            else if (data?.data?.vendor) setVendor(data.data.vendor);
             setIsEditing(false);
-            toast("Profile updated successfully.", "success");
+            toast("Business profile updated successfully.", "success");
         } catch (e) {
             toast(e.message || "Error updating profile", "error");
         } finally {
@@ -87,15 +91,32 @@ export default function BusinessTab({ vendor, setVendor, id, activeTab, setActiv
         }
     };
 
+    if (!vendor?._id) {
+        return (
+            <div className="min-h-screen bg-transparent pb-24 relative">
+                <VendorHeader vendor={headerVendor} onBack={() => router.back()} id={id} activeTab={activeTab} setActiveTab={setActiveTab} />
+                <main className="max-w-[1600px] mx-auto p-4 sm:p-8 relative z-10">
+                    <div className="bg-[#111116] border border-white/10 rounded-xl p-12 text-center">
+                        <Building2 className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+                        <h3 className="text-base font-bold font-mono text-white uppercase tracking-wider">Business Profile Not Created</h3>
+                        <p className="text-xs font-mono text-slate-500 mt-2 max-w-md mx-auto">
+                            This vendor account has not submitted their business onboarding profile yet.
+                        </p>
+                    </div>
+                </main>
+            </div>
+        );
+    }
+
     const headerActions = (
-        <div className="flex items-center gap-6 shrink-0">
-            <UnifiedStatusMenu label="Node State" currentStatus={vendor?.status} isOpen={showStatusMenu} onToggle={() => setShowStatusMenu(!showStatusMenu)} onSelect={(newStatus) => performAction({ status: newStatus })} colorTheme="indigo" />
+        <div className="flex items-center gap-4 sm:gap-6 shrink-0">
+            <UnifiedStatusMenu label="Profile Status" currentStatus={vendor?.status} isOpen={showStatusMenu} onToggle={() => setShowStatusMenu(!showStatusMenu)} onSelect={(newStatus) => performAction({ profileStatus: newStatus })} colorTheme="indigo" />
             {!isEditing ? (
-                <button onClick={() => setIsEditing(true)} className="px-6 py-2.5 bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 rounded-lg text-xs font-mono font-bold tracking-widest hover:bg-indigo-500/30 hover:border-indigo-400/50 hover:text-indigo-300 transition shadow-[0_0_15px_rgba(99,102,241,0.2)] uppercase"> Modify Matrix</button>
+                <button type="button" onClick={() => setIsEditing(true)} className="px-5 py-2.5 bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 rounded-lg text-xs font-mono font-bold tracking-widest hover:bg-indigo-500/30 hover:border-indigo-400/50 hover:text-indigo-300 transition shadow-[0_0_15px_rgba(99,102,241,0.2)] uppercase cursor-pointer">Edit Business</button>
             ) : (
                 <>
-                    <button onClick={() => setIsEditing(false)} className="px-5 py-2.5 text-xs font-mono font-bold tracking-widest uppercase text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition border border-transparent hover:border-white/10"> Abort</button>
-                    <button onClick={handleSave} disabled={saving} className="px-6 py-2.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-lg text-xs font-mono font-bold tracking-widest hover:bg-emerald-500/30 hover:border-emerald-400/50 hover:text-emerald-300 transition shadow-[0_0_15px_rgba(16,185,129,0.2)] uppercase disabled:opacity-50"> {saving ? 'Transmitting...' : 'Commit Changes'}</button>
+                    <button type="button" onClick={() => setIsEditing(false)} className="px-4 py-2.5 text-xs font-mono font-bold tracking-widest uppercase text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition border border-transparent hover:border-white/10 cursor-pointer">Cancel</button>
+                    <button type="button" onClick={handleSave} disabled={saving} className="px-5 py-2.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-lg text-xs font-mono font-bold tracking-widest hover:bg-emerald-500/30 hover:border-emerald-400/50 hover:text-emerald-300 transition shadow-[0_0_15px_rgba(16,185,129,0.2)] uppercase disabled:opacity-50 cursor-pointer">{saving ? 'Saving...' : 'Save Changes'}</button>
                 </>
             )}
         </div>
@@ -104,7 +125,7 @@ export default function BusinessTab({ vendor, setVendor, id, activeTab, setActiv
     const isBusiness = vendor?.profileType === 'business';
     return (
         <div className="min-h-screen bg-transparent pb-24 relative">
-            <VendorHeader vendor={vendor} onBack={() => router.back()} id={id} activeTab={activeTab} setActiveTab={setActiveTab} actions={headerActions} />
+            <VendorHeader vendor={headerVendor} onBack={() => router.back()} id={id} activeTab={activeTab} setActiveTab={setActiveTab} actions={headerActions} />
             <main className="max-w-[1600px] mx-auto p-8 relative z-10">
                 <div className="grid grid-cols-12 gap-8">
                     <div className="col-span-12 lg:col-span-6 space-y-6">
@@ -291,28 +312,25 @@ export default function BusinessTab({ vendor, setVendor, id, activeTab, setActiv
                                                 <div className="space-y-1">
                                                     <p className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Fiscal Authorization Payload</p>
                                                     {vendor?.bankDetails?.cancelledCheque?.url ? (
-                                                        <a href={vendor?.bankDetails?.cancelledCheque?.url} target="_blank" className="text-[10px] font-mono font-bold text-indigo-400 hover:text-indigo-300 hover:underline uppercase tracking-widest flex items-center gap-1 transition-colors">
+                                                        <a href={vendor?.bankDetails?.cancelledCheque?.url} target="_blank" rel="noopener noreferrer" className="text-[10px] font-mono font-bold text-indigo-400 hover:text-indigo-300 hover:underline uppercase tracking-widest flex items-center gap-1 transition-colors">
                                                             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>View Cancelled Cheque
                                                         </a>
                                                     ) : (
-                                                        <span className="text-[10px] font-mono font-bold text-slate-600 uppercase tracking-widest italic">No payload uploaded</span>
+                                                        <span className="text-[10px] font-mono font-bold text-slate-600 uppercase tracking-widest italic">No cheque uploaded</span>
                                                     )}
                                                 </div>
                                                 <StatusBadge status={vendor?.bankDetails?.cancelledCheque?.status} />
                                             </div>
                                             {vendor?.bankDetails?.cancelledCheque?.status === 'pending' && (
                                                 <div className="flex gap-2 isolate pt-2">
-                                                    <button onClick={() => verifyDocument('bankDetails.cancelledCheque', 'verified')} className="flex-1 px-4 py-2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[9px] font-mono font-bold uppercase tracking-widest rounded hover:bg-emerald-500/30 hover:border-emerald-400/50 transition-all shadow-[0_0_15px_rgba(16,185,129,0.15)]">Authorize Ledger</button>
-                                                    <button onClick={() => {
-                                                        const reason = prompt("Enter fiscal denial reason:");
-                                                        if (reason) verifyDocument('bankDetails.cancelledCheque', 'rejected', reason);
-                                                    }} className="flex-1 px-4 py-2 bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[9px] font-mono font-bold uppercase tracking-widest rounded hover:bg-rose-500/30 hover:border-rose-400/50 transition-all shadow-[0_0_15px_rgba(244,63,94,0.15)]">Deny Ledger</button>
+                                                    <button type="button" onClick={() => verifyDocument('bankDetails.cancelledCheque', 'verified')} className="flex-1 px-4 py-2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[9px] font-mono font-bold uppercase tracking-widest rounded hover:bg-emerald-500/30 hover:border-emerald-400/50 transition-all shadow-[0_0_15px_rgba(16,185,129,0.15)] cursor-pointer">Approve Cheque</button>
+                                                    <button type="button" onClick={() => setChequeRejectModal({ open: true, reason: '' })} className="flex-1 px-4 py-2 bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[9px] font-mono font-bold uppercase tracking-widest rounded hover:bg-rose-500/30 hover:border-rose-400/50 transition-all shadow-[0_0_15px_rgba(244,63,94,0.15)] cursor-pointer">Reject Cheque</button>
                                                 </div>
                                             )}
                                         </div>
                                     </div>
                                 ) : (
-                                    <p className="text-[12px] text-emerald-500/50 font-mono italic py-4">Financial protocols pending initiation.</p>
+                                    <p className="text-[12px] text-emerald-500/50 font-mono italic py-4">No bank details provided yet.</p>
                                 )}
                             </div>
                         </SidebarCard>
@@ -320,8 +338,64 @@ export default function BusinessTab({ vendor, setVendor, id, activeTab, setActiv
                 </div>
             </main>
 
+            {chequeRejectModal.open && (
+                <div
+                    className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150"
+                    onClick={() => setChequeRejectModal({ open: false, reason: '' })}
+                >
+                    <div
+                        className="bg-[#111116] border border-white/10 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-center justify-between">
+                            <h3 className="text-sm font-mono font-bold text-white uppercase tracking-wider">Reject Cancelled Cheque</h3>
+                            <button
+                                type="button"
+                                onClick={() => setChequeRejectModal({ open: false, reason: '' })}
+                                className="p-1 text-slate-400 hover:text-white rounded-lg cursor-pointer"
+                            >
+                                <X size={18} />
+                            </button>
+                        </div>
+                        <div>
+                            <label className="block text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">
+                                Rejection Reason (Required)
+                            </label>
+                            <textarea
+                                rows={3}
+                                value={chequeRejectModal.reason}
+                                onChange={(e) => setChequeRejectModal((prev) => ({ ...prev, reason: e.target.value }))}
+                                placeholder="e.g. Account number mismatch or unreadable cheque..."
+                                className="w-full bg-black/50 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-rose-500/60"
+                            />
+                        </div>
+                        <div className="flex justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setChequeRejectModal({ open: false, reason: '' })}
+                                className="px-4 py-2 bg-white/5 hover:bg-white/10 text-slate-300 rounded-lg text-xs font-mono cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                disabled={!chequeRejectModal.reason.trim()}
+                                onClick={() => {
+                                    const reason = chequeRejectModal.reason.trim();
+                                    setChequeRejectModal({ open: false, reason: '' });
+                                    verifyDocument('bankDetails.cancelledCheque', 'rejected', reason);
+                                }}
+                                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white rounded-lg text-xs font-mono font-bold cursor-pointer"
+                            >
+                                Confirm Rejection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             {/* Map Modal */}
-            <Modal isOpen={showMapModal} onClose={() => setShowMapModal(false)} title="Coordinate Visualization Matrix" icon={MapPin}>
+            <Modal isOpen={showMapModal} onClose={() => setShowMapModal(false)} title="Business Location Map" icon={MapPin}>
                 <div className="h-[70vh] w-full bg-black relative p-1">
                     <iframe className="absolute inset-1 w-[calc(100%-8px)] h-[calc(100%-8px)] z-10 rounded-lg filter invert-[90%] hue-rotate-180 contrast-125 saturate-50" src={`https://maps.google.com/maps?q=${vendor?.address?.latitude},${vendor?.address?.longitude}&z=15&output=embed`} />
                 </div>

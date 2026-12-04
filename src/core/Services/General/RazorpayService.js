@@ -2,7 +2,7 @@ import Razorpay from 'razorpay';
 import crypto from 'crypto';
 import { withRetry } from '@/core/Helpers/resilience.js';
 import { getAppConfig } from '@/core/Lib/appConfig.js';
-import { AppError } from '@/core/Errors/AppError.js';
+import AppError from '@/core/Errors/AppError.js';
 
 const safeCompare = (expected, received) => {
     const expectedBuffer = Buffer.from(expected);
@@ -209,7 +209,7 @@ class RazorpayService {
                 },
                 body: JSON.stringify({
                     contact_id: data.contact_id,
-                    account_type: data.account_type, 
+                    account_type: data.account_type,
                     bank_account: data.bank_account, // pass if account_type is 'bank_account'
                     vpa: data.vpa // pass if account_type is 'vpa'
                 })
@@ -233,7 +233,7 @@ class RazorpayService {
         if (!Number.isFinite(Number(data.amount)) || Number(data.amount) <= 0) {
             throw AppError.badRequest('A valid positive payout amount is required.');
         }
-        
+
         const credentials = await this.getCredentials(dynamicConfig);
         const auth = Buffer.from(`${credentials.key_id}:${credentials.key_secret}`).toString('base64');
         try {
@@ -244,7 +244,7 @@ class RazorpayService {
                     'Authorization': `Basic ${auth}`
                 },
                 body: JSON.stringify({
-                    account_number: data.account_number, 
+                    account_number: data.account_number,
                     fund_account_id: data.fund_account_id,
                     amount: Math.round(Number(data.amount) * 100),
                     currency: "INR",

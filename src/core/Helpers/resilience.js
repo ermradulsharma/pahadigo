@@ -1,3 +1,5 @@
+import { getLogger } from '@/core/Lib/logger.js';
+
 /**
  * Resilience utilities for external gateway integrations.
  */
@@ -15,7 +17,16 @@
 export const withRetry = async (operation, options = {}) => {
     const maxRetries = options.maxRetries ?? 3;
     const baseDelayMs = options.baseDelayMs ?? 500;
-    const shouldRetry = options.shouldRetry ?? (() => true);
+    const defaultShouldRetry = (error) => {
+        // Do not retry 4xx client errors (e.g., 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found)
+        // Rate limiting (429) can be retried
+        const status = error?.http_code || error?.status || error?.statusCode;
+        if (typeof status === 'number' && status >= 400 && status < 500 && status !== 429) {
+            return false;
+        }
+        return true;
+    };
+    const shouldRetry = options.shouldRetry ?? defaultShouldRetry;
 
     let attempt = 0;
 
@@ -35,7 +46,7 @@ export const withRetry = async (operation, options = {}) => {
             const jitter = delay * (Math.random() * 0.2);
             
             if (process.env.NODE_ENV !== 'test') {
-                console.warn(`[Resilience] Attempt ${attempt} failed. Retrying in ${Math.round(delay + jitter)}ms... Error: ${error.message}`);
+                getLogger().warn({ attempt, err: error?.message }, `[Resilience] Attempt ${attempt} failed. Retrying in ${Math.round(delay + jitter)}ms...`);
             }
             
             await new Promise((resolve) => setTimeout(resolve, delay + jitter));

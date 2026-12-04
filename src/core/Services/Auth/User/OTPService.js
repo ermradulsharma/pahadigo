@@ -15,14 +15,16 @@ class OTPService {
      * Check if an identifier belongs to allowed reviewer/test accounts
      */
     async _isTestAccount(identifier) {
-        if (!identifier) return false;
+        if (!identifier || process.env.NODE_ENV === 'production') return false;
         const config = await getAppConfig();
         const testIdentifiersConfig = config.secrets?.test_identifiers;
         const allowedTestAccounts = new Set([
-            'reviewer@pahadigo.co.in',
-            'apple@pahadigo.co.in',
-            'google@pahadigo.co.in',
-            'test@pahadigo.co.in',
+            'reviewer@tripdhara.in',
+            'tester@tripdhara.in',
+            'apple@tripdhara.in',
+            'google@tripdhara.in',
+            'facebook@tripdhara.in',
+            'test@tripdhara.in',
             '+919999999999',
             '+918888888888',
             '9999999999',
@@ -30,7 +32,7 @@ class OTPService {
             ...(testIdentifiersConfig ? testIdentifiersConfig.split(',').map(s => s.trim().toLowerCase()).filter(Boolean) : [])
         ]);
         const normalizedIdentifier = identifier.toLowerCase().trim();
-        return allowedTestAccounts.has(normalizedIdentifier) || normalizedIdentifier.endsWith('@pahadigo.test');
+        return allowedTestAccounts.has(normalizedIdentifier) || normalizedIdentifier.endsWith('@tripdhara.test');
     }
 
     /**

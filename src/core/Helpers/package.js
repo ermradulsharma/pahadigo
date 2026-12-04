@@ -1,4 +1,4 @@
-import Vendor from '@/core/Models/Vendor.js';
+// import Vendor from '@/core/Models/Vendor.js';
 import Package from '@/core/Models/Package.js';
 import InventoryService from '@/core/Services/Vendor/InventoryService.js';
 import { CATEGORY_MAP, SCHEMA_KEYS } from '@/core/Constants/categories.js';
@@ -6,12 +6,15 @@ import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
 import { slugify } from './stringUtils.js';
 import { sellingPrice } from './sellingPrice.js';
 import { mapToGeoJSON } from './geoUtils.js';
-import { uploadToCloudinary } from './cloudinary.js';
+// import { uploadToCloudinary } from './cloudinary.js';
 import AppError from '@/core/Helpers/AppError.js';
 import { notifyIndexNow } from './indexNow.js';
 import { getLocationPoint } from './addressHelper.js';
-import { getLogger } from '@/core/Lib/logger.js';
-import { getPackageBy, getBusinessById } from './queryHelpers.js';
+// import { getLogger } from '@/core/Lib/logger.js';
+import { getPackageBy, getBusinessByUserId, getCancellationPoliciesBy } from './queryHelpers.js';
+import Review from '../Models/Review.js';
+import Wishlist from '@/core/Models/Wishlist.js';
+import mongoose from 'mongoose';
 
 /**
  * Recursively flattens nested objects into dot notation for partial Mongoose subdocument updates.
@@ -32,11 +35,13 @@ export function flattenObject(obj, prefix = '') {
 }
 
 /**
+ * Unused Helper (commented out after codebase usage audit)
  * Processes photo inputs, uploading files/buffers to Cloudinary or formatting URL objects.
  * @param {Array|Object|string} photos - Photo input(s)
  * @param {string} uploadPath - Cloudinary folder path
  * @returns {Promise<Array>} Standardized photo array
  */
+/*
 export async function processItemPhotos(photos, uploadPath) {
     if (!photos) return [];
     const photoArray = Array.isArray(photos) ? photos : [photos];
@@ -59,6 +64,7 @@ export async function processItemPhotos(photos, uploadPath) {
 
     return uploadResults;
 }
+*/
 
 /**
  * Finds or initializes a vendor's package catalog document.
@@ -90,152 +96,162 @@ export async function findOrCreateCatalog(userId, vendorId, lean = false) {
  * @param {string|null} itemId - Item ID (null for creation, string for updates)
  * @returns {Promise<Object>} Formatted saved item
  */
-export async function item(userId, businessId, category, itemDataOrUpdates, itemId = null) {
-    // 1. Validate vendor authorization for category
-    const business = await getBusinessById(businessId, 'category');
+
+export async function item(userId, category, payload, itemId = null) {
+    const business = await getBusinessByUserId(userId, 'category');
     if (!business) throw AppError.notFound(RESPONSE_MESSAGES.VENDOR.NOT_FOUND);
 
-    const allowed = new Set();
-    (business.category || []).forEach(c => {
-        if (!c.slug) return;
-        const slug = c.slug.toLowerCase();
-        allowed.add(slug);
-        if (CATEGORY_MAP[slug]) allowed.add(CATEGORY_MAP[slug]);
-    });
-    const allowedCategories = Array.from(allowed);
-    if (!allowedCategories.includes(category)) throw AppError.forbidden(`Vendor not authorized to operate in category: ${category}`);
+    const vendorCategory = business.category?.find(c => c.slug === category);
+    if (!vendorCategory) throw AppError.forbidden(RESPONSE_MESSAGES.VENDOR.UNAUTHORIZED_CATEGORY);
 
-    // 2. Find or create package catalog
-    const pkg = await findOrCreateCatalog(userId, businessId);
+    const businessId = business._id.toString();
 
-    const schemaKey = CATEGORY_MAP[category] || category;
-    if (pkg[schemaKey] === undefined) throw AppError.badRequest(RESPONSE_MESSAGES.CATEGORY.INVALID);
+    const schemaKey = CATEGORY_MAP[category];
+    if (!schemaKey) throw AppError.badRequest(RESPONSE_MESSAGES.CATEGORY.INVALID);
 
-    // 3. Process and upload photos
-    if (itemDataOrUpdates.photos) {
-        const uploadResults = await processItemPhotos(itemDataOrUpdates.photos, `packages/${businessId}/${category}`);
-        if (uploadResults.length > 0) {
-            itemDataOrUpdates.photos = uploadResults;
-        } else if (!itemId) {
-            delete itemDataOrUpdates.photos;
-        }
+    let pkg = await getPackageBy({ user: userId, vendor: businessId }, '', null, { lean: false });
+    if (!pkg) pkg = await Package.create({ user: userId, vendor: businessId });
+
+    if (payload.photos) payload.photos = payload.photos.map(p => p.url ? p : { url: p });
+
+    // 5. Apply Pre-save Formatting
+    if (payload.policies?.cancellationPolicy) {
+        const ids = payload.policies.cancellationPolicy;
+        if (ids.some(id => !mongoose.Types.ObjectId.isValid(id))) throw AppError.badRequest(RESPONSE_MESSAGES.VALIDATION.INVALID_ID);
+        const policyDocs = await getCancellationPoliciesBy({ _id: { $in: ids }, isActive: true, deletedAt: null }, 'name slug description summary', null, { sortOrder: 1 });
+        payload.policies.cancellationPolicy = policyDocs.map(p => ({
+            id: p._id,
+            name: p.name,
+            slug: p.slug,
+            description: p.description,
+            summary: p.summary
+        }));
     }
 
-    // 4. Pre-process and calculate Pricing BEFORE subdocument mutation
     let itemDoc;
-    const pricingInput = itemDataOrUpdates.pricing;
 
     if (itemId) {
-        // Update path: Find subdocument first
         itemDoc = pkg[schemaKey].id(itemId);
         if (!itemDoc) throw AppError.notFound(RESPONSE_MESSAGES.ITEM.NOT_FOUND);
 
-        if (pricingInput && typeof pricingInput === 'object') {
-            const currentPricing = itemDoc.pricing?.toObject?.() || itemDoc.pricing || {};
-            itemDataOrUpdates.pricing = await sellingPrice(pricingInput, category, currentPricing);
-        }
+        if (payload.pricing) payload.pricing = await sellingPrice(payload.pricing, category, itemDoc.pricing);
 
-        const flatUpdates = flattenObject(itemDataOrUpdates);
-        Object.keys(flatUpdates).forEach(key => itemDoc.set(key, flatUpdates[key]));
-
+        const flatUpdates = flattenObject(payload);
+        Object.entries(flatUpdates).forEach(([key, val]) => itemDoc.set(key, val));
     } else {
-        // Add path: Map pricingInput into structured pricing object
-        if (pricingInput && typeof pricingInput === 'object') itemDataOrUpdates.pricing = await sellingPrice(pricingInput, category);
-
-        const index = pkg[schemaKey].push(itemDataOrUpdates) - 1;
-        itemDoc = pkg[schemaKey][index];
+        if (payload.pricing) payload.pricing = await sellingPrice(payload.pricing, category);
+        itemDoc = pkg[schemaKey].create(payload);
+        pkg[schemaKey].push(itemDoc);
     }
 
-    // 5. Apply Pre-save Formatting
     if (itemDoc.title) itemDoc.slug = slugify(itemDoc.title);
     if (itemDoc.location) mapToGeoJSON(itemDoc.location);
     if (itemDoc.details && itemDoc.details.startPoint) mapToGeoJSON(itemDoc.details.startPoint);
     if (itemDoc.details && itemDoc.details.endPoint) mapToGeoJSON(itemDoc.details.endPoint);
 
-    // 6. Save Catalog
-    const saved = await pkg.save();
+    // await pkg.save();
+    await pkg.save({ validateModifiedOnly: true });
 
-    // Retrieve the final saved subdocument
-    const savedItem = itemId ? saved[schemaKey].id(itemId) : saved[schemaKey][saved[schemaKey].length - 1];
+    const savedItem = pkg[schemaKey].id(itemDoc._id);
 
-    // 7. Initialize inventory for new items
-    if (!itemId && savedItem && savedItem._id) {
-        try {
-            await InventoryService.initializeFromItem(businessId, savedItem._id, schemaKey);
-        } catch (invError) {
-            getLogger().error({ err: invError }, 'Inventory Initialization Failed');
-        }
-    }
+    if (!itemId && savedItem) await InventoryService.initializeFromItem(businessId, savedItem._id, schemaKey);
 
-    // 8. Auto-notify IndexNow for Search Engine Indexation
-    if (savedItem && savedItem._id) notifyIndexNow([`https://pahadigo.co.in/packages/${savedItem._id}`]).catch(() => { });
-
-    // 9. Format and return the result using normalizePackageItem
+    notifyIndexNow([`https://tripdhara.in/packages/${savedItem._id}`]).catch(() => { });
     const base = normalizePackageItem(savedItem);
-    const categoryObj = (business.category || []).find(c => c.slug === category) || { name: category, _id: "" };
-
     return {
-        id: base.id,
-        title: base.title,
-        slug: base.slug,
-        isActive: base.isActive,
-        availability: base.itemObj.availability || {},
-        pricing: base.pricing,
-        address: base.address,
-        location: base.location,
-        photos: base.image,
-        category_name: categoryObj.name || "",
-        category_slug: category,
-        category_id: categoryObj._id?.toString() || ""
+        ...base,
+        availability: savedItem.availability,
+        category_id: vendorCategory._id.toString(),
+        category_name: vendorCategory.name,
+        category_slug: vendorCategory.slug
     };
 }
 
 /**
  * Core helper to normalize common package item properties (DRY single source of truth).
  */
+
 export function normalizePackageItem(item, reviews = []) {
     if (!item) return null;
-    const itemObj = item.toObject ? item.toObject() : item;
-    const reviewList = Array.isArray(reviews) && reviews.length > 0 ? reviews : (Array.isArray(itemObj.reviews) ? itemObj.reviews : []);
-
-    let rating = itemObj.rating || { average: 0, count: 0 };
-    if (reviewList.length > 0) {
-        const totalRating = reviewList.reduce((acc, r) => acc + (parseFloat(r.rating) || 0), 0);
-        const count = reviewList.length;
-        const average = Math.round((totalRating / count) * 10) / 10;
-        rating = { average, count };
+    const reviewList = reviews.length ? reviews : (item.reviews ?? []);
+    let rating = item.rating ?? { average: 0, count: 0 };
+    if (reviewList.length) {
+        const totalRating = reviewList.reduce((acc, r) => acc + Number(r.rating), 0);
+        rating = {
+            average: Math.round((totalRating / reviewList.length) * 10) / 10,
+            count: reviewList.length
+        };
     }
 
     return {
-        itemObj,
-        id: (itemObj.id || itemObj._id)?.toString() || '',
-        title: itemObj.title || '',
-        slug: itemObj.slug || '',
-        isActive: Boolean(itemObj.isActive),
+        id: item._id?.toString(),
+        title: item.title,
+        slug: item.slug,
+        isActive: Boolean(item.isActive),
         pricing: {
-            basePrice: itemObj.pricing?.basePrice || 0,
-            gst: itemObj.pricing?.gst || 0,
-            sellingPrice: itemObj.pricing?.sellingPrice || 0
+            basePrice: item.pricing?.basePrice,
+            gst: item.pricing?.gst,
+            sellingPrice: item.pricing?.sellingPrice
         },
-        address: itemObj.location?.address || '',
-        location: getLocationPoint(itemObj.location),
-        image: itemObj.photos?.[0]?.url || itemObj.photos?.[0] || '',
+        address: item.location?.address,
+        location: getLocationPoint(item.location),
+        image: item.photos?.[0]?.url,
         rating,
         reviews: reviewList
     };
 }
 
-/**
- * Formats package items grouped by schema keys.
- */
-export function itemsFormate(packages) {
+export async function itemsFormate(packages, categories, userId = null) {
+    if (!packages || packages.deletedAt || !categories?.length) return {};
     const items = {};
-    if (!packages) return items;
-    Object.values(SCHEMA_KEYS).forEach(key => {
-        const catItems = packages[key];
-        items[key] = Array.isArray(catItems) ? catItems.map(item => vendorPackageItem(item)) : [];
-    });
+    for (const category of categories) {
+        const list = packages[CATEGORY_MAP[category.slug]];
+        if (!list?.length) continue;
+        const activeItems = await Promise.all(list.filter(item => !item.deletedAt && item.isActive).map(item => packageItemPayload(item, category, userId)));
+        if (activeItems.length) items[category.slug] = activeItems;
+    }
     return items;
+}
+
+export async function packageItemPayload(item, category, userId = null) {
+    if (!item) return null;
+    const isValidItemId = mongoose.Types.ObjectId.isValid(item._id);
+    const isValidUserId = mongoose.Types.ObjectId.isValid(userId);
+
+    const [[stat], wishlisted] = await Promise.all([
+        isValidItemId ? Review.aggregate([
+            { $match: { 'item.itemId': new mongoose.Types.ObjectId(item._id), isVisible: true } },
+            {
+                $group: {
+                    _id: '$item.itemId',
+                    average: { $avg: '$rating' },
+                    count: { $sum: 1 }
+                }
+            }
+        ]) : [],
+        isValidItemId && isValidUserId ? Wishlist.exists({ user: userId, itemId: item._id }) : false
+    ]);
+
+    const rating = stat ? { average: Math.round(stat.average * 10) / 10, count: stat.count } : { average: 0, count: 0 };
+    return {
+        id: item._id?.toString(),
+        title: item.title,
+        slug: item.slug,
+        isActive: Boolean(item.isActive),
+        pricing: {
+            basePrice: item.pricing?.basePrice,
+            gst: item.pricing?.gst,
+            sellingPrice: item.pricing?.sellingPrice
+        },
+        address: item.location?.address,
+        location: getLocationPoint(item.location),
+        image: item.photos?.[0]?.url,
+        category_id: category?._id?.toString(),
+        category_name: category?.name,
+        category_slug: category?.slug,
+        rating,
+        wishlist: Boolean(wishlisted)
+    };
 }
 
 /**
@@ -250,7 +266,8 @@ export function formatPackageItem(item, wishlistMap = new Map(), reviews = []) {
 
     if (!base) return null;
 
-    const { itemObj, id, title, pricing, address, location, image, rating, reviews: reviewList } = base;
+    const itemObj = item.toObject ? item.toObject() : item;
+    const { id, title, pricing, address, location, image, rating } = base;
     const isWishlisted = id ? wishlistMap.has(id) : false;
     const categoryId = (itemObj.categoryId || itemObj.category_id || itemObj.catalogId)?.toString() || '';
     return {
@@ -261,7 +278,7 @@ export function formatPackageItem(item, wishlistMap = new Map(), reviews = []) {
         pricing,
         address,
         location,
-        image: itemObj.photos?.[0]?.url || itemObj.photos?.url || '',
+        image: image || itemObj.photos?.[0]?.url || itemObj.photos?.url || '',
         rating,
         // reviews: reviewList,
         wishlist: isWishlisted
@@ -306,7 +323,8 @@ export function vendorPackageItem(item, reviews = []) {
     const base = normalizePackageItem(item, reviews);
     if (!base) return null;
 
-    const { itemObj, address, location, rating, reviews: reviewList } = base;
+    const itemObj = item.toObject ? item.toObject() : item;
+    const { address, location, rating, reviews: reviewList } = base;
 
     return {
         ...itemObj,
@@ -316,4 +334,3 @@ export function vendorPackageItem(item, reviews = []) {
         reviews: reviewList
     };
 }
-

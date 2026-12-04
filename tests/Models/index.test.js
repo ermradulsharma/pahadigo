@@ -5,6 +5,7 @@ describe('Models Index', () => {
         expect(Models.User).toBeDefined();
         expect(Models.Vendor).toBeDefined();
         expect(Models.Booking).toBeDefined();
+        expect(Models.CancellationPolicy).toBeDefined();
         expect(Models.Package).toBeDefined();
         expect(Models.Inventory).toBeDefined();
         expect(Models.Category).toBeDefined();

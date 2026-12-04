@@ -26,25 +26,21 @@ export default [
         ]),
         ...Router.group({ prefix: '/closures' }, [
             { method: 'GET', path: '/', handler: wrap(() => BusinessClosuresController, 'getClosures') },
-            { method: 'POST', path: '/', schema: schemas.businessClosure, handler: wrap(() => BusinessClosuresController, 'createClosure') },
-            { method: 'PATCH', path: '/:id', schema: schemas.businessClosure, handler: wrap(() => BusinessClosuresController, 'updateClosure') },
-            { method: 'DELETE', path: '/:id', schema: schemas.accountDelete, handler: wrap(() => BusinessClosuresController, 'deleteClosure') },
+            { method: 'POST', path: '/', schema: schemas.businessClosure, handler: wrap(() => BusinessClosuresController, 'createClosurePeriods') },
+            { method: 'PATCH', path: '/:id', schema: schemas.businessClosure, handler: wrap(() => BusinessClosuresController, 'updateClosurePeriods') },
+            { method: 'DELETE', path: '/:id', schema: schemas.accountDelete, handler: wrap(() => BusinessClosuresController, 'deleteClosurePeriods') },
         ]),
         ...Router.group({ prefix: '/category' }, [
             { method: 'GET', path: '/', handler: wrap(() => CategoryController, 'getCategories') },
             { method: 'POST', path: '/', schema: schemas.categoryAssignment, handler: wrap(() => CategoryController, 'assignCategory') },
-            { method: 'DELETE', path: '/:slug', schema: schemas.accountDelete, handler: wrap(() => CategoryController, 'removeCategory') },
             { method: 'GET', path: '/eligible', handler: wrap(() => CategoryController, 'getEligibleCategories') },
             { method: 'GET', path: '/requirements/:slug', handler: wrap(() => CategoryController, 'getCategoryRequirements') },
+            { method: 'DELETE', path: '/:slug', schema: schemas.deleteAction, handler: wrap(() => CategoryController, 'removeCategory') },
+
             ...Router.group({ prefix: '/documents' }, [
-                { method: 'GET', path: '/', handler: wrap(() => CategoryController, 'getCategoryDocuments') },
-                { method: 'POST', path: '/', schema: schemas.categoryAssignment, handler: wrap(() => CategoryController, 'getCategoryDocuments') },
                 { method: 'GET', path: '/:slug', handler: wrap(() => CategoryController, 'getCategoryDocuments') },
-                ...Router.group({ prefix: '/upload' }, [
-                    { method: 'POST', path: '/', schema: schemas.businessDocument, handler: wrap(() => CategoryController, 'uploadDocuments') },
-                    { method: 'POST', path: '/:slug', schema: schemas.businessDocument, handler: wrap(() => CategoryController, 'uploadDocuments') },
-                ]),
-                { method: 'GET', path: '/uploaded', handler: wrap(() => CategoryController, 'getUploadedDocuments') },
+                { method: 'POST', path: '/upload/:slug', schema: schemas.businessDocument, handler: wrap(() => CategoryController, 'uploadDocuments') },
+                { method: 'GET', path: '/uploaded/:slug', handler: wrap(() => CategoryController, 'getUploadedDocuments') },
             ]),
         ]),
     ]),
@@ -52,6 +48,6 @@ export default [
         { method: 'GET', path: '/', handler: wrap(() => BankController, 'getBankDetails') },
         { method: 'POST', path: '/create', schema: schemas.bankDetails, handler: wrap(() => BankController, 'createBankDetails') },
         { method: 'PATCH', path: '/update', schema: schemas.bankDetails, handler: wrap(() => BankController, 'updateBankDetails') },
-        { method: 'DELETE', path: '/delete', schema: schemas.accountDelete, handler: wrap(() => BankController, 'deleteBankDetails') },
+        { method: 'DELETE', path: '/delete', schema: schemas.deleteAction, handler: wrap(() => BankController, 'deleteBankDetails') },
     ]),
 ];

@@ -10,48 +10,53 @@ import { closurePayload } from '@/core/Helpers/businessHelper.js';
  */
 class BusinessClosuresController extends Controller {
 
-  // GET /vendor/business/closures
-  async getClosures(req) {
-    try {
-      const closures = await ClosureService.getClosurePeriods(req.user.id);
-      const formatted = (closures || []).map(closurePayload).filter(Boolean);
-      return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CLOSURE.FETCHED, formatted);
-    } catch (error) {
-      return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, error.message);
+    // GET /vendor/business/closures
+    async getClosures(req) {
+        try {
+            const userId = this.ensureAuth(req);
+            const closures = await ClosureService.getClosurePeriods(userId);
+            return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CLOSURE.FETCHED, closurePayload(closures));
+        } catch (error) {
+            return this.handleError(error, req, 'BusinessClosuresController:getClosures');
+        }
     }
-  }
 
-  // POST /vendor/business/closures
-  async createClosure(req) {
-    try {
-      const body = req.payload;
-      const result = await ClosureService.createClosurePeriod(req.user.id, body);
-      return this.success(HTTP_STATUS.CREATED, RESPONSE_MESSAGES.CLOSURE.CREATED, closurePayload(result));
-    } catch (error) {
-      return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, error.message);
+    // POST /vendor/business/closures
+    async createClosurePeriods(req) {
+        try {
+            const userId = this.ensureAuth(req);
+            const body = req.payload;
+            const result = await ClosureService.addClosurePeriod(userId, body);
+            return this.success(HTTP_STATUS.CREATED, RESPONSE_MESSAGES.CLOSURE.CREATEDs);
+        } catch (error) {
+            return this.handleError(error, req, 'BusinessClosuresController:createClosurePeriods');
+        }
     }
-  }
 
-  // PATCH /vendor/business/closures/:id
-  async updateClosure(req, { params }) {
-    try {
-      const body = req.payload;
-      const result = await ClosureService.updateClosurePeriod(req.user.id, params.id, body);
-      return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CLOSURE.UPDATED, closurePayload(result));
-    } catch (error) {
-      return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, error.message);
+    // PATCH /vendor/business/closures/:id
+    async updateClosurePeriods(req, { params }) {
+        try {
+            const userId = this.ensureAuth(req);
+            const { id } = this.ensureObjectId(params?.id);
+            const body = req.payload;
+            const result = await ClosureService.updateClosurePeriod(userId, id, body);
+            return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CLOSURE.UPDATED, closurePayload(result));
+        } catch (error) {
+            return this.handleError(error, req, 'BusinessClosuresController:updateClosurePeriods');
+        }
     }
-  }
 
-  // DELETE /vendor/business/closures/:id
-  async deleteClosure(req, { params }) {
-    try {
-      await ClosureService.removeClosurePeriod(req.user.id, params.id);
-      return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CLOSURE.DELETED);
-    } catch (error) {
-      return this.error(HTTP_STATUS.INTERNAL_SERVER_ERROR, error.message);
+    // DELETE /vendor/business/closures/:id
+    async deleteClosurePeriods(req, { params }) {
+        try {
+            const userId = this.ensureAuth(req);
+            const { id } = this.ensureObjectId(params?.id);
+            await ClosureService.deleteClosurePeriod(userId, id);
+            return this.success(HTTP_STATUS.OK, RESPONSE_MESSAGES.CLOSURE.DELETED);
+        } catch (error) {
+            return this.handleError(error, req, 'BusinessClosuresController:deleteClosurePeriods');
+        }
     }
-  }
 }
 
 const businessClosuresController = new BusinessClosuresController();

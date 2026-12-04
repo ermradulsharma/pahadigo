@@ -14,11 +14,12 @@ export const VERIFICATION_STATUS = {
     REJECTED: 'rejected'
 };
 
-export default function PackageTab({ vendor, packages, setPackages, id, activeTab, setActiveTab }) {
+export default function PackageTab({ vendor, packages, setPackages, id, activeTab, setActiveTab, onRefresh }) {
     const router = useRouter();
     const [selectedCategory, setSelectedCategory] = useState(null);
     const [viewingDocs, setViewingDocs] = useState(null);
     const [previewImage, setPreviewImage] = useState(null);
+    const [rejectDocModal, setRejectDocModal] = useState({ open: false, doc: null, reason: '' });
     const toast = useToast();
 
     const vendorProfile = vendor?.vendorProfile || vendor;
@@ -71,15 +72,12 @@ export default function PackageTab({ vendor, packages, setPackages, id, activeTa
         });
     };
 
-    const updateDocumentStatus = async (doc, newStatus) => {
-        let reason = null;
-        if (newStatus === VERIFICATION_STATUS.REJECTED) {
-            reason = window.prompt("Please enter the reason for rejection:");
-            if (!reason || reason.trim() === "") {
-                toast("Rejection reason is mandatory!", "error");
-                return;
-            }
+    const updateDocumentStatus = async (doc, newStatus, customReason = null) => {
+        if (newStatus === VERIFICATION_STATUS.REJECTED && !customReason) {
+            setRejectDocModal({ open: true, doc, reason: '' });
+            return;
         }
+        const reason = newStatus === VERIFICATION_STATUS.REJECTED ? customReason.trim() : null;
 
         // Optimistic UI update
         if (viewingDocs) {
@@ -97,6 +95,8 @@ export default function PackageTab({ vendor, packages, setPackages, id, activeTa
                 status: newStatus,
                 reason: reason
             });
+            toast(`Document ${newStatus} successfully.`, "success");
+            if (onRefresh) onRefresh();
         } catch (error) {
             toast("Network Error: Failed to update document status.", "error");
             handleDocsClick({ slug: viewingDocs.categorySlug, name: viewingDocs.categoryName });
@@ -113,7 +113,7 @@ export default function PackageTab({ vendor, packages, setPackages, id, activeTa
                 status: newActive,
                 serviceType: catBucket
             });
-            router.refresh();
+            if (onRefresh) onRefresh();
             toast("Package status updated.", "success");
         } catch (err) {
             toast("Failed to toggle status: " + (err.message || ""), "error");
@@ -124,8 +124,17 @@ export default function PackageTab({ vendor, packages, setPackages, id, activeTa
         <div className="min-h-screen bg-transparent pb-20 relative text-left">
             <VendorHeader vendor={vendor} onBack={() => selectedCategory ? setSelectedCategory(null) : router.back()} id={id} activeTab={activeTab} setActiveTab={setActiveTab} />
 
-            <main className="max-w-[1600px] mx-auto px-8 py-8 relative z-10">
+            <main className="max-w-[1600px] mx-auto px-4 sm:px-8 py-8 relative z-10">
                 {!selectedCategory ? (
+                    vendorCategories.length === 0 ? (
+                        <div className="bg-[#111116] border border-white/10 rounded-xl p-12 text-center">
+                            <Layers className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+                            <h3 className="text-base font-bold font-mono text-white uppercase tracking-wider">No Categories Assigned</h3>
+                            <p className="text-xs font-mono text-slate-500 mt-2 max-w-md mx-auto">
+                                This vendor has not selected any service categories or listed packages yet.
+                            </p>
+                        </div>
+                    ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                         {vendorCategories.map((cat) => (
                             <div key={cat.slug} className="group bg-[#111116] p-8 rounded-xl border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.5)] hover:border-indigo-500/50 transition-all text-left relative overflow-hidden">
@@ -133,31 +142,40 @@ export default function PackageTab({ vendor, packages, setPackages, id, activeTa
                                     <div className='flex justify-between items-start mb-6'>
                                         <div className="w-12 h-12 bg-indigo-500/20 rounded-xl flex items-center justify-center text-indigo-400 border border-indigo-500/30">{getCategoryIcon(cat.slug)}</div>
                                         <div className="flex gap-2">
-                                            <button onClick={() => handleDocsClick(cat)} className="px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[9px] font-mono font-bold hover:bg-indigo-500/20 transition-all cursor-pointer uppercase">DOCS</button>
-                                            <button onClick={() => setSelectedCategory(cat.slug)} className="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[9px] font-mono font-bold hover:bg-cyan-500/20 transition-all cursor-pointer uppercase">PACKAGES</button>
+                                            <button type="button" onClick={() => handleDocsClick(cat)} className="px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[9px] font-mono font-bold hover:bg-indigo-500/20 transition-all cursor-pointer uppercase">DOCS</button>
+                                            <button type="button" onClick={() => setSelectedCategory(cat.slug)} className="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[9px] font-mono font-bold hover:bg-cyan-500/20 transition-all cursor-pointer uppercase">PACKAGES</button>
                                         </div>
                                     </div>
                                     <h3 className="text-lg font-bold font-mono text-cyan-50 mb-1 uppercase tracking-tight group-hover:text-indigo-400 transition-colors">{cat.name}</h3>
-                                    <p className="text-slate-600 text-[10px] font-mono font-bold uppercase tracking-widest">
-                                        {(vendorPackages[getCategoryBucket(cat.slug)] || []).length} Nodes active
+                                    <p className="text-slate-500 text-[10px] font-mono font-bold uppercase tracking-widest">
+                                        {(vendorPackages[getCategoryBucket(cat.slug)] || []).length} Packages
                                     </p>
                                 </div>
                                 <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent group-hover:via-cyan-400 transition-all"></div>
                             </div>
                         ))}
                     </div>
+                    )
                 ) : (
                     <div className="space-y-8">
                         <div className="flex items-center gap-4">
-                            <button onClick={() => setSelectedCategory(null)} className="px-4 py-2 bg-white/5 hover:bg-white/10 text-slate-400 border border-white/10 rounded-lg text-[10px] font-mono font-bold uppercase tracking-widest transition-all">Return</button>
+                            <button type="button" onClick={() => setSelectedCategory(null)} className="px-4 py-2 bg-white/5 hover:bg-white/10 text-slate-400 border border-white/10 rounded-lg text-[10px] font-mono font-bold uppercase tracking-widest transition-all cursor-pointer">Back to Categories</button>
                             <div className="h-4 w-[1px] bg-white/10"></div>
                             <h2 className="text-sm font-bold font-mono text-cyan-400 uppercase tracking-widest">Category: {selectedCategory.replace(/-/g, ' ')}</h2>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {(vendorPackages[getCategoryBucket(selectedCategory)] || []).map((pkg) => (
-                                <PackageCard key={pkg._id} pkg={pkg} category={selectedCategory.replace(/-/g, ' ')} inspectHref={`/admin/packages/item/${pkg._id}`} onToggleStatus={handlePackageToggleStatus} />
-                            ))}
-                        </div>
+                        {(vendorPackages[getCategoryBucket(selectedCategory)] || []).length === 0 ? (
+                            <div className="bg-[#111116] border border-white/10 rounded-xl p-12 text-center">
+                                <Layers className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+                                <h3 className="text-sm font-bold font-mono text-white uppercase tracking-wider">No Packages in Category</h3>
+                                <p className="text-xs font-mono text-slate-500 mt-1">This vendor has not created any listings in this category yet.</p>
+                            </div>
+                        ) : (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {(vendorPackages[getCategoryBucket(selectedCategory)] || []).map((pkg) => (
+                                    <PackageCard key={pkg._id} pkg={pkg} category={selectedCategory.replace(/-/g, ' ')} inspectHref={`/admin/packages/item/${pkg._id}`} onToggleStatus={handlePackageToggleStatus} />
+                                ))}
+                            </div>
+                        )}
                     </div>
                 )}
             </main>
@@ -181,7 +199,7 @@ export default function PackageTab({ vendor, packages, setPackages, id, activeTa
                                                     <StatusBadge status={doc.status} />
                                                 </div>
                                                 <div className="relative h-48 w-full bg-black cursor-zoom-in" onClick={() => setPreviewImage(doc.url)}>
-                                                    <Image src={doc.url} alt="doc" fill sizes="(max-width: 1024px) 100vw, 500px" className="object-cover opacity-70 group-hover:opacity-100 transition-all" />
+                                                    <Image src={doc.url} alt="doc" fill priority={idx < 2} loading={idx < 2 ? 'eager' : 'lazy'} sizes="(max-width: 1024px) 100vw, 500px" className="object-cover opacity-70 group-hover:opacity-100 transition-all" />
                                                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40"><Search size={24} className="text-white" /></div>
                                                 </div>
                                                 <div className="p-4 bg-white/[0.02] flex flex-col gap-3 border-t border-white/5">
@@ -218,11 +236,69 @@ export default function PackageTab({ vendor, packages, setPackages, id, activeTa
                 <div onClick={() => setPreviewImage(null)} className="fixed inset-0 z-[1000] bg-black/95 backdrop-blur-3xl flex items-center justify-center p-4 sm:p-12 cursor-zoom-out animate-in fade-in duration-300">
                     <div className="relative w-full h-full flex flex-col items-center justify-center max-w-5xl">
                         <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-[0_0_100px_rgba(34,211,238,0.2)] border border-white/10 bg-[#0a0a0f]">
-                            <Image src={previewImage} alt="Document Review" fill sizes="100vw" className="object-contain" priority />
+                            <Image src={previewImage} alt="Document Review" fill sizes="100vw" className="object-contain" priority loading="eager" />
                         </div>
-                        <button className="absolute top-4 right-4 bg-white/10 hover:bg-white/20 text-white p-2 rounded-full border border-white/10 backdrop-blur-md">
+                        <button type="button" onClick={() => setPreviewImage(null)} className="absolute top-4 right-4 bg-white/10 hover:bg-white/20 text-white p-2 rounded-full border border-white/10 backdrop-blur-md cursor-pointer">
                             <X size={20} />
                         </button>
+                    </div>
+                </div>
+            )}
+
+            {/* Document Rejection Modal */}
+            {rejectDocModal.open && (
+                <div
+                    className="fixed inset-0 z-[1100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150"
+                    onClick={() => setRejectDocModal({ open: false, doc: null, reason: '' })}
+                >
+                    <div
+                        className="bg-[#111116] border border-white/10 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-center justify-between">
+                            <h3 className="text-sm font-mono font-bold text-white uppercase tracking-wider">Reject Category Document</h3>
+                            <button
+                                type="button"
+                                onClick={() => setRejectDocModal({ open: false, doc: null, reason: '' })}
+                                className="p-1 text-slate-400 hover:text-white rounded-lg cursor-pointer"
+                            >
+                                <X size={18} />
+                            </button>
+                        </div>
+                        <div>
+                            <label className="block text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">
+                                Rejection Reason (Required)
+                            </label>
+                            <textarea
+                                rows={3}
+                                value={rejectDocModal.reason}
+                                onChange={(e) => setRejectDocModal((prev) => ({ ...prev, reason: e.target.value }))}
+                                placeholder="e.g. Document is expired or unreadable..."
+                                className="w-full bg-black/50 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-rose-500/60"
+                            />
+                        </div>
+                        <div className="flex justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setRejectDocModal({ open: false, doc: null, reason: '' })}
+                                className="px-4 py-2 bg-white/5 hover:bg-white/10 text-slate-300 rounded-lg text-xs font-mono cursor-pointer"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                disabled={!rejectDocModal.reason.trim()}
+                                onClick={() => {
+                                    const targetDoc = rejectDocModal.doc;
+                                    const reason = rejectDocModal.reason.trim();
+                                    setRejectDocModal({ open: false, doc: null, reason: '' });
+                                    if (targetDoc) updateDocumentStatus(targetDoc, VERIFICATION_STATUS.REJECTED, reason);
+                                }}
+                                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white rounded-lg text-xs font-mono font-bold cursor-pointer"
+                            >
+                                Confirm Rejection
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}

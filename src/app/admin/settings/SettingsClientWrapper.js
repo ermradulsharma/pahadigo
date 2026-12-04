@@ -65,7 +65,7 @@ export default function SettingsClientWrapper({ initialSettings }) {
         privacy_policy: '', rate_on_apple_store: '', rate_on_google_store: '', cloudinary_url: '',
         social_pass: '', other_account_pass: '', master_otp: '', cron_secret: '', debug_mode: false, gst: '', service_tax: '',
         tax_homestay: '', tax_hotel: '', tax_camping: '', tax_trekking: '', tax_rafting: '', tax_bungee_jumping: '', tax_bike_scooter_rental: '', tax_chardham_tour: '', tax_custom_trip: '',
-        upstash_redis_rest_url: '', upstash_redis_rest_token: '', upstash_redis_url: '', pahadigo_redis_url: ''
+        upstash_redis_rest_url: '', upstash_redis_rest_token: '', upstash_redis_url: '', tripdhara_redis_url: '', pahadigo_redis_url: ''
     };
 
     Object.keys(initialFormData).forEach(key => {
@@ -239,9 +239,9 @@ export default function SettingsClientWrapper({ initialSettings }) {
             id: 'VercelRedis',
             title: 'Vercel Official Redis',
             icon: Database,
-            keys: ['pahadigo_redis_url'],
+            keys: ['tripdhara_redis_url', 'pahadigo_redis_url'],
             fields: [
-                { name: 'pahadigo_redis_url', label: 'Vercel Redis URL (TCP)', type: 'password', placeholder: 'redis://...' }
+                { name: 'tripdhara_redis_url', label: 'Vercel Redis URL (TCP)', type: 'password', placeholder: 'redis://...' }
             ]
         },
         {
@@ -291,7 +291,7 @@ export default function SettingsClientWrapper({ initialSettings }) {
             icon: AppWindow,
             keys: ['app_name', 'terms_conditions', 'privacy_policy', 'rate_on_apple_store', 'rate_on_google_store'],
             fields: [
-                { name: 'app_name', label: 'Platform Display Name', placeholder: 'PahadiGo' },
+                { name: 'app_name', label: 'Platform Display Name', placeholder: 'Tripdhara' },
                 { name: 'terms_conditions', label: 'Terms & Conditions URL', placeholder: 'https://domain.com/terms' },
                 { name: 'privacy_policy', label: 'Privacy Policy URL', placeholder: 'https://domain.com/privacy' },
                 { name: 'rate_on_apple_store', label: 'Apple App Store URL', placeholder: 'https://apps.apple.com/...' },
@@ -384,7 +384,7 @@ export default function SettingsClientWrapper({ initialSettings }) {
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
                 {/* Column 1: Communications & Cloud */}
                 <div className="space-y-6">
-                    {sections.filter(s => ['SMTP', 'Notifications', 'Cloud', 'Tokens', 'Secrets'].includes(s.id)).map(section => (
+                    {sections.filter(s => ['SMTP', 'Notifications', 'Cloud', 'Tokens', 'Secrets', 'Infrastructure'].includes(s.id)).map(section => (
                         <Card key={section.id} title={section.title} icon={section.icon}>
                             <form onSubmit={handleSubmit(section.id, section.keys)} className="flex flex-col">
                                 {section.fields.map(field => renderField(field))}
@@ -405,7 +405,7 @@ export default function SettingsClientWrapper({ initialSettings }) {
                         </form>
                     </Card>
 
-                    {sections.filter(s => ['Pricing', 'Razorpay', 'Infrastructure', 'VercelRedis', 'MSG91'].includes(s.id)).map(section => (
+                    {sections.filter(s => ['VercelRedis', 'MSG91', 'ApplicationMeta', 'UpstashRedis', 'Razorpay'].includes(s.id)).map(section => (
                         <Card key={section.id} title={section.title} icon={section.icon}>
                             <form onSubmit={handleSubmit(section.id, section.keys)} className="flex flex-col">
                                 {section.fields.map(field => renderField(field))}
@@ -417,7 +417,7 @@ export default function SettingsClientWrapper({ initialSettings }) {
 
                 {/* Column 3: Social & Integrations */}
                 <div className="space-y-6">
-                    {sections.filter(s => ['ApplicationMeta', 'AppleAuth', 'GoogleAuth', 'MetaAuth', 'UpstashRedis',].includes(s.id)).map(section => (
+                    {sections.filter(s => ['Pricing', 'AppleAuth', 'GoogleAuth', 'MetaAuth'].includes(s.id)).map(section => (
                         <Card key={section.id} title={section.title} icon={section.icon}>
                             <form onSubmit={handleSubmit(section.id, section.keys)} className="flex flex-col">
                                 {section.fields.map(field => renderField(field))}

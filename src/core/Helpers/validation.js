@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { RESPONSE_MESSAGES, USER_ROLES, DEFAULTS } from '@/core/Constants/index.js';
 
 /**
- * Common validation schemas for the Pahadigo platform.
+ * Common validation schemas for the Tripdhara platform.
  */
 const optionalString = (max = 500) => z.string().trim().max(max).optional().nullable();
 const idString = z.string().trim().min(1, RESPONSE_MESSAGES.VALIDATION.ID_REQUIRED);
@@ -132,6 +132,7 @@ export const schemas = {
     }).passthrough(),
 
     accountDeleteInitiate: z.object({}).passthrough(),
+    deleteAction: z.object({}).passthrough(),
 
     passwordReset: z.object({
         email: z.string().email(RESPONSE_MESSAGES.VALIDATION.INVALID_EMAIL).optional(),
@@ -183,8 +184,8 @@ export const schemas = {
     }).passthrough(),
 
     businessClosure: z.object({
-        startDate: z.string().refine((val) => !isNaN(Date.parse(val)), { message: RESPONSE_MESSAGES.VALIDATION.INVALID_DATE }).optional(),
-        endDate: z.string().refine((val) => !isNaN(Date.parse(val)), { message: RESPONSE_MESSAGES.VALIDATION.INVALID_DATE }).optional(),
+        startDate: z.string().refine((val) => !isNaN(Date.parse(val)), { message: RESPONSE_MESSAGES.VALIDATION.INVALID_DATE }),
+        endDate: z.string().refine((val) => !isNaN(Date.parse(val)), { message: RESPONSE_MESSAGES.VALIDATION.INVALID_DATE }),
         reason: optionalString(500),
         isActive: z.coerce.boolean().optional()
     }).passthrough(),
@@ -212,11 +213,12 @@ export const schemas = {
     }),
 
     packageStatus: z.object({
-        vendorId: idString.optional(),
-        userId: idString.optional(),
+        vendorId: z.preprocess(v => (v === '' || v === null ? undefined : v), idString.optional()),
+        userId: z.preprocess(v => (v === '' || v === null ? undefined : v), idString.optional()),
         serviceType: z.string().min(1).optional(),
         category: z.string().min(1).optional(),
-        itemId: idString.optional(),
+        serviceId: z.preprocess(v => (v === '' || v === null ? undefined : v), idString.optional()),
+        itemId: z.preprocess(v => (v === '' || v === null ? undefined : v), idString.optional()),
         status: z.union([z.boolean(), moderationStatus]).optional(),
         isActive: z.coerce.boolean().optional()
     }).passthrough(),
@@ -384,10 +386,10 @@ export const schemas = {
 
     blog: z.object({
         title: z.string().min(1, 'Title is required').max(150),
-        excerpt: z.string().max(300).optional(),
+        excerpt: z.string().max(300).nullish(),
         content: z.string().min(1, 'Content is required'),
-        coverImage: z.union([z.string().url(), z.literal('')]).optional(),
-        tags: z.array(z.string()).optional(),
+        coverImage: z.union([z.string().url(), z.string().regex(/^\/.+/), z.literal('')]).nullish(),
+        tags: z.array(z.string()).nullish(),
         status: z.enum(['draft', 'published']).optional()
     }).passthrough(),
 
@@ -396,6 +398,52 @@ export const schemas = {
         type: z.string().min(1).optional(),
         content: z.string().min(1).optional()
     }).passthrough(),
+
+    cancellationPolicy: z.object({
+        name: z.string().trim().min(2, 'Policy name must be at least 2 characters').max(120),
+        slug: z.string().trim().max(140).optional(),
+        type: z.enum(['flexible', 'moderate', 'strict', 'non_refundable', 'custom']).optional().default('custom'),
+        summary: optionalString(300),
+        description: optionalString(2000),
+        isRefundable: z.coerce.boolean().optional().default(true),
+        isPlatformFeeRefundable: z.coerce.boolean().optional().default(false),
+        freeCancellationHours: z.coerce.number().min(0).optional().default(0),
+        rules: z.array(
+            z.object({
+                hoursBeforeStart: z.coerce.number().min(0),
+                refundPercentage: z.coerce.number().min(0).max(100),
+                deductionFee: z.coerce.number().min(0).optional().default(0),
+                label: optionalString(200)
+            })
+        ).optional().default([]),
+        isDefault: z.coerce.boolean().optional().default(false),
+        sortOrder: z.coerce.number().int().min(0).optional().default(0),
+        isActive: z.coerce.boolean().optional().default(true)
+    }),
+
+    cancellationPolicyUpdate: z.object({
+        name: z.string().trim().min(2, 'Policy name must be at least 2 characters').max(120).optional(),
+        slug: z.string().trim().max(140).optional(),
+        type: z.enum(['flexible', 'moderate', 'strict', 'non_refundable', 'custom']).optional(),
+        summary: optionalString(300),
+        description: optionalString(2000),
+        isRefundable: z.coerce.boolean().optional(),
+        isPlatformFeeRefundable: z.coerce.boolean().optional(),
+        freeCancellationHours: z.coerce.number().min(0).optional(),
+        rules: z.array(
+            z.object({
+                hoursBeforeStart: z.coerce.number().min(0),
+                refundPercentage: z.coerce.number().min(0).max(100),
+                deductionFee: z.coerce.number().min(0).optional().default(0),
+                label: optionalString(200)
+            })
+        ).optional(),
+        isDefault: z.coerce.boolean().optional(),
+        sortOrder: z.coerce.number().int().min(0).optional(),
+        isActive: z.coerce.boolean().optional()
+    }).refine(data => Object.keys(data).length > 0, {
+        message: RESPONSE_MESSAGES.VALIDATION.REQUIRED_FIELDS
+    }),
 
     locationCountry: z.object({
         name: z.string().min(1),

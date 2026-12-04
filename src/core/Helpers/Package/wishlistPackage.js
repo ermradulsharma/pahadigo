@@ -14,10 +14,25 @@ import { paginateArray } from '@/core/Helpers/queryUtils.js';
 import { packageItemResponse } from './packageResponse.js';
 import { normalizeCoordinates, calculateDistanceKm } from '@/core/Services/Shared/PackageCore.js';
 import { schemaKey } from './shared.js';
-import { toObjectId } from '../index.js';
+import { toObjectId } from '@/core/Helpers/objectId.js';
+import { escapeRegex } from '@/core/Helpers/security.js';
+
+import Package from '@/core/Models/Package.js';
+import AppError from '@/core/Helpers/AppError.js';
+import { RESPONSE_MESSAGES } from '@/core/Constants/index.js';
+
 
 let cachedCategories = null;
 let lastCategoryFetch = 0;
+
+const SORT_STAGES = {
+    price_asc: { $sort: { 'pricing.sellingPrice': 1 } },
+    price_desc: { $sort: { 'pricing.sellingPrice': -1 } },
+    rating_desc: { $sort: { 'rating.average': -1, 'rating.count': -1 } },
+    top_rated: { $sort: { 'rating.average': -1, 'rating.count': -1 } }
+};
+
+const PACKAGE_KEYS = Object.keys(Package.schema.paths).filter((key) => Package.schema.path(key)?.$isMongooseDocumentArray);
 
 /**
  * Maps Category Name/Slug to its corresponding Package array field name.
@@ -79,22 +94,21 @@ async function getActiveCategories() {
  */
 export async function getWishlistPackages(options = {}) {
     const { userId, page = 1, limit = 10, minPrice = 0, maxPrice = null, format = 'grouped', sort = '', query = '', category = '', lat = null, lng = null, radius = null, address = '' } = options;
-    let isFlat = true;
-    if (format === '' || format === 'grouped') isFlat = false;
-
-
+    const isFlat = format !== '' && format !== 'grouped';
     const userObjectId = toObjectId(userId);
     if (!userObjectId) return isFlat ? paginateArray([], page, limit) : {};
     const categories = await getActiveCategories();
 
+
     const pipeline = [
         { $match: { user: userObjectId } },
-        { $sort: { createdAt: (sort === 'oldest' ? 1 : -1) } },
+        { $sort: { createdAt: sort === 'oldest' ? 1 : -1 } },
         {
             $lookup: {
                 from: 'packages',
                 let: { targetItemId: '$itemId' },
                 pipeline: [
+                    { $match: { deletedAt: null } },
                     {
                         $project: {
                             items: {
@@ -102,7 +116,19 @@ export async function getWishlistPackages(options = {}) {
                                     const packageField = schemaKey(cat.name);
                                     return {
                                         $map: {
-                                            input: { $ifNull: [`$${packageField}`, []] },
+                                            input: {
+                                                $filter: {
+                                                    input: { $ifNull: [`$${packageField}`, []] },
+                                                    as: 'item',
+                                                    cond: {
+                                                        $and: [
+                                                            { $eq: ['$$item._id', '$$targetItemId'] },
+                                                            { $ne: ['$$item.isActive', false] },
+                                                            { $not: '$$item.deletedAt' }
+                                                        ]
+                                                    }
+                                                }
+                                            },
                                             as: "item",
                                             in: {
                                                 $mergeObjects: [
@@ -122,7 +148,6 @@ export async function getWishlistPackages(options = {}) {
                         }
                     },
                     { $unwind: "$items" },
-                    { $match: { $expr: { $eq: ["$items._id", "$$targetItemId"] } } },
                     { $limit: 1 }
                 ],
                 as: 'pkg'
@@ -136,6 +161,7 @@ export async function getWishlistPackages(options = {}) {
                 pipeline: [
                     {
                         $match: {
+                            isVisible: true,
                             $expr: {
                                 $or: [
                                     { $eq: ["$item.itemId", "$$itemId"] },
@@ -163,6 +189,7 @@ export async function getWishlistPackages(options = {}) {
                 isActive: "$pkg.items.isActive",
                 pricing: "$pkg.items.pricing",
                 address: "$pkg.items.location.address",
+                city: '$pkg.items.location.city',
                 location: "$pkg.items.location",
                 photos: "$pkg.items.photos",
                 category_slug: "$pkg.items.category_slug",
@@ -175,7 +202,7 @@ export async function getWishlistPackages(options = {}) {
 
     // 1.7 Keyword / Text Filter stage
     if (query) {
-        const qRegex = new RegExp(query.trim(), 'i');
+        const qRegex = new RegExp(escapeRegex(query.trim()), 'i');
         pipeline.push({
             $match: {
                 $or: [
@@ -196,7 +223,7 @@ export async function getWishlistPackages(options = {}) {
             $match: {
                 $or: [
                     { category_slug: cleanCat },
-                    { category_name: { $regex: new RegExp(`^${cleanCat}$`, 'i') } }
+                    { category_name: { $regex: new RegExp(`^${escapeRegex(cleanCat)}$`, 'i') } }
                 ]
             }
         });
@@ -212,7 +239,7 @@ export async function getWishlistPackages(options = {}) {
 
     // 1.10 Location / City Text Filter stage
     if (address) {
-        const aRegex = new RegExp(address.trim(), 'i');
+        const aRegex = new RegExp(escapeRegex(address.trim()), 'i');
         pipeline.push({
             $match: {
                 $or: [
@@ -223,22 +250,8 @@ export async function getWishlistPackages(options = {}) {
         });
     }
 
-    // 1.11 Price / Rating Sorting stage (createdAt is already sorted at stage 1)
-    if (sort === 'price_asc') {
-        pipeline.push({ $sort: { "pricing.sellingPrice": 1 } });
-    } else if (sort === 'price_desc') {
-        pipeline.push({ $sort: { "pricing.sellingPrice": -1 } });
-    } else if (sort === 'rating_desc' || sort === 'top_rated') {
-        pipeline.push({ $sort: { "rating.average": -1, "rating.count": -1 } });
-    }
-
-    // 2. Execute Pipeline
-    let items = await Wishlist.aggregate(pipeline);
-
-    // 2.1 Standardize package item response
-    items = items.map(item => packageItemResponse(item, {}, item.rating, { wishlist: true }));
-
-    // 3. Geo-Radius Haversine Filter
+    if (SORT_STAGES[sort]) pipeline.push(SORT_STAGES[sort]);
+    let items = (await Wishlist.aggregate(pipeline)).map((item) => packageItemResponse(item, {}, item.rating, { wishlist: true })).filter(Boolean);
     const { latitude, longitude, hasCoords } = normalizeCoordinates(lat, lng);
     if (hasCoords && radius && radius > 0) {
         items = items.filter(item => {
@@ -253,21 +266,67 @@ export async function getWishlistPackages(options = {}) {
             return item.distance <= radius;
         });
     }
-
-    // 4. Output Formatting
     if (!isFlat) {
-        const categorizedResult = {};
-        const categorySlugs = [...new Set(items.map(i => i.category_slug).filter(Boolean))];
-        for (const slug of categorySlugs) {
-            const catItems = items.filter(i => i.category_slug === slug);
-            if (catItems.length > 0) {
-                categorizedResult[slug] = paginateArray(catItems, page, limit);
-            }
-        }
-        return categorizedResult;
+        const grouped = {};
+        for (const item of items) if (item.category_slug) (grouped[item.category_slug] ??= []).push(item);
+        for (const key of Object.keys(grouped)) grouped[key] = paginateArray(grouped[key], page, limit);
+        return grouped;
     }
-
     return paginateArray(items, page, limit);
+}
+
+export async function addToWishlistItem(userId, itemId, objectId) {
+    const [[match], categories] = await Promise.all([
+        Package.aggregate([
+            {
+                $match: {
+                    deletedAt: null,
+                    $or: PACKAGE_KEYS.map((key) => ({ [`${key}._id`]: objectId }))
+                }
+            },
+            {
+                $project: {
+                    items: {
+                        $concatArrays: PACKAGE_KEYS.map((key) => ({
+                            $map: {
+                                input: {
+                                    $filter: {
+                                        input: { $ifNull: [`$${key}`, []] },
+                                        as: 'item',
+                                        cond: {
+                                            $and: [
+                                                { $eq: ['$$item._id', objectId] },
+                                                { $ne: ['$$item.isActive', false] },
+                                                { $not: '$$item.deletedAt' }
+                                            ]
+                                        }
+                                    }
+                                },
+                                as: 'item',
+                                in: { key }
+                            }
+                        }))
+                    }
+                }
+            },
+            { $unwind: '$items' },
+            { $limit: 1 },
+            { $project: { _id: 0, key: '$items.key' } }
+        ]),
+        getActiveCategories()
+    ]);
+
+    if (!match) throw AppError.notFound(RESPONSE_MESSAGES.WISHLIST.ITEM_NOT_FOUND);
+
+    const category = categories.find((cat) => schemaKey(cat.name) === match.key);
+    if (!category) throw AppError.notFound(RESPONSE_MESSAGES.WISHLIST.ITEM_NOT_FOUND);
+
+    try {
+        await Wishlist.create({ user: userId, itemId, category: category.slug });
+    } catch (error) {
+        if (error?.code === 11000) throw AppError.conflict(RESPONSE_MESSAGES.ERROR.ALREADY_EXISTS);
+        throw error;
+    }
 }
 
 export default getWishlistPackages;

@@ -1,6 +1,6 @@
-import { useEffect, useState, use } from 'react';
+'use client';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import api from '@/core/Api/index.js';
 import VendorTabs from '@/components/admin/VendorTabs.js';
 import { DetailItem, StatusBadge, Badge, SidebarCard, UnifiedStatusMenu, ProgressItem, DocumentSection, MainPanelCard, VendorHeader, Modal } from '@/components/admin/VendorUIFragments.js';
@@ -59,7 +59,7 @@ const getInitialPersonalFormData = (vendor) => {
   };
 };
 
-export default function PersonalTab({ vendor, setVendor, id, activeTab, setActiveTab }) {
+export default function PersonalTab({ vendor, setVendor, id, activeTab, setActiveTab, onRefresh }) {
   const router = useRouter();
   const [showMapModal, setShowMapModal] = useState(false);
   const [showStatusMenu, setShowStatusMenu] = useState(false);
@@ -79,7 +79,8 @@ export default function PersonalTab({ vendor, setVendor, id, activeTab, setActiv
     setSaving(true);
     try {
       const data = await api.admin.vendors.update(id, actionData);
-      setVendor(data.data.vendor);
+      if (onRefresh) onRefresh();
+      else if (data?.data?.vendor) setVendor(data.data.vendor);
       toast("Update successful", "success");
     } catch (e) {
       toast(e.message || "Error communicating with server.", "error");
@@ -93,14 +94,17 @@ export default function PersonalTab({ vendor, setVendor, id, activeTab, setActiv
     try {
       const payload = {
         ...formData,
-        emergencyContacts: [formData.emergencyContact], // Wrap back to array for API
+        userAddress: formData.address,
+        emergencyContacts: formData.emergencyContact?.name || formData.emergencyContact?.phone ? [formData.emergencyContact] : [],
         expertise: formData.expertise.split(',').map(s => s.trim()).filter(Boolean),
         medicalConditions: formData.medicalConditions.split(',').map(s => s.trim()).filter(Boolean)
       };
-      delete payload.emergencyContact; // Remove temporary singular object
-      
+      delete payload.emergencyContact;
+      delete payload.address;
+
       const data = await api.admin.vendors.update(id, payload);
-      setVendor(data.data.vendor);
+      if (onRefresh) onRefresh();
+      else if (data?.data?.vendor) setVendor(data.data.vendor);
       setIsEditing(false);
       toast("Profile updated successfully", "success");
     } catch (e) {
@@ -184,8 +188,13 @@ export default function PersonalTab({ vendor, setVendor, id, activeTab, setActiv
                   <>
                     <div className="md:col-span-2 flex items-center gap-6">
                       <div className="relative group p-1.5 bg-indigo-500/10 rounded-2xl border border-indigo-500/20 shadow-[0_0_15px_rgba(99,102,241,0.2)]">
-                        <img src={vendor?.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(vendor.name)}&background=111116&color=22d3ee&bold=true`} alt={vendor.name} className="w-16 h-16 rounded-xl object-cover mix-blend-screen opacity-90" />
-                        <div className="absolute inset-0 bg-cyan-500/20 mix-blend-overlay pointer-events-none rounded-2xl"></div>
+                        {vendor?.profileImage ? (
+                          <img src={vendor.profileImage} alt={vendor.name || 'Vendor'} className="w-16 h-16 rounded-xl object-cover" />
+                        ) : (
+                          <div className="w-16 h-16 rounded-xl bg-[#111116] flex items-center justify-center text-lg font-mono font-bold text-cyan-400">
+                            {(vendor?.name || 'V').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase()}
+                          </div>
+                        )}
                         <div className={`absolute -bottom-1 -right-1 w-6 h-6 rounded-md border border-white/10 flex items-center justify-center ${vendor.isVerified ? 'bg-emerald-500/20 text-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.5)]' : 'bg-slate-800 text-slate-500'}`}>
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                         </div>

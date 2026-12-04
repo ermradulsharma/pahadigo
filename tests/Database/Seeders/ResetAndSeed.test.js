@@ -16,10 +16,20 @@ jest.unstable_mockModule('@/core/Database/Seeders/UserSeeder.js', () => ({ seedU
 jest.unstable_mockModule('@/core/Database/Seeders/SettingSeeder.js', () => ({ seedSettings: jest.fn() }));
 jest.unstable_mockModule('@/core/Database/Seeders/LocationSeeder.js', () => ({ seedLocations: jest.fn() }));
 jest.unstable_mockModule('@/core/Database/Seeders/PolicySeeder.js', () => ({ seedPolicies: jest.fn() }));
+jest.unstable_mockModule('@/core/Database/Seeders/CancellationPolicySeeder.js', () => ({ seedCancellationPolicies: jest.fn() }));
+jest.unstable_mockModule('@/core/Database/Seeders/BlogSeeder.js', () => ({ seedBlogs: jest.fn() }));
 jest.unstable_mockModule('@/core/Config/db.js', () => ({ default: jest.fn() }));
 jest.unstable_mockModule('@/core/Helpers/env.js', () => ({ loadEnv: jest.fn() }));
 
 const { default: mongoose } = await import('mongoose');
+const { seedCategories } = await import('@/core/Database/Seeders/CategorySeeder.js');
+const { seedCategoryDocuments } = await import('@/core/Database/Seeders/CategoryDocumentSeeder.js');
+const { seedUsers } = await import('@/core/Database/Seeders/UserSeeder.js');
+const { seedSettings } = await import('@/core/Database/Seeders/SettingSeeder.js');
+const { seedLocations } = await import('@/core/Database/Seeders/LocationSeeder.js');
+const { seedPolicies } = await import('@/core/Database/Seeders/PolicySeeder.js');
+const { seedCancellationPolicies } = await import('@/core/Database/Seeders/CancellationPolicySeeder.js');
+const { seedBlogs } = await import('@/core/Database/Seeders/BlogSeeder.js');
 const { default: resetAndSeed } = await import('@/core/Database/Seeders/ResetAndSeed.js');
 
 describe('Industry Standard: Database Reset and Seed Logic', () => {
@@ -42,6 +52,14 @@ describe('Industry Standard: Database Reset and Seed Logic', () => {
     it('[Success] should clear collections and call all seeders', async () => {
         await resetAndSeed();
         expect(mongoose.connection.db.collections).toHaveBeenCalled();
+        expect(seedCategories).toHaveBeenCalled();
+        expect(seedCategoryDocuments).toHaveBeenCalled();
+        expect(seedUsers).toHaveBeenCalled();
+        expect(seedSettings).toHaveBeenCalled();
+        expect(seedLocations).toHaveBeenCalled();
+        expect(seedPolicies).toHaveBeenCalled();
+        expect(seedCancellationPolicies).toHaveBeenCalled();
+        expect(seedBlogs).toHaveBeenCalled();
         expect(mockExit).toHaveBeenCalledWith(0);
     });
 

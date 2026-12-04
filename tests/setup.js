@@ -2,6 +2,7 @@
 process.env.MONGODB_URI = 'mongodb://localhost:27017/test'; // Placeholder, will be overwritten by memory server
 process.env.JWT_SECRET = 'test_secret';
 process.env.NODE_ENV = 'test';
+process.env.LOG_LEVEL = process.env.LOG_LEVEL || 'silent';
 
 import mongoose from 'mongoose';
 import { jest } from '@jest/globals';
@@ -91,7 +92,9 @@ console.log = (...args) => {
 
 console.warn = (...args) => {
   const noise = [
-    '[CACHE] Upstash Redis credentials not found'
+    '[CACHE] Upstash Redis credentials not found',
+    '[CACHE] Redis credentials not found',
+    '[IndexNow]'
   ];
   const combinedMsg = args.map(arg => String(arg)).join(' ');
   if (noise.some(n => combinedMsg.includes(n))) return;
@@ -108,6 +111,7 @@ const suppressedLogPatterns = [
   '[QueueService]',
   '[AuthEvents] OTP email sending failed',
   '[CACHE] Redis credentials not found',
+  '[IndexNow]',
   '[ENV VALIDATION ERROR]',
   '[ENV VALIDATION FAILED]'
 ];

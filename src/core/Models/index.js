@@ -2,6 +2,7 @@ export { default as AuditLog } from './AuditLog.js';
 export { default as Banner } from './Banner.js';
 export { default as Blog } from './Blog.js';
 export { default as Booking } from './Booking.js';
+export { default as CancellationPolicy } from './CancellationPolicy.js';
 export { default as Category } from './Category.js';
 export { default as CategoryDocument } from './CategoryDocument.js';
 export { default as ChatMessage } from './ChatMessage.js';

@@ -33,14 +33,13 @@ class BaseAuthService {
         if (!decoded || decoded.type !== 'refresh' || !decoded.jti) throw AppError.unauthorized(RESPONSE_MESSAGES.AUTH.TOKEN_INVALID);
         const cacheKey = `auth:refresh:${decoded.id}:${decoded.jti}`;
         const isRedisAvailable = await CacheService.isAvailable();
-        if (isRedisAvailable) {
-            const isValid = await CacheService.get(cacheKey);
-            if (!isValid) throw AppError.unauthorized(RESPONSE_MESSAGES.AUTH.TOKEN_INVALID);
-        }
+        if (!isRedisAvailable) throw AppError.internal(RESPONSE_MESSAGES.AUTH.AUTH_SERVICE_ERROR);
+        const isValid = await CacheService.get(cacheKey);
+        if (!isValid) throw AppError.unauthorized(RESPONSE_MESSAGES.AUTH.TOKEN_INVALID);
 
         const user = { _id: decoded.id, role: decoded.role, email: decoded.email, phone: decoded.identifier };
         const newTokens = await this.generateAndSaveTokens(user, true);
-        if (isRedisAvailable) await CacheService.delete(cacheKey);
+        await CacheService.delete(cacheKey);
         return newTokens;
     }
 
@@ -92,16 +91,18 @@ class BaseAuthService {
         const existingUser = await getUserById(userId);
         if (!existingUser) throw AppError.notFound(RESPONSE_MESSAGES.ERROR.NOT_FOUND);
 
-        // Security Whitelist: Strip sensitive security & role fields from updates
+        const safeUpdates = { ...updates };
         const forbiddenFields = ['role', 'status', 'isVerified', 'isVendorVerified', 'deletedAt', 'deletedBy', 'deletedReason'];
-        forbiddenFields.forEach(field => delete updates[field]);
+        forbiddenFields.forEach(field => delete safeUpdates[field]);
 
-        if (updates.preferences) {
-            // Prevent tempRole injection via preferences
-            const safePreferences = { ...updates.preferences };
+        if (safeUpdates.phone === '') safeUpdates.phone = null;
+
+        if (safeUpdates.preferences) {
+            const safePreferences = { ...safeUpdates.preferences };
             delete safePreferences.tempRole;
+            delete safePreferences.tempExtraData;
             const existingPrefs = existingUser.preferences || {};
-            updates.preferences = {
+            safeUpdates.preferences = {
                 ...existingPrefs,
                 ...safePreferences,
                 notifications: {
@@ -111,28 +112,16 @@ class BaseAuthService {
             };
         }
 
-        if (updates.address) mapToGeoJSON(updates.address, 'location');
-
-        const user = await updateById(User, userId, updates, { returnDocument: 'after' });
-        if (!user) throw AppError.notFound(RESPONSE_MESSAGES.ERROR.NOT_FOUND);
-
-        // Invalidate Redis caches so Admin panel and APIs immediately reflect fresh data
-        try {
-            await CacheService.del(`admin:vendors:${userId}`);
-            await CacheService.del('admin:vendors:all');
-            await CacheService.del(`user:profile:${userId}`);
-            const vendorProfile = await getBusinessBy({ user: userId });
-            if (vendorProfile?._id) await CacheService.del(`admin:vendors:${vendorProfile._id}`);
-        } catch (cacheError) {
-            // Non-blocking cache flush error fallback
-        }
-        // Trigger in-app notification for profile update
-        try {
-            await NotificationService.notifyProfileUpdated(user);
-        } catch (notifErr) {
-            getLogger().error({ err: notifErr, userId }, '[BaseAuthService] Failed to dispatch profile update notification');
+        if (safeUpdates.socialLinks) {
+            safeUpdates.socialLinks = { ...(existingUser.socialLinks || {}), ...safeUpdates.socialLinks };
         }
 
+        if (safeUpdates.address) {
+            safeUpdates.address = { ...(existingUser.address || {}), ...safeUpdates.address };
+            mapToGeoJSON(safeUpdates.address, 'location');
+        }
+
+        const user = await updateById(User, userId, safeUpdates, { returnDocument: 'after' });
         return await userAuthResponse(user);
     }
 
