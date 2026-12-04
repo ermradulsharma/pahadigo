@@ -36,7 +36,7 @@ const DEFAULT_PRESET_POLICIES = [
         slug: 'moderate',
         type: 'moderate',
         summary: '95% at 15d+, 75% at 7d+, 50% at 72h, 25% at 48h, 10% at 24h, 0% under 24h.',
-        description: 'Standard balanced Tripdhara policy: 95% refund at 15d+, 75% at 7d+, 50% at 72h, 25% at 48h, 10% at 24h, and non-refundable within 24 hours.',
+        description: 'Standard balanced PahadiGo policy: 95% refund at 15d+, 75% at 7d+, 50% at 72h, 25% at 48h, 10% at 24h, and non-refundable within 24 hours.',
         isRefundable: true,
         isPlatformFeeRefundable: false,
         freeCancellationHours: 0,

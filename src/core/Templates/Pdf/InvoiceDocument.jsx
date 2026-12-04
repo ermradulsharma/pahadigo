@@ -17,12 +17,12 @@ const LIGHT_GRAY = '#d1d5db';
 
 
 const DETAILS = [
-    { label: "brandName", value: "TRIPDHARA TRAVELS" },
-    { label: "tagLineHindi", value: "जहाँ नदी की धारा, वहां सुकून हमारा" },
-    { label: "tagLineEnglish", value: "Where the river flows, peace begins" },
+    { label: "brandName", value: "PAHADIGO TRAVELS" },
+    { label: "tagLineHindi", value: "जहाँ पहाड़ बुलाएं, सफर वहीं जाए" },
+    { label: "tagLineEnglish", value: "Where the mountains call, your journey begins" },
     { label: "phone", value: "+91 7017288052" },
-    { label: "email", value: "contact@tripdhara.com" },
-    { label: "website", value: "https://tripdhara.com" },
+    { label: "email", value: "contact@pahadigo.co.in" },
+    { label: "website", value: "https://pahadigo.co.in" },
     { label: "address", value: "Gali Number 13, Meera Nagar, Garhi Maychak, Veerbhadra, Rishikesh, Uttarakhand 249202" },
 ]
 
@@ -238,10 +238,10 @@ const InvoiceDocument = ({ booking, role = 'traveller' }) => {
     return (
         <Document>
             <Page size="A4" style={styles.page}>
-                <Text style={styles.watermarkText1}>TRIPDHARA</Text>
-                <Text style={styles.watermarkText2}>TRIPDHARA</Text>
-                <Text style={styles.watermarkText3}>TRIPDHARA</Text>
-                <Image src="/logo.png" style={styles.watermarkImage} alt="TripDhara Logo" />
+                <Text style={styles.watermarkText1}>PAHADIGO</Text>
+                <Text style={styles.watermarkText2}>PAHADIGO</Text>
+                <Text style={styles.watermarkText3}>PAHADIGO</Text>
+                <Image src="/logo.png" style={styles.watermarkImage} alt="PahadiGo Logo" />
                 <View style={styles.headerBackground}>
                     <View style={styles.headerLeft}>
                         <View style={styles.headerTextWrapper}>
@@ -273,10 +273,10 @@ const InvoiceDocument = ({ booking, role = 'traveller' }) => {
                             <View style={styles.billedTitleWrapper}><IconBuilding color={PRIMARY_COLOR} /></View>
                             <Text style={styles.billedTitle}>BILLED BY</Text>
                         </View>
-                        <Text style={styles.billedName}>Tripdhara Travels</Text>
+                        <Text style={styles.billedName}>PahadiGo Travels</Text>
                         <Text style={styles.billedText}>Gali Number 13, Meera Nagar, Garhi Maychak, Veerbhadra, Rishikesh, Uttarakhand 249202</Text>
                         <View style={[styles.iconRow, { marginTop: 5 }]}><IconPhone color={PRIMARY_COLOR} /><Text style={styles.iconTextDark}>+91 7017288052</Text></View>
-                        <View style={styles.iconRow}><IconEmail color={PRIMARY_COLOR} /><Text style={styles.iconTextDark}>info@tripdhara.com</Text></View>
+                        <View style={styles.iconRow}><IconEmail color={PRIMARY_COLOR} /><Text style={styles.iconTextDark}>info@pahadigo.co.in</Text></View>
                     </View>
                     <View style={styles.billedBox}>
                         <View style={styles.billedTitleRow}>
@@ -382,13 +382,13 @@ const InvoiceDocument = ({ booking, role = 'traveller' }) => {
                             <FakeSignature />
                             <View style={styles.signatureLine}></View>
                             <Text style={styles.signatureTitle}>AUTHORIZED SIGNATURE</Text>
-                            <Text style={styles.signatureName}>(Tripdhara Travels)</Text>
+                            <Text style={styles.signatureName}>(PahadiGo Travels)</Text>
                         </View>
                     </View>
                 </View>
                 <View style={styles.footer}>
                     <View style={styles.footerIcon}><IconLocation color={PRIMARY_COLOR} size="8" /></View>
-                    <Text style={styles.footerText}>Thank you for choosing Tripdhara. We look forward to making your journey memorable!</Text>
+                    <Text style={styles.footerText}>Thank you for choosing PahadiGo. We look forward to making your journey memorable!</Text>
                 </View>
             </Page>
         </Document>

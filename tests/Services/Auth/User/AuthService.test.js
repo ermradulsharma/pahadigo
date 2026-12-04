@@ -108,10 +108,10 @@ describe('Industry Standard: User AuthService Logic', () => {
 
     describe('[_findOrCreateSocialUser]', () => {
         it('[Security] should block admin accounts from social login', async () => {
-            User.findOne.mockReturnValue(createQueryMock({ _id: 'a1', role: 'admin', email: 'admin@tripdhara.in' }));
+            User.findOne.mockReturnValue(createQueryMock({ _id: 'a1', role: 'admin', email: 'admin@pahadigo.co.in' }));
 
             await expect(
-                AuthService._findOrCreateSocialUser({ email: 'admin@tripdhara.in', name: 'Admin', providerKey: 'googleId', providerId: 'g1', authProvider: 'google', targetRole: 'traveller' })
+                AuthService._findOrCreateSocialUser({ email: 'admin@pahadigo.co.in', name: 'Admin', providerKey: 'googleId', providerId: 'g1', authProvider: 'google', targetRole: 'traveller' })
             ).rejects.toThrow();
         });
 

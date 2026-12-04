@@ -49,12 +49,8 @@ describe('Industry Standard: Logger (Pino Wrapper)', () => {
         const dd = String(now.getDate()).padStart(2, '0');
         const mm = String(now.getMonth() + 1).padStart(2, '0');
         const yyyy = now.getFullYear();
-        const logFileNameTripdhara = `${dd}_${mm}_${yyyy}_tripdhara.log`;
         const logFileNamePahadigo = `${dd}_${mm}_${yyyy}_pahadigo.log`;
-        let logFilePath = path.resolve(process.cwd(), 'logs', logFileNameTripdhara);
-        if (!fs.existsSync(logFilePath)) {
-            logFilePath = path.resolve(process.cwd(), 'logs', logFileNamePahadigo);
-        }
+        const logFilePath = path.resolve(process.cwd(), 'logs', logFileNamePahadigo);
 
         expect(fs.existsSync(logFilePath)).toBe(true);
         const fileContent = fs.readFileSync(logFilePath, 'utf8');

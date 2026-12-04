@@ -44,7 +44,7 @@ export class PushNotificationService {
                 //     priority: 'high',
                 //     notification: {
                 //         sound: 'default',
-                //         channelId: 'tripdhara_channel'
+                //         channelId: 'pahadigo_channel'
                 //     }
                 // },
                 // iOS specific settings

@@ -55,7 +55,7 @@ export class AuthNotificationService {
     async sendAlertEmail(email, details, metadata = {}) {
         try {
             const config = await getAppConfig();
-            const baseUrl = config?.app?.url || 'https://pahadigo.com' ? 'https://pahadigo.co.in' : 'https://pahadigo.co.in';
+            const baseUrl = config?.app?.url || 'https://pahadigo.co.in';
             const securityUrl = `${baseUrl}/security`;
             const revokeUrl = metadata.sessionId ? `${baseUrl}/auth/revoke-session?id=${metadata.sessionId}` : `${baseUrl}/security`;
 

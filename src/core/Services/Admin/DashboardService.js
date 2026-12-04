@@ -138,7 +138,7 @@ class DashboardService {
                 status: isDbConnected ? 'connected' : 'disconnected',
                 readyState,
                 pingMs: dbPingMs,
-                name: mongoose.connection?.name || 'tripdhara',
+                name: mongoose.connection?.name || 'pahadigo',
                 host: mongoose.connection?.host || 'localhost',
                 collections: dbStats.collections || 0,
                 dataSize: dbStats.dataSize || 0,

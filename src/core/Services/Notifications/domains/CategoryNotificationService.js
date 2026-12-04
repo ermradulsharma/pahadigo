@@ -60,7 +60,7 @@ export class CategoryNotificationService {
                 email: (account.EMAIL) ? {
                     to: email,
                     toName: account.NAME,
-                    subject: `Documents Received for ${account.CATEGORY_NAME} - Tripdhara`,
+                    subject: `Documents Received for ${account.CATEGORY_NAME} - PahadiGo`,
                     html: html,
                     attachments: attachments
                 } : null,

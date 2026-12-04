@@ -225,7 +225,7 @@ export class BusinessNotificationService {
         return this._notify(email, details, {
             contextName: 'BusinessDocumentsUpdated',
             template: 'Emails/vendor/documents.html',
-            subject: 'Documents Received - Tripdhara',
+            subject: 'Documents Received - PahadiGo',
             title: 'Documents Received',
             message: 'Your documents have been received successfully.',
             type: 'documents_received'

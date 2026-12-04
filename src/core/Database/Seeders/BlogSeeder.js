@@ -205,7 +205,7 @@ Hiring a private cab is the most flexible and scenic way to explore the mountain
 ## Understanding Local Taxi Union Rules
 In states like Himachal Pradesh and Uttarakhand:
 - A cab booked from Delhi or Chandigarh can drop you anywhere, but local sightseeing in regulated zones (e.g., Rohtang Pass, Spiti interior) may require a local union vehicle.
-- Through Tripdhara, our fleet includes pre-certified multi-zone permits, saving travelers from middleman commissions.
+- Through PahadiGo, our fleet includes pre-certified multi-zone permits, saving travelers from middleman commissions.
 
 ---
 
@@ -302,7 +302,7 @@ Upon reaching the summit cairn and the small Ganga temple perched on top, you ar
 
 ## 3. Recommended 3-Day Itinerary
 
-Here is the benchmark 3-day itinerary recommended by Tripdhara mountain guides for proper pacing and acclimatization:
+Here is the benchmark 3-day itinerary recommended by PahadiGo mountain guides for proper pacing and acclimatization:
 
 ### Day 1: Rishikesh to Chopta (205 km / 7-8 hrs drive)
 - Depart early from Rishikesh along the Badrinath highway (NH 58).
@@ -335,7 +335,7 @@ Here is the benchmark 3-day itinerary recommended by Tripdhara mountain guides f
 
 ## 5. Homestays & Responsible Mountain Hospitality
 
-At Tripdhara, we advocate for **community-owned village tourism**. Instead of choosing large concrete commercial hotels, we recommend staying at verified local homestays in **Sari Village**, **Baniyakund**, or **Ukhimath**.
+At PahadiGo, we advocate for **community-owned village tourism**. Instead of choosing large concrete commercial hotels, we recommend staying at verified local homestays in **Sari Village**, **Baniyakund**, or **Ukhimath**.
 
 Benefits of choosing a local Pahadi homestay:
 - **Authentic Garhwali Cuisine:** Freshly milled *Mandua* (finger millet) rotis, *Gahat ki Dal* (horsegram soup), *Jhangora ki Kheer*, and organic mountain potatoes.

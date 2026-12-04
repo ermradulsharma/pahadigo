@@ -7,7 +7,7 @@ export const getAppConfig = jest.fn(() => Promise.resolve({
         user: process.env.SMTP_EMAIL || '',
         pass: process.env.SMTP_PASSWORD || '',
         from_address: process.env.SMTP_FROM_ADDRESS || '',
-        from_name: process.env.SMTP_FROM_NAME || 'Tripdhara'
+        from_name: process.env.SMTP_FROM_NAME || 'PahadiGo'
     },
     msg91: {
         auth_key: process.env.MSG91_AUTH_KEY || '',
@@ -22,7 +22,7 @@ export const getAppConfig = jest.fn(() => Promise.resolve({
     },
     jwt_secret: process.env.JWT_SECRET || 'test_secret',
     mongodb_uri: process.env.MONGODB_URI,
-    api_url: process.env.NEXT_PUBLIC_API_URL || 'http://tripdhara.in',
+    api_url: process.env.NEXT_PUBLIC_API_URL || 'http://pahadigo.co.in',
     debug_mode: process.env.DEBUG === 'true',
     google: {
         client_id: process.env.GOOGLE_CLIENT_ID,
@@ -39,7 +39,7 @@ export const getAppConfig = jest.fn(() => Promise.resolve({
         private_key: process.env.APPLE_PRIVATE_KEY
     },
     app: {
-        name: process.env.APP_NAME || 'Tripdhara',
+        name: process.env.APP_NAME || 'PahadiGo',
         terms_conditions: process.env.TERMS_CONDITIONS || '',
         privacy_policy: process.env.PRIVACY_POLICY || ''
     },

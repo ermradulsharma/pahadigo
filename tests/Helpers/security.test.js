@@ -45,7 +45,7 @@ describe('Industry Standard: Security Helper Logic', () => {
         it('[Security] should block javascript: and allow safe http/https/relative URLs', () => {
             expect(sanitizeUrl('javascript:alert(1)')).toBe('#');
             expect(sanitizeUrl('data:text/html,<script>alert(1)</script>')).toBe('#');
-            expect(sanitizeUrl('https://tripdhara.in/packages')).toBe('https://tripdhara.in/packages');
+            expect(sanitizeUrl('https://pahadigo.co.in/packages')).toBe('https://pahadigo.co.in/packages');
             expect(sanitizeUrl('/packages/spiti')).toBe('/packages/spiti');
         });
     });
