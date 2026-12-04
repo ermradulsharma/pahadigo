@@ -1,6 +1,3 @@
-import DocumentService from '@/core/Services/Vendor/DocumentService.js';
-import BusinessService from '@/core/Services/Vendor/BusinessService.js';
-import BusinessEvents from '@/events/BusinessEvents.js';
 import { createMockReq } from '../../../Helpers/testUtils.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/constants/index.js';
 import { jest } from '@jest/globals';
@@ -26,8 +23,11 @@ jest.unstable_mockModule('@/core/Events/BusinessEvents.js', () => ({
     }
 }));
 
-// Re-import controller
+// Import mocked controller & services after unstable_mockModule
 const { default: MockedBusinessDocumentController } = await import('@/controllers/Vendor/BusinessDocumentController');
+const { default: DocumentService } = await import('@/core/Services/Vendor/DocumentService.js');
+const { default: BusinessService } = await import('@/core/Services/Vendor/BusinessService.js');
+const { default: BusinessEvents } = await import('@/events/BusinessEvents.js');
 
 describe('Industry Standard: BusinessDocumentController API Controller', () => {
     beforeEach(() => {

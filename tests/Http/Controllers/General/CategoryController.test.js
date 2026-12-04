@@ -1,4 +1,3 @@
-import CategoryService from '@/core/Services/General/CategoryService.js';
 import { createMockReq } from '../../../Helpers/testUtils.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/constants/index.js';
 import { jest } from '@jest/globals';
@@ -11,8 +10,9 @@ jest.unstable_mockModule('@/core/Services/General/CategoryService.js', () => ({
     }
 }));
 
-// Re-import the controller to ensure it uses the mocked service
+// Import controller & mocked service after unstable_mockModule
 const { default: MockedCategoryController } = await import('@/controllers/General/CategoryController');
+const { default: CategoryService } = await import('@/core/Services/General/CategoryService.js');
 
 describe('Industry Standard: CategoryController API Controller', () => {
     beforeEach(() => {

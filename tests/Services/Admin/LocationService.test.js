@@ -177,7 +177,7 @@ describe('Admin LocationService', () => {
     describe('listStates', () => {
         it('should return from cache if available', async () => {
             CacheService.get.mockResolvedValue([{ name: 'Cached State' }]);
-            await LocationService.listStates('c1');
+            const result = await LocationService.listStates('c1');
             expect(result[0].name).toBe('Cached State');
         });
 

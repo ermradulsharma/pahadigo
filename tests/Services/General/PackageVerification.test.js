@@ -41,7 +41,7 @@ describe('Integration Test: Package Visibility & Category Verification', () => {
         });
 
         // 2. Setup Package with one Homestay item
-        const pkg = await Package.create({
+        await Package.create({
             user: vendorUser._id,
             vendor: vendorProfile._id,
             homestay: [{
@@ -53,7 +53,6 @@ describe('Integration Test: Package Visibility & Category Verification', () => {
                 pricing: { pricePerNight: 1000 }
             }]
         });
-        packageId = pkg._id;
     });
 
     it('should NOT show the homestay in public list if category is not verified', async () => {

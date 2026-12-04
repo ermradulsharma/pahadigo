@@ -1,4 +1,3 @@
-import LocationService from '@/core/Services/General/LocationService.js';
 import { createMockReq } from '../../../Helpers/testUtils.js';
 import { HTTP_STATUS, RESPONSE_MESSAGES } from '@/constants/index.js';
 import { jest } from '@jest/globals';
@@ -12,8 +11,9 @@ jest.unstable_mockModule('@/core/Services/General/LocationService.js', () => ({
     }
 }));
 
-// Re-import the controller to ensure it uses the mocked service
+// Import controller & mocked service after unstable_mockModule
 const { default: MockedLocationController } = await import('@/controllers/General/LocationController');
+const { default: LocationService } = await import('@/core/Services/General/LocationService.js');
 
 describe('Industry Standard: LocationController API Controller', () => {
     beforeEach(() => {
