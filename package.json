@@ -91,7 +91,7 @@
         "find-my-way": "^9.10.2",
         "firebase-admin": "^14.5.1",
         "framer-motion": "^15.0.0",
-        "google-auth-library": "^11.3.4",
+        "google-auth-library": "^11.4.0",
         "js-cookie": "^3.0.8",
         "jsonwebtoken": "^9.0.3",
         "lucide-react": "^1.87.0",
